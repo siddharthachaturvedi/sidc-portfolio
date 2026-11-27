@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>For firms: Bringdown</title>
+  <meta name="description" content="Deal Bringdown is free. Firm setup, not yet available, fits it to your firm's templates and tests it on your matters, at US$490 per legal entity.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="head.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__product" href="index.html" aria-label="Bringdown, home">
+          <img src="mark.svg" alt="" width="28" height="28">
+          <span>Bringdown</span>
+        </a>
+        <a class="brand__house" href="https://stratcorp.ai" rel="noopener noreferrer">by StratCorp.AI <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Pages">
+        <ul>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="deal-bringdown.html">Deal Bringdown</a></li>
+          <li><a href="firm.html" aria-current="page">For firms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <a class="btn btn--small" href="downloads/deal-bringdown-v0.0.1.zip" download>Download Deal Bringdown <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-head">
+      <div class="wrap">
+        <p class="label">For firms</p>
+        <h1>The skill is free</h1>
+        <p class="lede">Nothing in the download is held back for a paid version. Firm setup is a service for firms that want the skill fitted to their practice, tested and deployed. Your Microsoft licenses and usage charges are separate.</p>
+      </div>
+    </div>
+
+    <section class="section section--rule" aria-label="Free skill and firm setup">
+      <div class="wrap offers">
+        <div class="offer spot">
+          <p class="label">Available now</p>
+          <h2>The skill, version 0.0.1</h2>
+          <p class="offer__price">Free <span>Apache-2.0</span></p>
+          <ul class="offer__list" data-reveal="rows">
+            <li>The complete skill and its report-formats reference</li>
+            <li>Briefs for a board or executive sponsor, a deal lead and a working team</li>
+            <li>Formats for a key issues report, a bring-down status memo and an issues list</li>
+            <li>Yours to read, edit and adapt, with no account or email address needed</li>
+          </ul>
+          <div class="actions">
+            <a class="link-quiet" href="downloads/deal-bringdown-v0.0.1.zip" download>Download the free skill <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="offer spot">
+          <p class="label">Not yet available</p>
+          <h2>Firm setup</h2>
+          <p class="offer__price">US$490 <span>once per legal entity</span></p>
+          <ul class="offer__list" data-reveal="rows">
+            <li>Your firm’s own templates, issue categories and playbook built in</li>
+            <li>An admin-deployable package your IT team installs for chosen groups through the Microsoft 365 admin center</li>
+            <li>Testing on your firm’s own sample matters, with a written test report</li>
+            <li>Updates as Microsoft changes Copilot</li>
+            <li>A short AI-use and supervision checklist for the practice group</li>
+          </ul>
+          <p class="fine">Optional updates are US$145 a year after the first year. Terms will be published before any sale.</p>
+          <div class="actions">
+            <a class="btn" rel="noopener noreferrer" href="mailto:partner@stratcorp.ai?subject=Deal%20Bringdown%20firm%20setup&amp;body=We%20would%20like%20to%20register%20interest%20in%20Deal%20Bringdown%20firm%20setup.%0D%0A%0D%0AFirm%20name%3A%20%0D%0ANumber%20of%20legal%20entities%3A%20%0D%0AWhat%20we%20would%20need%3A%20%0D%0A">Register interest by email</a>
+          </div>
+          <p class="fine">Registering interest is not a purchase. The email opens in your own mail client, addressed to partner@stratcorp.ai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release status, place two of two -->
+    <section class="section section--rule" aria-labelledby="tested-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">Release status</p>
+          <h2 id="tested-title">What has been tested</h2>
+          <p><a class="link-quiet" href="about.html#release-record">Read the release record</a></p>
+        </div>
+        <dl class="tested">
+          <div>
+            <dt>Tested</dt>
+            <dd>Structural checks of the package, two synthetic scenarios, and the three sample-matter runs. All runs were outside Copilot; the sample runs used Claude Sonnet 5.5.</dd>
+          </div>
+          <div>
+            <dt>Not yet tested</dt>
+            <dd>Installation and runtime inside a real Microsoft 365 tenant, including whether Copilot creates Word or Excel files from the skill.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="readiness" aria-labelledby="readiness-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">Available now, free</p>
+          <h2 id="readiness-title">Get your SharePoint ready for tuning</h2>
+        </div>
+        <div>
+          <p>Microsoft Copilot Tuning is in early preview and most firms cannot use it yet. The preparation is worth doing anyway. A four-stage checklist sets out what Microsoft says tuning needs and what a law firm has to settle first.</p>
+          <p><a class="link-quiet" href="readiness.html">Read the SharePoint readiness checklist</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="upgrade" aria-labelledby="upgrade-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">Draft, free</p>
+          <h2 id="upgrade-title">Keep your changes when a skill is updated</h2>
+        </div>
+        <div>
+          <p>A firm that has edited a skill should not have to redo the work when a new version comes out. The upgrade prompt asks Copilot to carry your changes into the new version, to keep every safeguard, and to list each place where a person must decide. It has not yet been tested on a real customized skill.</p>
+          <p><a class="link-quiet" href="downloads/prompts/upgrade-customized-skill.md" download>Download the upgrade prompt <span aria-hidden="true">↓</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" id="back" aria-labelledby="back-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">An invitation</p>
+          <h2 id="back-title">Back this idea</h2>
+        </div>
+        <div class="back__body">
+          <p>Bringdown is one tested skill at version 0.0.1 and 91 drafts, built by StratCorp.AI. What comes next:</p>
+          <ul class="dash-list">
+            <li>A test inside a Microsoft 365 tenant</li>
+            <li>An admin-deployable firm package</li>
+            <li>More deal deliverables</li>
+          </ul>
+          <p>If you would like to back it, partner on it or pilot it at your firm, start a conversation.</p>
+          <div class="actions">
+            <a class="btn btn--ghost" rel="noopener noreferrer" href="mailto:partner@stratcorp.ai?subject=Deal%20Bringdown%3A%20backing%20conversation&amp;body=We%20would%20like%20to%20talk%20about%20Deal%20Bringdown.%0D%0A%0D%0AName%20and%20organization%3A%20%0D%0AInterest%20(backing%2C%20partnering%20or%20piloting)%3A%20%0D%0A">Email about backing or piloting</a>
+          </div>
+          <p class="back__note">This is an invitation to talk. It is not an offer to sell securities.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__name">Bringdown</p>
+        <p>Published by <a href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a>, a board-level AI governance advisory.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="skills.html">Skills</a>
+          <a href="deal-bringdown.html">Deal Bringdown</a>
+          <a href="brief.html">Sample brief</a>
+          <a href="firm.html">For firms</a>
+          <a href="readiness.html">SharePoint readiness</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+      <div>
+        <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
+        <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
+        <p>No analytics, forms or payment processing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

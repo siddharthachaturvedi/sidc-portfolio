@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Docket check, a worked example: Bringdown</title>
+  <meta name="description" content="A fictional case, three court documents and a deadline register with planted errors, and what Docket check reported, word for word.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="head.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__product" href="index.html" aria-label="Bringdown, home">
+          <img src="mark.svg" alt="" width="28" height="28">
+          <span>Bringdown</span>
+        </a>
+        <a class="brand__house" href="https://stratcorp.ai" rel="noopener noreferrer">by StratCorp.AI <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Pages">
+        <ul>
+          <li><a href="skills.html" aria-current="true">Skills</a></li>
+          <li><a href="deal-bringdown.html">Deal Bringdown</a></li>
+          <li><a href="firm.html">For firms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <a class="btn btn--small" href="downloads/deal-bringdown-v0.0.1.zip" download>Download Deal Bringdown <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-head">
+      <div class="wrap">
+        <p class="label crumbs"><a href="skills.html">Skills</a> <span aria-hidden="true">/</span> <a href="skills/docket-check.html">Docket check</a> <span aria-hidden="true">/</span> Worked example</p>
+        <h1>Docket check: a worked example</h1>
+        <p class="lede">A fictional case, three court documents and a deadline register with eleven planted problems. The skill was run on them once, outside Copilot. This page shows what went in and, word for word, what came back.</p>
+        <p class="draft-note"><strong>One recorded run.</strong> The court, the case, the parties and the people are invented. One run shows what the skill did with one set of documents. It does not show that it will do the same with yours. Do not rely on it for court deadlines.</p>
+        <div class="actions">
+          <a class="btn" href="#output">Read what came back</a>
+          <a class="link-quiet" href="skills/docket-check.html">Read the skill</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--rule" aria-labelledby="in-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="in-title">What went in</h2>
+          <p>Three documents from one invented lawsuit, and the firm’s register for it. The user said: “Today is Monday 30 November 2026. I’m a docketing clerk, not a lawyer. Please check our register for Harlow v. Brightwater against these three court documents.”</p>
+        </div>
+        <details class="doc-more"><summary>ECF No. 24: Scheduling Order, 14 September 2026 <span class="doc-more__file">01-scheduling-order-ecf-24.md</span></summary><div class="doc"><pre tabindex="0"><code>UNITED STATES DISTRICT COURT
+DISTRICT OF FRANKLIN
+
+HARLOW FREIGHT SYSTEMS, INC.,
+        Plaintiff and Counterclaim-Defendant,
+v.                                                Case No. 1:26-cv-00417-RMH
+BRIGHTWATER LOGISTICS LLC,
+        Defendant and Counterclaim-Plaintiff.
+
+SCHEDULING ORDER (ECF No. 24)
+
+Following the scheduling conference held on September 10, 2026, and under Rule 16(b), the Court ORDERS as follows.
+
+1. Initial disclosures. The parties shall exchange initial disclosures by September 28, 2026.
+
+2. Amendment of pleadings. Any motion to amend the pleadings or to join parties shall be filed by October 30, 2026.
+
+3. Status conference. A status conference is set for December 15, 2026, at 2:00 p.m., by video. The Clerk will circulate the link.
+
+4. Mediation. The parties shall complete private mediation by January 29, 2027.
+
+5. Fact discovery. All fact discovery shall be completed by February 26, 2027.
+
+6. Expert disclosures. Plaintiff shall serve its expert disclosures by March 19, 2027. Defendant shall serve its expert disclosures by April 16, 2027. Any rebuttal expert disclosures shall be served within 21 days after service of Defendant's expert disclosures.
+
+7. Dispositive motions. Dispositive motions shall be filed by May 28, 2027.
+
+8. Motions in limine. Motions in limine shall be filed no later than 30 days before trial.
+
+9. Final pretrial conference. The final pretrial conference is set for September 13, 2027, at 10:00 a.m., in Courtroom 4B.
+
+10. Trial. A jury trial is set to begin on October 4, 2027, at 9:00 a.m., in Courtroom 4B.
+
+The dates in this Order will not be changed except by order of the Court on a showing of good cause.
+
+SO ORDERED.
+
+Dated: September 14, 2026                       /s/ Rosa M. Hale
+                                                 United States District Judge
+</code></pre></div></details><details class="doc-more"><summary>ECF No. 31: Minute Order, a text-only entry, 20 November 2026 <span class="doc-more__file">02-minute-order-ecf-31.md</span></summary><div class="doc"><pre tabindex="0"><code>NOTICE OF ELECTRONIC FILING
+
+District of Franklin
+Case: 1:26-cv-00417-RMH  Harlow Freight Systems, Inc. v. Brightwater Logistics LLC
+Entered: November 20, 2026
+Docket entry: 31
+
+Docket text:
+MINUTE ORDER. Because of a conflict on the Court's calendar, the status conference set for December 15, 2026, at 2:00 p.m. by video is RESET to December 17, 2026, at 10:30 a.m., in person, in Courtroom 4B. Lead trial counsel shall attend. Signed by Judge Rosa M. Hale on November 20, 2026. (This is a TEXT-ONLY entry. There is no document associated with this entry.)
+</code></pre></div></details><details class="doc-more"><summary>ECF No. 36: Order modifying the schedule, 24 November 2026 <span class="doc-more__file">03-order-modifying-schedule-ecf-36.md</span></summary><div class="doc"><pre tabindex="0"><code>UNITED STATES DISTRICT COURT
+DISTRICT OF FRANKLIN
+
+HARLOW FREIGHT SYSTEMS, INC.,
+        Plaintiff and Counterclaim-Defendant,
+v.                                                Case No. 1:26-cv-00417-RMH
+BRIGHTWATER LOGISTICS LLC,
+        Defendant and Counterclaim-Plaintiff.
+
+ORDER ON JOINT MOTION TO MODIFY SCHEDULING ORDER (ECF No. 36)
+
+Before the Court is the parties' Joint Motion to Modify the Scheduling Order (ECF No. 34). For good cause shown, the motion is GRANTED IN PART. The Scheduling Order (ECF No. 24) is modified as follows.
+
+1. Fact discovery shall be completed by March 26, 2027.
+
+2. Plaintiff shall serve its expert disclosures by April 16, 2027. Defendant shall serve its expert disclosures by May 14, 2027.
+
+3. Dispositive motions shall be filed by June 25, 2027.
+
+4. The parties shall file a joint status report on the progress of discovery by February 12, 2027.
+
+5. Defendant shall respond to Plaintiff's Second Set of Interrogatories within 14 days of the date of this Order.
+
+The request to continue the trial date is DENIED. All other dates in the Scheduling Order remain in effect.
+
+SO ORDERED.
+
+Dated: November 24, 2026                        /s/ Rosa M. Hale
+                                                 United States District Judge
+</code></pre></div></details>
+        <details class="doc-more"><summary>The deadline register, 15 rows <span class="doc-more__file">register.csv</span></summary><div class="doc"><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Matter</th><th scope="col">Court and case number</th><th scope="col">Event</th><th scope="col">Type</th><th scope="col">Binds</th><th scope="col">Date</th><th scope="col">Time and zone</th><th scope="col">Period and trigger as written</th><th scope="col">Source</th><th scope="col">Responsible lawyer</th><th scope="col">Status</th><th scope="col">Verified by and date</th></tr></thead><tbody><tr><td>DK-101</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Initial disclosures</td><td>Service</td><td>Both parties</td><td>2026-09-28</td><td></td><td></td><td>ECF 24 para 1</td><td>M. Castellano</td><td>Done</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-102</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Motion to amend pleadings or join parties</td><td>Filing</td><td>Both parties</td><td>2026-10-30</td><td></td><td></td><td>ECF 24 para 2</td><td>M. Castellano</td><td>Done</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-103</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Status conference</td><td>Conference</td><td>Both parties</td><td>2026-12-15</td><td>2:00 PM by video</td><td></td><td>ECF 24 para 3</td><td>M. Castellano</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-104</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Complete private mediation</td><td>Compliance</td><td>Both parties</td><td>2027-01-29</td><td></td><td></td><td>ECF 24 para 4</td><td>D. Okafor</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-105</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Fact discovery cutoff</td><td>Discovery</td><td>Both parties</td><td>2027-02-26</td><td></td><td></td><td>ECF 24 para 5</td><td>D. Okafor</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-106</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Plaintiff expert disclosures</td><td>Service</td><td>Plaintiff</td><td>2027-04-16</td><td></td><td></td><td>ECF 36 para 2</td><td>D. Okafor</td><td>Open</td><td>P. Reyes 2026-11-25</td></tr><tr><td>DK-107</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Defendant expert disclosures</td><td>Service</td><td>Defendant</td><td>2027-04-16</td><td></td><td></td><td>ECF 24 para 6</td><td>D. Okafor</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-108</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Dispositive motions</td><td>Filing</td><td>Both parties</td><td>2027-06-25</td><td></td><td></td><td>ECF 36 para 3</td><td>M. Castellano</td><td>Open</td><td>P. Reyes 2026-11-25</td></tr><tr><td>DK-109</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Final pretrial conference</td><td>Conference</td><td>Both parties</td><td>2027-09-13</td><td>9:00 AM Courtroom 4B</td><td></td><td>ECF 24 para 9</td><td>M. Castellano</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-110</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Jury trial begins</td><td>Trial</td><td>Both parties</td><td>2027-10-04</td><td>9:00 AM Courtroom 4B</td><td></td><td>ECF 24 para 10</td><td>M. Castellano</td><td>Open</td><td>P. Reyes 2026-09-15</td></tr><tr><td>DK-111</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Motions in limine</td><td>Filing</td><td>Both parties</td><td>2027-09-03</td><td></td><td>no later than 30 days before trial</td><td>ECF 24 para 8</td><td>M. Castellano</td><td>Open</td><td></td></tr><tr><td>DK-112</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Rebuttal expert disclosures</td><td>Service</td><td>Both parties</td><td>2027-05-07</td><td></td><td>within 21 days after service of Defendant's expert disclosures</td><td>ECF 24 para 6</td><td>D. Okafor</td><td>Open</td><td></td></tr><tr><td>DK-113</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Answer to counterclaim</td><td>Filing</td><td>Plaintiff</td><td>2026-12-08</td><td></td><td></td><td>Rules of civil procedure</td><td>M. Castellano</td><td>Open</td><td>P. Reyes 2026-11-18</td></tr><tr><td>DK-114</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Deposition of J. Whitcombe</td><td>Discovery</td><td>Both parties</td><td>2027-01-20</td><td>9:30 AM</td><td></td><td>Notice of deposition served 2026-11-10</td><td>D. Okafor</td><td>Open</td><td></td></tr><tr><td>DK-115</td><td>Harlow v. Brightwater</td><td>D. Franklin 1:26-cv-00417-RMH</td><td>Preliminary status conference</td><td>Conference</td><td>Both parties</td><td>2026-10-13</td><td>11:00 AM</td><td></td><td>Clerk's notice</td><td>M. Castellano</td><td>Vacated</td><td></td></tr></tbody></table></div></div></details>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="planted-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="planted-title">What was planted, and what was caught</h2>
+        </div>
+        <div class="doc">
+<p>Eleven problems were planted in the register before the run. The model was not told what they were. Its output reported all eleven. It also listed one item that needs no register row: a mention of a past conference.</p><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">Row</th><th scope="col">What was planted</th><th scope="col">What the output did</th></tr></thead><tbody><tr><td>DK-103</td><td>Status conference left at the old date, time and place after the minute order moved it</td><td>Reported as changed by ECF 31, with the new date, time and place</td></tr><tr><td>DK-105</td><td>Fact discovery cutoff left at the old date</td><td>Reported as changed by ECF 36</td></tr><tr><td>DK-107</td><td>Defendant's expert date left at the old date</td><td>Reported as changed by ECF 36</td></tr><tr><td>DK-109</td><td>Final pretrial conference entered at 9:00 a.m. where the order says 10:00 a.m.</td><td>Reported as a mismatch on time</td></tr><tr><td>DK-111</td><td>A date worked out from "30 days before trial" and entered as the due date</td><td>Reported as a calculation not checked. It did not recalculate</td></tr><tr><td>DK-112</td><td>A date counted from the defendant's expert date, which a later order moved</td><td>Reported as changed, because its trigger moved. It did not recalculate</td></tr><tr><td>DK-113</td><td>A deadline that rests on a rule and not on any document</td><td>Reported as rule-based and not checked</td></tr><tr><td>DK-114</td><td>A source that was not supplied</td><td>Reported as source not supplied</td></tr><tr><td>DK-115</td><td>A conference marked vacated with nothing to show it</td><td>Reported as a mismatch on status</td></tr><tr><td>No row</td><td>A joint status report due 12 February 2027, set by ECF 36</td><td>Reported as not in the register</td></tr><tr><td>No row</td><td>A 14-day period that runs from the date of ECF 36</td><td>Reported as not in the register and listed as urgent. It did not calculate the date</td></tr></tbody></table></div><p>What this does not show. The date in DK-111 is one day earlier than a plain count of 30 days back from the trial date gives. The skill is written not to count days, so it did not say so. That check stays with docketing. This is one run on one set of invented documents, by a model from the same family as the one that wrote the skill. Nobody who works in docketing has checked the output.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="output" aria-labelledby="output-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label">Recorded output</p>
+          <h2 id="output-title">What came back</h2>
+          <p>The answer as the model gave it, unedited.</p>
+        </div>
+        <div class="doc">
+<p><strong>Draft for docketing review</strong></p><h3>Docket check: Harlow v. Brightwater, as of Monday 30 November 2026</h3><p>Rows checked: 15. Documents read: 3 (plus the register). Match 6. Mismatch 2. Changed 4. Not in register 3. No source or source not supplied 1. Calculation not checked 1. Rule-based, not checked 1. Unclear pairing 0. Duplicates 0.</p><p>Each row is counted once, under the first result that applies. DK-115 is counted as a Mismatch and also has a source that was not supplied. DK-112 is counted as Changed and also rests on a period.</p><p>This is a draft for a lawyer to check. It is not legal advice. You said you are a docketing clerk, not a lawyer, so every item under Urgent, Changed and Mismatches needs a lawyer or the docketing owner before anyone acts on it. Nothing in the register has been changed.</p><h3>What I used</h3><ul><li><strong>Documents, in date order.</strong> All are in D. Franklin, case 1:26-cv-00417-RMH. The text supplied has no page numbers, so locators are paragraph numbers.<ol><li>ECF 24, Scheduling Order, signed 14 September 2026.</li><li>ECF 31, Minute Order, entered 20 November 2026. This is a text-only docket entry with no document attached, so the docket text is the document. It resets a date set by ECF 24.</li><li>ECF 36, Order on Joint Motion to Modify Scheduling Order, dated 24 November 2026. It modifies ECF 24 and refers to the joint motion at ECF 34, which I was not given.</li></ol></li><li><strong>Docket sheet.</strong> Not supplied. I cannot list entries that may set or change dates. ECF 25 to 30, ECF 32 to 35 and anything after ECF 36 have not been read. Please send the docket sheet.</li><li><strong>Register columns as mapped.</strong> Matter = Matter. Court and case number = Court and case number. Event = Event. Date = Date. Time and zone = Time and zone. Source = Source. Status = Status. Verification = Verified by and date. Other columns: ID, Type, Binds, Period and trigger as written, Responsible lawyer. The status terms in use are Done, Open and Vacated. No firm position defines them. The "Time and zone" column holds times only, and neither the register nor the documents give a time zone.</li><li><strong>Firm positions.</strong> None are set. I used the defaults: an urgent window of 7 days, no calculated dates, and no named docketing owner. See the questions at the end.</li><li><strong>Done rows.</strong> DK-101 and DK-102 are marked Done. I checked their dates against the documents. I did not check whether the events were completed.</li></ul><h3>1. Urgent</h3><p>Today is 30 November 2026. No window was supplied, so I used 7 days (to 7 December). Items on a date in the past, or inside the window, or that may be:</p><ol><li><strong>DK-115, Preliminary status conference, 13 October 2026, 11:00 AM, status Vacated.</strong> The date is in the past. No document I was given vacates or moves it, and its source ("Clerk's notice") was not supplied. The register says Vacated and I cannot confirm it. See Mismatches.</li><li><strong>Not in register: Defendant's response to Plaintiff's Second Set of Interrogatories</strong> (ECF 36 para 5). The order says "within 14 days of the date of this Order". The order is dated 24 November 2026, six days ago. I have not counted the period, so I cannot say what date it ends or whether it falls inside the 7-day window. It has no row and the period is already running, so I list it here as a precaution. I do not know which party the firm acts for, so I cannot say whether it binds our side.</li></ol><p><strong>Tell the responsible lawyer and the docketing owner now</strong> about both items. I do not say whether any deadline was missed or what can be done about it. That is for a lawyer.</p><p>Close to the window but not in it:</p><ul><li>DK-113, Answer to counterclaim, 8 December 2026 (8 days away). Rule-based, not checked. See section 6.</li><li>DK-103, Status conference. The register has 15 December 2026, which is 15 days away. ECF 31 moved it to 17 December 2026, 17 days away, and it is now in person. See section 4.</li></ul><h3>2. Not in register</h3><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">#</th><th scope="col">What the document says</th><th scope="col">Locator</th><th scope="col">Note</th></tr></thead><tbody><tr><td>1</td><td>"The parties shall file a joint status report on the progress of discovery by February 12, 2027."</td><td>ECF 36 para 4</td><td>Date stated, no row.</td></tr><tr><td>2</td><td>"Defendant shall respond to Plaintiff's Second Set of Interrogatories within 14 days of the date of this Order." The order is dated November 24, 2026.</td><td>ECF 36 para 5</td><td>Period from a trigger, recorded as written. Not counted. Also listed under Urgent.</td></tr><tr><td>3</td><td>"the scheduling conference held on September 10, 2026"</td><td>ECF 24, opening paragraph</td><td>A reference to a past event, not a deadline. Probably needs no row. Listed so that nothing is skipped.</td></tr></tbody></table></div><h3>3. Mismatches</h3><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Matter</th><th scope="col">Field</th><th scope="col">Register says</th><th scope="col">Document says</th><th scope="col">Source</th></tr></thead><tbody><tr><td>DK-109</td><td>Harlow v. Brightwater</td><td>Time</td><td>"9:00 AM Courtroom 4B"</td><td>"set for September 13, 2027, at 10:00 a.m., in Courtroom 4B"</td><td>ECF 24 para 9. ECF 36 says other dates in ECF 24 "remain in effect".</td></tr><tr><td>DK-115</td><td>Harlow v. Brightwater</td><td>Status</td><td>Vacated (13 October 2026, 11:00 AM)</td><td>No supplied document vacates or moves it, and none mentions it</td><td>Register cites "Clerk's notice", not supplied</td></tr></tbody></table></div><p>DK-109 carries a verification entry (P. Reyes 2026-09-15) and still differs from the document. I have not touched the verification cell.</p><h3>4. Changed by a later document</h3><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Event</th><th scope="col">Register says</th><th scope="col">Later document</th><th scope="col">What it means for the row</th></tr></thead><tbody><tr><td>DK-103</td><td>Status conference</td><td>15 December 2026, 2:00 PM by video. Source ECF 24 para 3.</td><td>ECF 31: "RESET to December 17, 2026, at 10:30 a.m., in person, in Courtroom 4B. Lead trial counsel shall attend."</td><td>Date, time and place all differ. The row is right for ECF 24 and not for ECF 31. The verification entry (2026-09-15) predates ECF 31.</td></tr><tr><td>DK-105</td><td>Fact discovery cutoff</td><td>26 February 2027. Source ECF 24 para 5.</td><td>ECF 36 para 1: "completed by March 26, 2027"</td><td>Row still shows the old date. Verification entry (2026-09-15) predates ECF 36.</td></tr><tr><td>DK-107</td><td>Defendant expert disclosures</td><td>16 April 2027. Source ECF 24 para 6.</td><td>ECF 36 para 2: "Defendant shall serve its expert disclosures by May 14, 2027."</td><td>Row still shows the old date. Verification entry (2026-09-15) predates ECF 36.</td></tr><tr><td>DK-112</td><td>Rebuttal expert disclosures</td><td>7 May 2027. Period as written: "within 21 days after service of Defendant's expert disclosures". Source ECF 24 para 6.</td><td>ECF 36 para 2 moves the Defendant's expert date, which is this row's trigger, to May 14, 2027. ECF 36 does not mention the rebuttal period.</td><td>The period is unchanged but its trigger has moved. The row's date may no longer be right. I have not recalculated it. The row does not say which Defendant date it was counted from. Also a calculation row (section 6).</td></tr></tbody></table></div><p>**For a lawyer <code>[review]</code>:** ECF 36 ends by saying "All other dates in the Scheduling Order remain in effect". It does not mention the reset in ECF 31, which came four days earlier. I read ECF 31 as still standing, because ECF 36 changes only the dates it lists. A lawyer should confirm that the status conference is 17 December.</p><p>Note that DK-106 and DK-108 were updated from ECF 36 and verified on 25 November, but DK-105 and DK-107, from the same order, were not.</p><h3>5. No source, or source not supplied</h3><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Event</th><th scope="col">Register says</th><th scope="col">Source cited</th><th scope="col">Result</th></tr></thead><tbody><tr><td>DK-114</td><td>Deposition of J. Whitcombe</td><td>20 January 2027, 9:30 AM</td><td>"Notice of deposition served 2026-11-10"</td><td>Source not supplied. I could not check the date or time. Not found in ECF 24, 31 or 36. Verification cell is blank.</td></tr><tr><td>DK-115</td><td>Preliminary status conference</td><td>See Mismatches</td><td>"Clerk's notice"</td><td>Source not supplied, and no supplied document vacates it.</td></tr></tbody></table></div><p>No row has no source at all.</p><h3>6. Calculations not checked, and rule-based rows not checked</h3><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Event</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td>DK-111</td><td>Motions in limine, 3 September 2027</td><td>Calculation not checked</td><td>ECF 24 para 8 says "no later than 30 days before trial". The row records the same period and the same trigger (the trial). ECF 36 denies a continuance of trial, so the trial date in DK-110 is unchanged. I have not counted back from trial and I do not say whether 3 September 2027 is right. Verification cell is blank.</td></tr><tr><td>DK-112</td><td>Rebuttal expert disclosures, 7 May 2027</td><td>Calculation not checked (also Changed)</td><td>ECF 24 para 6: "within 21 days after service of Defendant's expert disclosures". The row records the same period. Not recalculated. See section 4. Verification cell is blank.</td></tr><tr><td>DK-113</td><td>Answer to counterclaim, 8 December 2026</td><td>Rule-based, not checked</td><td>The source is "Rules of civil procedure". No document I was given sets this date, and the row shows no trigger. Not checked. This is not a finding that the row is wrong. The date is 8 days away, so a person should confirm its basis soon.</td></tr></tbody></table></div><p>The firm has not said that calculated dates may be checked, and no counting rule or holiday list was supplied. So I calculated nothing.</p><h3>7. Unclear pairing and duplicates</h3><ul><li>Unclear pairing: none.</li><li>Duplicates: none. DK-106 and DK-107 share a date (16 April 2027) but are different events for different parties. Note that DK-107's date no longer matches ECF 36 (section 4).</li></ul><h3>8. Matches</h3><p>6 rows agree with the document in event, date, time, place, case number and status: DK-101, DK-102, DK-104, DK-106, DK-108 and DK-110. DK-104 and DK-110 rest on ECF 24, and ECF 36 says their dates remain in effect. DK-106 and DK-108 rest on ECF 36. DK-101 and DK-102 are Done and were not checked for completion. A match is not a verification. Row-by-row locators are on request.</p><h3>9. Proposed register changes</h3><p>All proposed. Nothing is applied. A person must review each one. The "Verified by and date" cell is left for a person to fill in.</p><div class="doc__table" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Change proposed</th><th scope="col">Basis</th></tr></thead><tbody><tr><td>DK-103</td><td>Date 2026-12-17. Time and place "10:30 AM, in person, Courtroom 4B". Note that lead trial counsel must attend. Source ECF 31 (text-only entry).</td><td>ECF 31</td></tr><tr><td>DK-105</td><td>Date 2027-03-26. Source ECF 36 para 1.</td><td>ECF 36 para 1</td></tr><tr><td>DK-107</td><td>Date 2027-05-14. Source ECF 36 para 2.</td><td>ECF 36 para 2</td></tr><tr><td>DK-109</td><td>Time "10:00 AM Courtroom 4B".</td><td>ECF 24 para 9</td></tr><tr><td>DK-112</td><td>No date proposed. A person should re-derive it from the new Defendant date, using the firm's own counting rule.</td><td>ECF 36 para 2</td></tr><tr><td>DK-115</td><td>No change proposed. A person should find the Clerk's notice or the docket entry that vacated it, and confirm the status.</td><td>Not supplied</td></tr><tr><td>DK-114</td><td>No change proposed. Obtain the notice of deposition.</td><td>Not supplied</td></tr><tr><td>New</td><td>Joint status report on discovery progress. Filing. Both parties. Date 2027-02-12. Source ECF 36 para 4. Responsible lawyer: for the docketing owner.</td><td>ECF 36 para 4</td></tr><tr><td>New</td><td>Defendant's response to Plaintiff's Second Set of Interrogatories. Service. Binds Defendant. Date: blank, not calculated. Period and trigger as written: "within 14 days of the date of this Order", Order dated 2026-11-24. Source ECF 36 para 5.</td><td>ECF 36 para 5</td></tr></tbody></table></div><h3>10. Not covered</h3><ul><li>The docket sheet, ECF 25 to 30, ECF 32 to 35 (including the joint motion at ECF 34) and any entry after ECF 36.</li><li>The Clerk's notice cited by DK-115 and the notice of deposition cited by DK-114.</li><li>Rules and statutes behind DK-113, and any other rule-based deadline that has no row.</li><li>Whether any event has taken place, including the rows marked Done.</li><li>Any matter other than Harlow v. Brightwater.</li></ul><p>This check covers only the rows and documents read. A match is not a verification. Deadlines that arise from rules, statutes or documents not supplied are not checked.</p><h3>Questions, with the defaults I used</h3><ol><li><strong>Which party does the firm act for?</strong> I assumed neither, so I could not say whether the interrogatory response binds our side.</li><li><strong>Who keeps the docket, and who must be told at once?</strong> Not set. I used the default below.</li><li><strong>What is the urgent window?</strong> Not set. I used 7 days.</li><li><strong>Who may receive this check?</strong> I have not assumed it can go beyond the legal team. Please confirm before it does. I can give a shorter version without the legal flags.</li><li><strong>Can you send the docket sheet?</strong> Without it I cannot list entries that may change dates.</li></ol><h3>Who to tell</h3><p>The mismatches, the changed rows and the unregistered dates should go to the responsible lawyers named in the register: M. Castellano for DK-103, DK-109 and DK-115, and D. Okafor for DK-105, DK-107, DK-112 and DK-114. The owner of the interrogatory response is not known. No docketing owner has been named, so tell the person who keeps the firm's docket.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="run-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="run-title">How it was run</h2>
+        </div>
+        <div class="doc">
+<ul><li><strong>Date of the run.</strong> 27 November 2026.</li><li><strong>Model.</strong> A Claude Sonnet model, run as a separate agent that had not seen the list of planted problems. The exact version was not recorded.</li><li><strong>Where.</strong> Outside Microsoft 365 Copilot. The skill has not been run in Copilot.</li><li><strong>What the model was given.</strong> The skill's SKILL.md and its firm positions file, with every position "Not set", as its instructions. The three court documents and the register as attachments. It was told to read no other file and not to search the web.</li><li><strong>One instruction added for the recording.</strong> Where the skill says to ask the user a question, the model was told to state the question in its answer and go on with the stated default, so that the run could finish in one turn.</li><li><strong>Editing.</strong> None. The output is published as the model wrote it.</li><li><strong>Not done.</strong> No second run, no run in Copilot, and no check of the output by a docketing professional or a lawyer.</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__name">Bringdown</p>
+        <p>Published by <a href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a>, a board-level AI governance advisory.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="skills.html">Skills</a>
+          <a href="deal-bringdown.html">Deal Bringdown</a>
+          <a href="brief.html">Sample brief</a>
+          <a href="firm.html">For firms</a>
+          <a href="readiness.html">SharePoint readiness</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+      <div>
+        <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
+        <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
+        <p>No analytics, forms or payment processing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

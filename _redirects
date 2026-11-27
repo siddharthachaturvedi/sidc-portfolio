@@ -16,3 +16,6 @@
 /prompts/  https://prompts.sidc.ai/          302
 /skills    https://prompts.sidc.ai/skills/   302
 /skills/   https://prompts.sidc.ai/skills/   302
+
+# Bringdown, the legal skills site. Unlisted: noindex on every page, not in the sitemap.
+/deal   /deal/   301

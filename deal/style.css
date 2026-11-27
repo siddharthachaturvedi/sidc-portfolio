@@ -1,0 +1,3268 @@
+/*
+ * Deal Bringdown, by StratCorp.AI
+ *
+ * Eight pages share this file: the suite Home, Skills, Deal Bringdown,
+ * Sample brief, For firms, SharePoint readiness, Privacy and About.
+ * House style: upright Source Serif 4 semibold headings in burgundy, Inter
+ * body, white and cool grey surfaces, a 0.5rem radius, one small uppercase
+ * label. Motion lives in section 19 and is skipped entirely when the reader
+ * prefers reduced motion.
+ *
+ * Contents
+ *   1. Fonts
+ *   2. Tokens
+ *   3. Base and typography
+ *   4. Layout helpers
+ *   5. Label, buttons, links, tags
+ *   6. Header, navigation, status line
+ *   7. Home: hero and the conflict figure
+ *   8. Home: get it (two paths) and the two doors
+ *   9. Sample brief (interactive demo, compact and full)
+ *  10. Ruled tables
+ *  11. Privacy: boundary diagram and facts
+ *  12. Firm setup: offers and the backing block
+ *  13. About: release record and questions
+ *  14. Suite home: library index, plain figure, practice areas, roadmap
+ *  15. Skills catalogue: filters, rows, pick list
+ *  16. SharePoint readiness: the four stages
+ *  17. Sub-page heads
+ *  18. Footer
+ *  19. Motion
+ *  20. Reduced motion and print
+ */
+
+/* ==========================================================================
+   1. Fonts (self-hosted, variable, upright only)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-var-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-var-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   2. Tokens
+   ========================================================================== */
+
+:root {
+  /* StratCorp.AI brand */
+  --burgundy: oklch(0.445 0.125 12.1);       /* #8B2F41 */
+  --burgundy-dark: oklch(0.266 0.058 4.3);   /* #3C1822, button hover */
+  --rose: oklch(0.76 0.067 11.6);            /* #D8A0A6 */
+  --blush: oklch(0.905 0.026 8.6);           /* #F0D9DC */
+
+  /* StratCorp.AI neutrals: white and cool grey */
+  --page: oklch(1 0 0);
+  --grey: oklch(0.967 0.003 264.5);          /* hsl(220 14.3% 95.9%) */
+  --rule: oklch(0.928 0.006 264.5);          /* hsl(220 13% 91%) */
+  --rule-strong: oklch(0.823 0.011 264.5);
+  --ink: oklch(0.2 0.025 262);
+  --ink-soft: oklch(0.44 0.027 264.3);       /* 8:1 on white, 7:1 on grey */
+  --mark: oklch(0.94 0.03 8.6);
+
+  /* The hero figure sits on one dark panel so the light can be seen */
+  --on-dark: oklch(0.96 0.012 10);
+  --on-dark-soft: oklch(0.85 0.035 11);
+  --dark-raised: oklch(0.32 0.062 5);
+  --dark-rule: oklch(1 0 0 / 0.16);
+  --light: oklch(0.88 0.055 40);             /* pale rose-gold */
+
+  /* Type */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text-fine: 0.8125rem;   /* 13px, smallest allowed */
+  --text-small: 0.875rem;   /* 14px, secondary */
+  --text-ui: 0.9375rem;     /* 15px, controls */
+  --text-body: 1.0625rem;   /* 17px */
+  --text-prose: 1.125rem;   /* 18px */
+  --text-lede: 1.25rem;     /* 20px */
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --wrap: 70rem;
+  --section-y: clamp(4rem, 9vw, 7rem);
+
+  /* Shape */
+  --radius: 0.5rem;
+
+  /* Stacking order, lowest to highest */
+  --z-raised: 1;
+  --z-header: 20;
+  --z-menu: 30;
+  --z-skip: 40;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-h: 4rem;
+}
+
+/* ==========================================================================
+   3. Base and typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: normal;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.125rem, 1.3rem + 2.9vw, 3.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 0.9em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+blockquote {
+  margin: 0;
+}
+
+em,
+i,
+cite,
+address {
+  font-style: normal;
+}
+
+a {
+  color: var(--burgundy);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--burgundy-dark);
+  text-decoration-thickness: 2px;
+}
+
+/* Marked words in quoted evidence. A gradient, so it can sweep in (see 19). */
+mark {
+  padding: 0.05em 0.1em;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--rose) 2px, var(--mark) 2px) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: var(--z-skip);
+  padding: 0.7rem 1rem;
+  background: var(--burgundy);
+  color: var(--page);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--page);
+}
+
+/* ==========================================================================
+   4. Layout helpers
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--grey {
+  background: var(--grey);
+}
+
+.section--rule {
+  border-top: 1px solid var(--rule);
+}
+
+.section__head {
+  max-width: 42rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section__head h2 + p {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.section__head .actions {
+  margin-top: 1.25rem;
+}
+
+/* Heading on the left, content on the right */
+.split {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.split > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .split > .section__head {
+    margin-bottom: 0;
+  }
+
+  .split--even {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+.dash-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.dash-list li + li {
+  margin-top: 0.4rem;
+}
+
+.dash-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.8em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--burgundy);
+}
+
+.fine {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   5. Label, buttons, links, tags
+   ========================================================================== */
+
+/* The one label system: small, uppercase, tracked, burgundy */
+.label a {
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.label {
+  margin: 0 0 0.75rem;
+  color: var(--burgundy);
+  font-family: var(--font-ui);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid var(--burgundy);
+  border-radius: var(--radius);
+  background: var(--burgundy);
+  color: var(--page);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out-quart), border-color 160ms var(--ease-out-quart), color 160ms var(--ease-out-quart), transform 90ms var(--ease-out-quart);
+}
+
+.btn:hover {
+  background: var(--burgundy-dark);
+  border-color: var(--burgundy-dark);
+  color: var(--page);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* One sheen crosses the hero's primary button, once (see 19) */
+.btn--sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, oklch(0.88 0.055 40 / 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn--small {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: var(--text-ui);
+  white-space: nowrap;
+}
+
+.btn--ghost {
+  background: var(--page);
+  color: var(--burgundy);
+}
+
+/* A quiet text link that still gives a 44px target */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Status tag */
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--blush);
+  color: var(--burgundy-dark);
+  font-family: var(--font-ui);
+  font-size: var(--text-fine);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.finding-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Copy button: the tick is drawn when the copy succeeds (see 19) */
+.tick {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-copied .tick {
+  display: block;
+}
+
+html:not(.js) #copy-prompt {
+  display: none;
+}
+
+/* ==========================================================================
+   6. Header, navigation, status line
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--page);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.brand__product {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand__product img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand__house {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.site-nav ul a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Underline that grows from the left on hover and stays on the current page */
+.site-nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.45rem;
+  height: 2px;
+  background: var(--burgundy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out-quart);
+}
+
+.site-nav ul a:hover,
+.site-nav ul a[aria-current] {
+  color: var(--burgundy);
+}
+
+.site-nav ul a:hover::after,
+.site-nav ul a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+  .brand {
+    flex: none;
+  }
+}
+
+/* Narrow screens. Without JavaScript the nav simply wraps under the brand. */
+@media (max-width: 999px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .site-nav ul {
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .js .site-header__inner {
+    flex-wrap: nowrap;
+    padding-block: 0;
+  }
+
+  .js .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: var(--z-menu);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0.25rem var(--gutter) 1.5rem;
+    background: var(--page);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .js .site-nav.is-open {
+    display: flex;
+  }
+
+  .js .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .js .site-nav ul a {
+    display: flex;
+    min-height: 3.25rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-body);
+  }
+
+  .js .site-nav ul a::after {
+    display: none;
+  }
+
+  .js .site-nav .btn {
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+}
+
+/* One slim line of release status, Home only */
+.status-line {
+  background: var(--grey);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.status-line p {
+  max-width: none;
+  padding-block: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.status-line a {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. Home: hero and the conflict figure
+   ========================================================================== */
+
+.hero {
+  padding-block: clamp(3rem, 7vw, 6rem) var(--section-y);
+}
+
+.hero__grid {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.hero__grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+}
+
+.hero__title {
+  max-width: 13em;
+}
+
+.lede {
+  max-width: 32em;
+  margin-top: 1.5rem;
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+.hero__copy .actions {
+  margin-top: 2.25rem;
+}
+
+.hero__name {
+  max-width: 32em;
+  margin-top: 2.5rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* Two sources above, the brief's finding below, joined by a bracket.
+   The figure is the page's one dark surface. */
+.conflict {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--burgundy-dark);
+  border-radius: var(--radius);
+  color: var(--on-dark);
+}
+
+.conflict .exhibit .label {
+  color: var(--light);
+}
+
+.conflict .exhibit mark {
+  background: linear-gradient(to top, var(--light) 2px, oklch(1 0 0 / 0.12) 2px) no-repeat 0 0 / 100% 100%;
+}
+
+.conflict__sources {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .conflict__sources {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.exhibit,
+.conflict__brief {
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-radius: var(--radius);
+}
+
+.exhibit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--dark-raised);
+  border: 1px solid var(--dark-rule);
+}
+
+.exhibit__quote {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.exhibit__cite {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-size: var(--text-small);
+  color: var(--on-dark-soft);
+}
+
+.conflict__join {
+  position: relative;
+  height: 1.25rem;
+  margin: 0 25% 1.25rem;
+  border: 1px solid var(--light);
+  border-top: 0;
+}
+
+.conflict__join::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 1.25rem;
+  border-left: 1px solid var(--light);
+}
+
+@media (max-width: 639px) {
+  .conflict__join {
+    height: 0;
+    margin-bottom: 2rem;
+    border: 0;
+  }
+
+  .conflict__join::after {
+    top: 0;
+    height: 2rem;
+  }
+}
+
+.conflict__brief {
+  background: var(--page);
+  border: 1px solid var(--page);
+  color: var(--ink);
+}
+
+.conflict__finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+}
+
+/* The title is quoted from the skill's output, where it follows an ID and a
+   colon. Capitalise its first letter for display only. */
+.conflict__finding-title {
+  display: inline-block;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.conflict__finding-title::first-letter,
+.finding__title::first-letter {
+  text-transform: uppercase;
+}
+
+.conflict__text {
+  margin-top: 0.6rem;
+}
+
+.conflict figcaption {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: var(--text-small);
+  color: var(--on-dark-soft);
+}
+
+/* Border beam: a ring one pixel wide (masked), with a soft light inside it
+   that travels the card's edge. Invisible unless its animation runs. */
+.beam {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.beam__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11rem;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, oklch(0.97 0.02 40) 0, var(--light) 35%, transparent);
+  offset-path: rect(0 100% 100% 0 round 0.5rem);
+  offset-anchor: 50% 50%;
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+}
+
+/* ==========================================================================
+   8. Home: get it (two paths) and the two doors
+   ========================================================================== */
+
+.paths {
+  display: grid;
+  gap: 3.5rem clamp(2.5rem, 6vw, 5rem);
+}
+
+.paths > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .paths {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .paths > * + * {
+    padding-left: clamp(2.5rem, 6vw, 5rem);
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.path h3 + p {
+  margin-top: 0.75rem;
+}
+
+.path .actions {
+  margin-top: 1.5rem;
+}
+
+.path .fine {
+  margin-top: 1.25rem;
+}
+
+/* The five places to click in Copilot Chat, in order. After a download
+   click each row lights in turn (see 19). */
+.install {
+  margin-top: 1.75rem;
+  counter-reset: install;
+  border-top: 1px solid var(--rule);
+}
+
+.install li {
+  position: relative;
+  counter-increment: install;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 500;
+}
+
+.install li::before {
+  content: counter(install);
+  flex: none;
+  width: 1.25rem;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.install li::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--blush);
+  opacity: 0;
+}
+
+.install {
+  position: relative;
+  z-index: 0;
+}
+
+.copy-status {
+  min-height: 1.6em;
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* Collapsed block holding the full prompt text */
+.prompt-box {
+  margin-top: 1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.prompt-box summary {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--burgundy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Readable sans text, not monospace. Scrolls inside its box. */
+.prompt-box pre {
+  max-height: 24rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  background: var(--grey);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Two quiet doors to the other pages */
+.doors {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 800px) {
+  .doors {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .door + .door {
+    padding-left: clamp(1.5rem, 4vw, 3rem);
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.door {
+  position: relative;
+  display: block;
+  padding: 2rem 3rem 2rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.door__q {
+  display: block;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.door__a {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+/* Spotlight: a faint light follows the pointer across the doors and the
+   offers. The script sets --x and --y; pointer devices only. */
+.spot {
+  position: relative;
+}
+
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(18rem circle at var(--x, 50%) var(--y, 50%), oklch(0.905 0.026 8.6 / 0.55), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-out;
+}
+
+.doors,
+.offers {
+  position: relative;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before {
+    opacity: 1;
+  }
+}
+
+/* A drawn chevron, not a glyph. It nudges forward on hover. */
+.door::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-top: 2px solid var(--burgundy);
+  border-right: 2px solid var(--burgundy);
+  transform: translateY(-50%) rotate(45deg);
+  transition: transform 220ms var(--ease-out-quart);
+}
+
+.door:hover::after {
+  transform: translate(0.35rem, -50%) rotate(45deg);
+}
+
+.door:hover .door__q {
+  color: var(--burgundy-dark);
+}
+
+/* ==========================================================================
+   9. Sample brief (interactive demo, compact and full)
+   ========================================================================== */
+
+.demo {
+  background: var(--page);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+
+/* Until the script has built the demo, only the static fallback shows */
+.demo:not(.is-ready) > :not(.demo__fallback) {
+  display: none;
+}
+
+.demo__fallback {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.demo__fallback details {
+  margin-top: 1rem;
+}
+
+.demo__fallback summary {
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo__fallback pre {
+  font-size: var(--text-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.demo__tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem clamp(0.75rem, 2.5vw, 1.75rem) 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.demo__tab {
+  flex: none;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo__tab:hover {
+  color: var(--ink);
+}
+
+.demo__tab[aria-selected="true"] {
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+}
+
+.demo__tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.demo__body {
+  display: grid;
+}
+
+.demo__brief {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.demo__title {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+}
+
+/* Verbatim text from the skill keeps its own line breaks */
+.demo__intro,
+.finding__text,
+.evidence__quote {
+  white-space: pre-line;
+}
+
+.demo__intro {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* Column labels for the findings, shown only when the columns exist */
+.findings-head {
+  display: none;
+}
+
+.findings {
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Narrow layout: ID and status share a line, the finding sits below */
+.finding {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.finding__main,
+.finding__status {
+  min-width: 0;
+}
+
+.finding__main {
+  grid-column: 1 / -1;
+}
+
+.finding__title {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-prose);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.finding__text {
+  margin-top: 0.5rem;
+}
+
+/* Home shows a short preview; the full text is on the Sample brief page */
+.demo--compact .finding__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.finding__refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.finding__refs-label {
+  margin-right: 0.25rem;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 1200px), (min-width: 640px) and (max-width: 899px) {
+  .findings-head,
+  .finding {
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 8.5rem);
+  }
+
+  .findings-head {
+    display: grid;
+    gap: 0 1.25rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+    color: var(--burgundy);
+    font-size: var(--text-fine);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .findings-head + .findings {
+    margin-top: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .finding {
+    align-items: start;
+  }
+
+  .finding:first-child {
+    border-top: 0;
+  }
+
+  .finding .finding-id {
+    padding-top: 0.3rem;
+  }
+
+  .finding__status {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .finding__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Source reference buttons */
+.ref {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart), color 140ms var(--ease-out-quart), transform 90ms var(--ease-out-quart);
+}
+
+.ref:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+.ref:active {
+  transform: scale(0.97);
+}
+
+.ref.is-same-source {
+  border-color: var(--burgundy);
+  border-style: dashed;
+}
+
+.ref[aria-pressed="true"] {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--page);
+}
+
+/* Cited source panel */
+.demo__aside {
+  min-width: 0;
+}
+
+.evidence {
+  padding: 1.15rem 1.25rem 1.3rem;
+  background: var(--grey);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.demo__aside .evidence {
+  margin: 0 clamp(1.25rem, 3vw, 2.25rem) 1.5rem;
+}
+
+.finding__slot .evidence {
+  margin-top: 1rem;
+}
+
+/* The stage holds the live content and, briefly, a fading copy of the old */
+.evidence__stage {
+  position: relative;
+  overflow: clip;
+}
+
+.evidence__ghost {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+.evidence__file {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.evidence__meta {
+  margin-top: 0.15rem;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.evidence__quote {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.evidence__note,
+.evidence__empty {
+  margin-top: 0.9rem;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.evidence__empty {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .demo__body {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  }
+
+  .demo__aside {
+    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem) 0;
+  }
+
+  /* Long excerpts scroll inside the panel so it can stay beside the finding */
+  .demo__aside .evidence {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    max-height: calc(100vh - var(--header-h) - 2.5rem);
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.demo__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1.25rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--rule);
+}
+
+.demo__run {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.demo__raw {
+  padding: 0 clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.demo__raw-label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.demo__raw pre {
+  max-height: 30rem;
+  margin: 0.6rem 0 0;
+  padding: 1.1rem 1.25rem;
+  overflow: auto;
+  background: var(--grey);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.after-demo {
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   10. Ruled tables
+   ========================================================================== */
+
+.ruled {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ruled thead th {
+  padding: 0 1.25rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--burgundy);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ruled tbody th,
+.ruled tbody td {
+  padding: 1rem 1.25rem 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.ruled tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ruled tbody td {
+  color: var(--ink-soft);
+}
+
+.ruled tr > :last-child {
+  padding-right: 0;
+}
+
+.ruled--pairs tbody th {
+  width: 32%;
+}
+
+/* On narrow screens each row becomes a short block */
+@media (max-width: 639px) {
+  .ruled thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ruled,
+  .ruled tbody,
+  .ruled tr,
+  .ruled tbody th,
+  .ruled tbody td {
+    display: block;
+    width: auto;
+  }
+
+  .ruled tbody tr {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ruled tbody tr:first-child {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .ruled tbody th,
+  .ruled tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ruled tbody td {
+    margin-top: 0.25rem;
+  }
+}
+
+.callout {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  max-width: 62ch;
+  background: var(--grey);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   11. Privacy: boundary diagram and facts
+   ========================================================================== */
+
+.boundary {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.boundary__publisher,
+.boundary__tenant {
+  border-radius: var(--radius);
+}
+
+.boundary__publisher {
+  align-self: center;
+  padding: 1.15rem 1.25rem;
+  border: 1px dashed var(--rule-strong);
+}
+
+.boundary__tenant {
+  padding: 1.25rem 1.4rem 1.4rem;
+  border: 1px solid var(--burgundy);
+}
+
+.boundary__name {
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.boundary__desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--text-ui);
+  color: var(--ink-soft);
+}
+
+/* One-way connector from publisher to tenant. Drawn in CSS, no glyphs. */
+.boundary__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+}
+
+.boundary__link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--burgundy);
+  transform-origin: top;
+}
+
+.boundary__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1px solid var(--burgundy);
+  border-bottom: 1px solid var(--burgundy);
+  transform: translate(-50%, -2px) rotate(45deg);
+}
+
+.boundary__link-label {
+  position: relative;
+  z-index: var(--z-raised);
+  padding: 0.2rem 0.6rem;
+  background: var(--page);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.boundary__flow {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 0.4rem;
+}
+
+.boundary__flow li {
+  position: relative;
+  padding: 0.9rem 1.1rem 1rem;
+  background: var(--grey);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+/* Connector between flow steps: vertical on narrow screens */
+.boundary__flow li + li::before {
+  content: "";
+  position: absolute;
+  left: 1.75rem;
+  top: -1.75rem;
+  height: 1.75rem;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.boundary__step {
+  display: block;
+  font-weight: 600;
+}
+
+.boundary figcaption {
+  margin-top: 1rem;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .boundary {
+    grid-template-columns: minmax(0, 15rem) minmax(8rem, 12rem) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .boundary figcaption {
+    grid-column: 1 / -1;
+  }
+
+  .boundary__link {
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .boundary__link::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    border-left: 0;
+    border-top: 1px solid var(--burgundy);
+    transform-origin: left;
+  }
+
+  .boundary__link::after {
+    left: auto;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-2px, -50%) rotate(-45deg);
+  }
+
+  .boundary__link-label {
+    max-width: 8rem;
+  }
+
+  .boundary__flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  /* Connector between flow steps: horizontal on wide screens */
+  .boundary__flow li + li::before {
+    left: -2rem;
+    top: 50%;
+    width: 2rem;
+    height: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+}
+
+.facts {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+}
+
+.facts > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.facts h3 + p {
+  margin-top: 0.5rem;
+}
+
+.facts .dash-list {
+  margin-top: 0.9rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   12. Firm setup: offers and the backing block
+   ========================================================================== */
+
+.offers {
+  display: grid;
+  gap: 3rem clamp(2.5rem, 6vw, 5rem);
+}
+
+.offers > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .offers > * + * {
+    padding-left: clamp(2.5rem, 6vw, 5rem);
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.offer__price {
+  margin-top: 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 1.8rem + 1.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.offer__price span {
+  margin-left: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.offer__list {
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.offer__list li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.offer .actions {
+  margin-top: 1.75rem;
+}
+
+.offer .fine {
+  margin-top: 1rem;
+}
+
+.tested {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tested div {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.tested div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tested dt {
+  font-weight: 600;
+}
+
+.tested dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 640px) {
+  .tested div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+.back__body p + .actions {
+  margin-top: 1.75rem;
+}
+
+.back__body .dash-list {
+  margin-top: 1rem;
+}
+
+.back__body .dash-list + p {
+  margin-top: 1.25rem;
+}
+
+.back__note {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   13. About: release record and questions
+   ========================================================================== */
+
+.record h3 {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+
+.record h3:first-of-type {
+  margin-top: 0;
+}
+
+.record h3 + p,
+.record h3 + ul {
+  margin-top: 0.5rem;
+}
+
+.record li {
+  max-width: 68ch;
+}
+
+.faq details {
+  border-top: 1px solid var(--rule);
+}
+
+.faq details:first-child {
+  border-top-color: var(--rule-strong);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq summary {
+  position: relative;
+  padding: 1.1rem 2.75rem 1.1rem 0;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus sign that becomes a minus when open */
+.faq summary::before,
+.faq summary::after {
+  content: "";
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  width: 0.9rem;
+  height: 1px;
+  background: var(--burgundy);
+  transition: transform 220ms var(--ease-out-quart);
+}
+
+.faq summary::after {
+  transform: rotate(90deg);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faq summary:hover {
+  color: var(--burgundy-dark);
+}
+
+.faq__answer {
+  padding-bottom: 1.4rem;
+}
+
+.link-list li + li {
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   14. Suite home: library index, plain figure, practice areas, roadmap
+   ========================================================================== */
+
+/* The library as a quiet index on the page's one dark panel. The single
+   available row is raised; the beam traces it once (see 19). */
+.index {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--burgundy-dark);
+  border-radius: var(--radius);
+  color: var(--on-dark);
+}
+
+.index .label {
+  color: var(--light);
+}
+
+.index__rows {
+  border-top: 1px solid var(--dark-rule);
+}
+
+.index__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--dark-rule);
+  color: var(--on-dark-soft);
+}
+
+.index__title {
+  grid-column: 1;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.index__area {
+  grid-column: 1;
+  font-size: var(--text-small);
+}
+
+.index__status {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: var(--text-fine);
+  white-space: nowrap;
+}
+
+.index__row--lit {
+  margin-block: 0.6rem;
+  background: var(--dark-raised);
+  border: 1px solid var(--dark-rule);
+  border-radius: var(--radius);
+  color: var(--on-dark);
+}
+
+.index__row--lit .index__title {
+  font-weight: 600;
+}
+
+.index__row--lit .index__status {
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--light);
+  color: var(--burgundy-dark);
+  font-weight: 600;
+}
+
+.index__more {
+  padding: 0.9rem 0.9rem 0;
+  font-size: var(--text-small);
+  color: var(--on-dark-soft);
+}
+
+.index figcaption {
+  margin-top: 1rem;
+  padding-inline: 0.9rem;
+  font-size: var(--text-small);
+  color: var(--on-dark-soft);
+}
+
+/* The tracker-versus-contract figure again, compact and on a light surface.
+   Same markup as the Deal Bringdown hero, without the dark panel or light. */
+.conflict.conflict--plain {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.conflict--plain .exhibit {
+  background: var(--page);
+  border-color: var(--rule);
+}
+
+.conflict--plain .exhibit .label {
+  color: var(--burgundy);
+}
+
+.conflict--plain .exhibit mark {
+  background: linear-gradient(to top, var(--rose) 2px, var(--mark) 2px) no-repeat 0 0 / 100% 100%;
+}
+
+.conflict--plain .exhibit__cite,
+.conflict--plain figcaption {
+  color: var(--ink-soft);
+}
+
+.conflict--plain .conflict__join,
+.conflict--plain .conflict__join::after {
+  border-color: var(--rule-strong);
+}
+
+.conflict--plain .conflict__brief {
+  border-color: var(--burgundy);
+}
+
+/* The themes, each a link into the catalogue */
+.areas {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  border-top: 1px solid var(--rule-strong);
+}
+
+@media (min-width: 640px) {
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+@media (min-width: 1000px) {
+  .areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.area-card {
+  display: block;
+  padding: 1.5rem 0 1.6rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.area-card__name {
+  display: block;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.area-card:hover .area-card__name {
+  color: var(--burgundy-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.area-card__count {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.area-card__egs {
+  display: block;
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.area-card__eg {
+  display: block;
+}
+
+/* Where this is going: a real sequence of three */
+.roadmap {
+  counter-reset: road;
+  border-bottom: 1px solid var(--rule);
+}
+
+.roadmap li {
+  counter-increment: road;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.roadmap li:first-child {
+  border-top-color: var(--rule-strong);
+}
+
+.roadmap li::before {
+  content: counter(road);
+  grid-row: 1 / span 3;
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.roadmap li > * {
+  grid-column: 2;
+}
+
+.roadmap .label {
+  margin-bottom: 0.3rem;
+}
+
+.roadmap h3 + p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   15. Skills catalogue: filters, rows, pick list
+   The rows are static HTML written by scripts/build-catalogue.py. The
+   script adds the filters and the pick boxes; without it the list is whole.
+   ========================================================================== */
+
+.tools {
+  margin-bottom: 1rem;
+}
+
+.tools__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart), color 140ms var(--ease-out-quart);
+}
+
+.chip:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+.chip__n {
+  margin-left: 0.4rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--page);
+}
+
+.chip[aria-pressed="true"] .chip__n {
+  color: inherit;
+}
+
+.tools__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field--grow {
+  flex: 1 1 14rem;
+}
+
+.field__label {
+  font-size: var(--text-fine);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.field select,
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.tools__count {
+  margin-top: 1rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.area {
+  padding-top: 2.75rem;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.area[hidden],
+.skill[hidden] {
+  display: none;
+}
+
+.area__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.area h2 {
+  font-size: 1.625rem;
+}
+
+.area__count {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+/* One row per skill. Narrow: title and status on a line, kind beneath. */
+.skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.3rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.skill__main {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.skill__status {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.skill__kind {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.skill__kind:empty {
+  display: none;
+}
+
+.skill__title {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-prose);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.skill__line {
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.skill__soon {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* The pick box, added by the script, takes a leading column */
+.has-picks .skill {
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+}
+
+.has-picks .skill__main,
+.has-picks .skill__kind {
+  grid-column: 2;
+}
+
+.has-picks .skill__status {
+  grid-column: 3;
+}
+
+.skill__pick {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.6rem 0 0 -0.75rem;
+  cursor: pointer;
+}
+
+.skill__pick input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--burgundy);
+  cursor: pointer;
+}
+
+@media (min-width: 720px) {
+  .skill {
+    grid-template-columns: minmax(0, 1fr) 6rem 8rem;
+  }
+
+  .skill__kind {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0.2rem;
+  }
+
+  .skill__kind:empty {
+    display: block;
+  }
+
+  .skill__status {
+    grid-column: 3;
+    padding-top: 0.15rem;
+  }
+
+  .has-picks .skill {
+    grid-template-columns: 2.75rem minmax(0, 1fr) 6rem 8rem;
+  }
+
+  .has-picks .skill__kind {
+    grid-column: 3;
+  }
+
+  .has-picks .skill__status {
+    grid-column: 4;
+  }
+}
+
+.catalogue__empty {
+  margin-top: 2.5rem;
+  font-weight: 500;
+}
+
+/* Stays within reach at the foot of the window while you tick rows */
+.pickbar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-block: 0.9rem;
+  background: var(--page);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.pickbar p {
+  font-weight: 500;
+}
+
+.catalogue__source {
+  margin-top: 1.5rem;
+}
+
+/* Themes hold groups, and groups hold the rows */
+.area__line {
+  max-width: 68ch;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.area__pack {
+  margin-left: 0.35rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.group {
+  margin-top: 2rem;
+}
+
+/* A theme's rows fold away on a phone; from 720px up they are always open */
+.area__body > summary {
+  display: inline-block;
+  margin-top: 1rem;
+  padding-block: 0.6rem;
+  color: var(--burgundy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.area__body > summary::-webkit-details-marker {
+  display: none;
+}
+
+.area__body[open] > summary .when-closed,
+.area__body:not([open]) > summary .when-open {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .area__body > summary {
+    display: none;
+  }
+}
+
+.group[hidden] {
+  display: none;
+}
+
+.group__title {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--burgundy);
+  font-family: var(--font-ui);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.skill__title a {
+  color: inherit;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.skill__title a:hover {
+  color: var(--burgundy);
+  text-decoration-color: currentColor;
+}
+
+.skill__draft {
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Skill pages: one per draft, with its instructions in full
+   -------------------------------------------------------------------------- */
+
+.crumbs a {
+  color: inherit;
+}
+
+.draft-note {
+  max-width: 62ch;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.doc {
+  max-width: 72ch;
+  font-size: var(--text-body);
+  overflow-wrap: break-word;
+}
+
+.doc > * + * {
+  margin-top: 1rem;
+}
+
+.doc h3 {
+  margin-top: 2.75rem;
+  font-size: 1.4375rem;
+}
+
+.doc > h3:first-child {
+  margin-top: 0;
+}
+
+.doc h4 {
+  margin-top: 2rem;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-prose);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 1.35rem;
+}
+
+.doc ul {
+  list-style: disc;
+}
+
+.doc ol {
+  list-style: decimal;
+}
+
+.doc li + li,
+.doc li > ul,
+.doc li > ol,
+.doc li > p + p {
+  margin-top: 0.4rem;
+}
+
+.doc li::marker {
+  color: var(--ink-soft);
+}
+
+.doc blockquote,
+.doc pre {
+  padding: 1rem 1.25rem;
+  background: var(--grey);
+  border-radius: var(--radius);
+}
+
+.doc blockquote > * + * {
+  margin-top: 0.75rem;
+}
+
+.doc pre {
+  overflow-x: auto;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.doc code {
+  padding: 0.1em 0.3em;
+  background: var(--grey);
+  border-radius: 4px;
+}
+
+.doc pre code,
+.doc blockquote code {
+  padding: 0;
+  background: none;
+}
+
+.doc__table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.doc table {
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+}
+
+.doc th,
+.doc td {
+  padding: 0.55rem 1rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  border-bottom-color: var(--rule-strong);
+  font-weight: 600;
+}
+
+.doc-more {
+  max-width: 72ch;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.doc-more + .doc-more {
+  margin-top: 0;
+  border-top-color: var(--rule);
+}
+
+.doc-more:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-more summary {
+  padding: 1rem 0;
+  color: var(--burgundy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doc-more summary:hover {
+  color: var(--burgundy-dark);
+}
+
+.doc-more .doc {
+  padding-bottom: 1.5rem;
+}
+
+.doc-more__file {
+  margin-left: 0.4rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-fine);
+  font-weight: 400;
+}
+
+.plain-steps {
+  padding-left: 1.35rem;
+  list-style: decimal;
+}
+
+.plain-steps li + li {
+  margin-top: 0.6rem;
+}
+
+.plain-steps + .fine {
+  margin-top: 1.25rem;
+}
+
+.near {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.near li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.near__group {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+/* ==========================================================================
+   16. SharePoint readiness: the four stages
+   ========================================================================== */
+
+.stages {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+  counter-reset: stage;
+}
+
+@media (min-width: 800px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stages > li {
+  counter-increment: stage;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.stages > li::before {
+  content: "Stage " counter(stage);
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--burgundy);
+  font-size: var(--text-fine);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.stages .dash-list {
+  margin-top: 0.9rem;
+}
+
+.readiness__limits {
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   17. Sub-page heads
+   ========================================================================== */
+
+.page-head {
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.page-head h1 {
+  max-width: 16em;
+}
+
+.page-head .lede {
+  max-width: 36em;
+}
+
+.page-head .actions {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   18. Footer
+   ========================================================================== */
+
+.backing-line {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.backing-line p {
+  max-width: none;
+}
+
+.site-footer {
+  padding-block: 2.5rem 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 800px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.site-footer__name {
+  color: var(--burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.site-footer p + p {
+  margin-top: 0.5rem;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.site-footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   19. Motion
+   Every rule here sits inside a no-preference query. Keyframe animations
+   only define a "from" state, so content is at rest whenever an animation
+   is not running. Scroll reveals hide their start state only when the `js`
+   class is present (set by head.js, removed again if app.js never loads).
+   Only transform, opacity, clip-path, offset-distance, stroke-dashoffset and
+   paint-only properties (box-shadow for edge flashes, background-size for
+   marked words) are animated; never layout. Light is warm (pale rose-gold on
+   the dark hero panel, rose on white), slow, and never loops.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* --- Page changes: cross-document view transitions, shared header --- */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 160ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 360ms var(--ease-out-quart) both;
+  }
+
+  /* --- Hero light, runs once on load and then rests (about 4.8s) ---
+     The figure settles at once, so nothing waits on the light. Then a
+     beam traces the tracker card, then the contract card; the joining
+     line draws; the brief's edge flashes and its status lands; last,
+     one sheen crosses the primary button. */
+  .conflict {
+    animation: settle 600ms var(--ease-out-quart) both;
+  }
+
+  .conflict .exhibit .beam {
+    animation: beam-show 2800ms ease-out 400ms both;
+  }
+
+  .conflict .exhibit .beam__dot {
+    animation: beam-travel 2800ms cubic-bezier(0.45, 0.05, 0.25, 1) 400ms both;
+  }
+
+  .conflict .exhibit + .exhibit .beam,
+  .conflict .exhibit + .exhibit .beam__dot {
+    animation-delay: 1500ms;
+  }
+
+  .conflict__join {
+    animation: draw-down 520ms var(--ease-out-quart) 3700ms both;
+  }
+
+  .conflict__brief {
+    animation: edge-flash-dark 500ms var(--ease-out-expo) 4150ms;
+  }
+
+  .conflict__brief .pill {
+    animation: land 420ms var(--ease-out-expo) 4300ms;
+  }
+
+  .btn--sheen::after {
+    animation: sheen 1100ms var(--ease-out-quart) 4700ms;
+  }
+
+  /* --- Suite home: the index settles, a beam traces the one available
+     row once, its edge flashes and its status lands. Then it rests. --- */
+  .index {
+    animation: settle 600ms var(--ease-out-quart) both;
+  }
+
+  .index .beam {
+    animation: beam-show 3200ms ease-out 500ms both;
+  }
+
+  .index .beam__dot {
+    animation: beam-travel 3200ms cubic-bezier(0.45, 0.05, 0.25, 1) 500ms both;
+  }
+
+  .index__row--lit {
+    animation: edge-flash-dark 500ms var(--ease-out-expo) 3500ms;
+  }
+
+  .index__row--lit .index__status {
+    animation: land 420ms var(--ease-out-expo) 3650ms;
+  }
+
+  .index ~ * .btn--sheen::after,
+  .hero:has(.index) .btn--sheen::after {
+    animation-delay: 4000ms;
+  }
+
+  /* The plain figure on the suite home takes no part in the light */
+  .conflict.conflict--plain,
+  .conflict.conflict--plain .conflict__join,
+  .conflict.conflict--plain .conflict__brief,
+  .conflict.conflict--plain .conflict__brief .pill {
+    animation: none;
+  }
+
+  /* Where offset-path: rect() is missing, turn a conic gradient instead.
+     Where @property is missing too, the border simply stays as it is. */
+  @supports not (offset-path: rect(0 100% 100% 0 round 8px)) {
+    .beam__dot {
+      display: none;
+    }
+
+    .conflict .exhibit .beam {
+      background: conic-gradient(from var(--beam-angle), transparent 0 82%, var(--light) 92%, transparent 100%);
+      animation: beam-show 2800ms ease-out 400ms both, beam-turn 2800ms cubic-bezier(0.45, 0.05, 0.25, 1) 400ms both;
+    }
+
+    .conflict .exhibit + .exhibit .beam {
+      animation-delay: 1500ms;
+    }
+
+    .index .beam {
+      background: conic-gradient(from var(--beam-angle), transparent 0 82%, var(--light) 92%, transparent 100%);
+      animation: beam-show 3200ms ease-out 500ms both, beam-turn 3200ms cubic-bezier(0.45, 0.05, 0.25, 1) 500ms both;
+    }
+  }
+
+  /* --- Scroll reveal: install steps appear in the order you click them --- */
+  .js [data-reveal="steps"] > li {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+    transition: opacity 420ms var(--ease-out-quart), transform 520ms var(--ease-out-quart);
+  }
+
+  .js [data-reveal="steps"] > li:nth-child(2) { transition-delay: 110ms; }
+  .js [data-reveal="steps"] > li:nth-child(3) { transition-delay: 220ms; }
+  .js [data-reveal="steps"] > li:nth-child(4) { transition-delay: 330ms; }
+  .js [data-reveal="steps"] > li:nth-child(5) { transition-delay: 440ms; }
+
+  .js [data-reveal="steps"].is-in > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- Scroll reveal: table rows and list rows rise slightly, staggered --- */
+  .js [data-reveal="rows"] tbody tr,
+  .js [data-reveal="rows"] > li,
+  .js [data-reveal="rows"] > div {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 380ms var(--ease-out-quart), transform 460ms var(--ease-out-quart);
+  }
+
+  .js [data-reveal="rows"] tbody tr:nth-child(2),
+  .js [data-reveal="rows"] > :nth-child(2) { transition-delay: 60ms; }
+  .js [data-reveal="rows"] tbody tr:nth-child(3),
+  .js [data-reveal="rows"] > :nth-child(3) { transition-delay: 120ms; }
+  .js [data-reveal="rows"] tbody tr:nth-child(4),
+  .js [data-reveal="rows"] > :nth-child(4) { transition-delay: 180ms; }
+  .js [data-reveal="rows"] tbody tr:nth-child(5),
+  .js [data-reveal="rows"] > :nth-child(5) { transition-delay: 240ms; }
+  .js [data-reveal="rows"] tbody tr:nth-child(n + 6),
+  .js [data-reveal="rows"] > :nth-child(n + 6) { transition-delay: 300ms; }
+
+  .js [data-reveal="rows"].is-in tbody tr,
+  .js [data-reveal="rows"].is-in > li,
+  .js [data-reveal="rows"].is-in > div {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- Scroll reveal: the boundary diagram draws its one-direction arrow,
+     then the three steps inside the tenant follow in order --- */
+  .js [data-reveal="draw"] .boundary__link::before {
+    transform: scale(0);
+    transition: transform 700ms var(--ease-out-expo) 150ms;
+  }
+
+  .js [data-reveal="draw"] .boundary__link::after,
+  .js [data-reveal="draw"] .boundary__link-label {
+    opacity: 0;
+    transition: opacity 300ms ease-out 700ms;
+  }
+
+  .js [data-reveal="draw"] .boundary__flow li {
+    opacity: 0;
+    transition: opacity 420ms var(--ease-out-quart) 900ms;
+  }
+
+  .js [data-reveal="draw"] .boundary__flow li:nth-child(2) { transition-delay: 1050ms; }
+  .js [data-reveal="draw"] .boundary__flow li:nth-child(3) { transition-delay: 1200ms; }
+
+  .js [data-reveal="draw"].is-in .boundary__link::before {
+    transform: none;
+  }
+
+  .js [data-reveal="draw"].is-in .boundary__link::after,
+  .js [data-reveal="draw"].is-in .boundary__link-label,
+  .js [data-reveal="draw"].is-in .boundary__flow li {
+    opacity: 1;
+  }
+
+  /* --- Demo: findings stagger in when a view is shown --- */
+  .findings.is-fresh .finding {
+    animation: rise 360ms var(--ease-out-quart) both;
+  }
+
+  .findings.is-fresh .finding:nth-child(2) { animation-delay: 60ms; }
+  .findings.is-fresh .finding:nth-child(3) { animation-delay: 120ms; }
+  .findings.is-fresh .finding:nth-child(4) { animation-delay: 180ms; }
+  .findings.is-fresh .finding:nth-child(n + 5) { animation-delay: 240ms; }
+
+  /* --- Demo: the source panel cross-fades, then the marked words sweep --- */
+  .evidence__ghost {
+    animation: fade-out 200ms ease-out both;
+  }
+
+  .evidence__content.is-entering {
+    animation: fade-in 300ms ease-out 80ms both;
+  }
+
+  .evidence__content.is-entering mark {
+    animation: mark-sweep 620ms var(--ease-out-quart) 280ms both;
+  }
+
+  .evidence.is-flash {
+    animation: edge-flash 450ms var(--ease-out-expo) both;
+  }
+
+  /* --- After a download click, the five install steps light in order --- */
+  .install.is-lit li::after {
+    animation: step-light 900ms var(--ease-out-quart) both;
+  }
+
+  .install.is-lit li:nth-child(2)::after { animation-delay: 320ms; }
+  .install.is-lit li:nth-child(3)::after { animation-delay: 640ms; }
+  .install.is-lit li:nth-child(4)::after { animation-delay: 960ms; }
+  .install.is-lit li:nth-child(5)::after { animation-delay: 1280ms; }
+
+  /* --- Small things: on a successful copy the button's edge flashes
+     and the tick draws itself --- */
+  .btn.is-copied {
+    animation: edge-flash 450ms var(--ease-out-expo) both;
+  }
+
+  .is-copied .tick path {
+    stroke-dasharray: 16;
+    animation: tick-draw 320ms var(--ease-out-quart) both;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* The status tag is already visible; it lands with a small overshoot-free scale */
+@keyframes land {
+  from {
+    transform: scale(1.35);
+    background-color: var(--light);
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* The beam fades in, travels once round the card, and fades out */
+@keyframes beam-show {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes beam-travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes beam-turn {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* Edge flash on a light surface: the border brightens, then settles */
+@keyframes edge-flash {
+  from {
+    box-shadow: 0 0 0 1px var(--burgundy), 0 0 0 5px oklch(0.76 0.067 11.6 / 0.5);
+  }
+
+  to {
+    box-shadow: 0 0 0 1px transparent, 0 0 0 5px transparent;
+  }
+}
+
+/* Edge flash on the dark hero panel */
+@keyframes edge-flash-dark {
+  from {
+    box-shadow: 0 0 0 1px var(--light), 0 0 1.5rem oklch(0.88 0.055 40 / 0.55);
+  }
+
+  to {
+    box-shadow: 0 0 0 1px transparent, 0 0 1.5rem transparent;
+  }
+}
+
+@keyframes step-light {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes sheen {
+  0% {
+    opacity: 1;
+    transform: translateX(-110%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(360%);
+  }
+}
+
+/* The bracket is revealed from the top down, stem last */
+@keyframes draw-down {
+  from {
+    clip-path: inset(0 -1px 100% -1px);
+  }
+
+  to {
+    clip-path: inset(0 -1px -2.5rem -1px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mark-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes tick-draw {
+  from {
+    stroke-dashoffset: 16;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* ==========================================================================
+   20. Reduced motion and print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* No movement. A plain fade tells the reader the source changed. */
+  .evidence__content.is-entering {
+    animation: fade-in 200ms ease-out both !important;
+  }
+
+  .evidence__ghost {
+    display: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .nav-toggle,
+  .demo__foot {
+    display: none;
+  }
+
+  .section--grey,
+  .status-line {
+    background: none;
+  }
+
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

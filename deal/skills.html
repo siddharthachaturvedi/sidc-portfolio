@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Skills: Bringdown</title>
+  <meta name="description" content="The Bringdown catalogue: 92 legal skills for Microsoft 365 Copilot in eight themes. One is tested and available. The other 91 are drafts you can read.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="head.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__product" href="index.html" aria-label="Bringdown, home">
+          <img src="mark.svg" alt="" width="28" height="28">
+          <span>Bringdown</span>
+        </a>
+        <a class="brand__house" href="https://stratcorp.ai" rel="noopener noreferrer">by StratCorp.AI <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Pages">
+        <ul>
+          <li><a href="skills.html" aria-current="page">Skills</a></li>
+          <li><a href="deal-bringdown.html">Deal Bringdown</a></li>
+          <li><a href="firm.html">For firms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <a class="btn btn--small" href="downloads/deal-bringdown-v0.0.1.zip" download>Download Deal Bringdown <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-head">
+      <div class="wrap">
+        <p class="label">Skills</p>
+        <h1>92 skills in eight themes</h1>
+        <p class="lede">One skill is available: it has been run on a sample matter and its output is published. The other 91 are drafts. Draft means adapted or written for Copilot and checked for format, but not yet tested in Microsoft 365. Every draft is published in full, so a lawyer can read it before anyone uses it.</p>
+      </div>
+    </div>
+
+    <section class="section section--rule catalogue" aria-label="Catalogue">
+      <div class="wrap">
+        <!-- Filters. Shown by the script; without it the full list below is the page. -->
+        <div class="tools" id="catalogue-tools" hidden>
+          <div class="tools__areas" id="filter-areas" role="group" aria-label="Theme"></div>
+          <div class="tools__row">
+            <label class="field" id="filter-kind-field">
+              <span class="field__label">Kind</span>
+              <select id="filter-kind"><option value="">All kinds</option></select>
+            </label>
+            <label class="field">
+              <span class="field__label">Status</span>
+              <select id="filter-status">
+                <option value="">All</option>
+                <option value="available">Available</option>
+                <option value="draft">Draft</option>
+              </select>
+            </label>
+            <label class="field field--grow">
+              <span class="field__label">Find a skill</span>
+              <input type="search" id="filter-text" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <p class="tools__count" id="filter-count" role="status"></p>
+        </div>
+
+        <div class="areas-list" id="catalogue">
+        <!-- catalogue:start -->
+        <section class="area" id="deals" aria-labelledby="deals-title">
+          <div class="area__head">
+            <h2 id="deals-title">Deals and governance</h2>
+            <p class="area__count">15 skills, 1 available, 14 drafts</p>
+          </div>
+          <p class="area__line">Diligence, signing and closing, and the board and entity records around a transaction. <a class="area__pack" href="downloads/packs/bringdown-deals-drafts-0.0.1.zip" download>Download all 14 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 15 skills</span><span class="when-open">Hide the 15 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Deal reporting</h3>
+            <ul class="skills">
+              <li class="skill" data-area="deals" data-kind="Report" data-status="available" data-title="Deal Bringdown">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="deal-bringdown.html">Deal Bringdown</a></h4>
+                  <p class="skill__line">Drafts the pre-closing status brief from your tracker and documents, for a lawyer to check. It is instructed to cite the source for every line.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="pill">Available</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Report" data-status="draft" data-title="Offering status brief">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/offering-status-brief.html">Offering status brief</a></h4>
+                  <p class="skill__line">Drafts the status brief for a securities offering and checks the timetable against the documents.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Report" data-status="draft" data-title="Bond issue status brief">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/bond-issue-status-brief.html">Bond issue status brief</a></h4>
+                  <p class="skill__line">Drafts the status brief for a municipal bond issue and checks the schedule and the authorized limits against the documents.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Track" data-status="draft" data-title="Deal record">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/deal-record.html">Deal record</a></h4>
+                  <p class="skill__line">Turns one deal&#x27;s documents into a sourced record: parties, the firm&#x27;s role, value, dates and team.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Draft" data-status="draft" data-title="League-table submission">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/league-table-submission.html">League-table submission</a></h4>
+                  <p class="skill__line">Fills a rankings provider&#x27;s form from the firm&#x27;s deal records and lists what is missing or must be held back.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Report" data-status="draft" data-title="Deal report rollup">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/deal-report-rollup.html">Deal report rollup</a></h4>
+                  <p class="skill__line">Summarizes the deal list for a period by practice, partner and client, counting each deal once.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Diligence</h3>
+            <ul class="skills">
+              <li class="skill" data-area="deals" data-kind="Review" data-status="draft" data-title="Data room review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/data-room-review.html">Data room review</a></h4>
+                  <p class="skill__line">Reviews data room documents and lists issues by category and materiality in memo format.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Review" data-status="draft" data-title="Batch review grid">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/batch-review-grid.html">Batch review grid</a></h4>
+                  <p class="skill__line">Reviews a batch of documents into a cited grid with one row per document and one column per data point.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Triage" data-status="draft" data-title="Bulk review handoff">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/bulk-review-handoff.html">Bulk review handoff</a></h4>
+                  <p class="skill__line">Sorts high-volume clause extraction to the bulk review tool and checks its output against the trust level.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Draft" data-status="draft" data-title="Contracts schedule">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/contracts-schedule.html">Contracts schedule</a></h4>
+                  <p class="skill__line">Drafts the material contracts schedule from diligence findings under the agreement&#x27;s definition.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Signing and closing</h3>
+            <ul class="skills">
+              <li class="skill" data-area="deals" data-kind="Track" data-status="draft" data-title="Closing checklist">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/closing-checklist.html">Closing checklist</a></h4>
+                  <p class="skill__line">Tracks closing items, owners, and blockers so the team can see what stands between the deal and close.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">After closing</h3>
+            <ul class="skills">
+              <li class="skill" data-area="deals" data-kind="Track" data-status="draft" data-title="Integration tracker">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/integration-tracker.html">Integration tracker</a></h4>
+                  <p class="skill__line">Tracks post-closing consents, assignments, and workstreams with weekly status for the deal team.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Boards and entities</h3>
+            <ul class="skills">
+              <li class="skill" data-area="deals" data-kind="Draft" data-status="draft" data-title="Board minutes draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/board-minutes-draft.html">Board minutes draft</a></h4>
+                  <p class="skill__line">Drafts board or committee minutes in house format from the agenda and pre-read materials.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Draft" data-status="draft" data-title="Written consent draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/written-consent-draft.html">Written consent draft</a></h4>
+                  <p class="skill__line">Drafts a unanimous board consent in house format, with conflicts and notice points flagged.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="deals" data-kind="Track" data-status="draft" data-title="Entity compliance tracker">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/entity-compliance-tracker.html">Entity compliance tracker</a></h4>
+                  <p class="skill__line">Tracks filing dates for each entity and jurisdiction and lists what comes due in the next quarter.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="contracts" aria-labelledby="contracts-title">
+          <div class="area__head">
+            <h2 id="contracts-title">Contracts</h2>
+            <p class="area__count">12 skills, all drafts</p>
+          </div>
+          <p class="area__line">Sort incoming paper, review the terms against your playbook, and keep track after signature. <a class="area__pack" href="downloads/packs/bringdown-contracts-drafts-0.0.1.zip" download>Download all 12 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 12 skills</span><span class="when-open">Hide the 12 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Sort and route</h3>
+            <ul class="skills">
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="Agreement review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/agreement-review.html">Agreement review</a></h4>
+                  <p class="skill__line">Reviews an inbound agreement against the playbook and routes it to the right specialist review.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Triage" data-status="draft" data-title="NDA triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/nda-triage.html">NDA triage</a></h4>
+                  <p class="skill__line">Sorts an incoming NDA into green, yellow, or red so counsel time goes to the ones that need it.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Triage" data-status="draft" data-title="Escalation routing">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/escalation-routing.html">Escalation routing</a></h4>
+                  <p class="skill__line">Flags a contract issue and prepares the ask for the approver named in your escalation matrix.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Report" data-status="draft" data-title="Business summary">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/business-summary.html">Business summary</a></h4>
+                  <p class="skill__line">Summarizes a contract review in plain terms so a business stakeholder knows what they can sign.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Review the terms</h3>
+            <ul class="skills">
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="Vendor agreement review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/vendor-agreement-review.html">Vendor agreement review</a></h4>
+                  <p class="skill__line">Reviews an incoming vendor agreement against the playbook and drafts redlines for the flagged clauses.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="SaaS terms review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/saas-terms-review.html">SaaS terms review</a></h4>
+                  <p class="skill__line">Reviews a subscription agreement for auto-renewal, price escalation, uptime, and subprocessor terms.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="DPA review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/dpa-review.html">DPA review</a></h4>
+                  <p class="skill__line">Reviews a data processing agreement against the playbook for your role as controller or processor.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="IP clause review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/ip-clause-review.html">IP clause review</a></h4>
+                  <p class="skill__line">Reviews the IP clauses of an agreement for assignment, license scope, warranties, and indemnities.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="Vendor terms review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/vendor-terms-review.html">Vendor terms review</a></h4>
+                  <p class="skill__line">Reviews vendor terms on data use, liability, and model changes against your governance positions.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Keep track</h3>
+            <ul class="skills">
+              <li class="skill" data-area="contracts" data-kind="Report" data-status="draft" data-title="Amendment history">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/amendment-history.html">Amendment history</a></h4>
+                  <p class="skill__line">Summarizes how a contract changed across its amendments, or traces one clause through each version.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Track" data-status="draft" data-title="Renewal tracker">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/renewal-tracker.html">Renewal tracker</a></h4>
+                  <p class="skill__line">Tracks cancel-by deadlines from the renewal register and flags the ones about to close.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="contracts" data-kind="Review" data-status="draft" data-title="Playbook proposals">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/playbook-proposals.html">Playbook proposals</a></h4>
+                  <p class="skill__line">Reviews pending playbook update proposals and applies the approved edits to the practice profile.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="disputes" aria-labelledby="disputes-title">
+          <div class="area__head">
+            <h2 id="disputes-title">Disputes</h2>
+            <p class="area__count">19 skills, all drafts</p>
+          </div>
+          <p class="area__line">Matters, demands and subpoenas, evidence, and briefs. <a class="area__pack" href="downloads/packs/bringdown-disputes-drafts-0.0.1.zip" download>Download all 19 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 19 skills</span><span class="when-open">Hide the 19 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Docketing</h3>
+            <ul class="skills">
+              <li class="skill" data-area="disputes" data-kind="Track" data-status="draft" data-title="Docket intake">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/docket-intake.html">Docket intake</a></h4>
+                  <p class="skill__line">Reads a court order or notice and lists every date it states, with the words it rests on.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Report" data-status="draft" data-title="Docket report">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/docket-report.html">Docket report</a></h4>
+                  <p class="skill__line">Reports what is coming due from the deadline register, by lawyer and by matter.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Review" data-status="draft" data-title="Docket check">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/docket-check.html">Docket check</a></h4>
+                  <p class="skill__line">Compares the deadline register with the court orders and flags every date that does not match.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Matters and portfolio</h3>
+            <ul class="skills">
+              <li class="skill" data-area="disputes" data-kind="Triage" data-status="draft" data-title="Matter intake">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/matter-intake.html">Matter intake</a></h4>
+                  <p class="skill__line">Prepares a new matter record covering conflicts, risk, owners, holds, and key dates.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Track" data-status="draft" data-title="Matter history update">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/matter-history-update.html">Matter history update</a></h4>
+                  <p class="skill__line">Tracks a dated event in the matter history and refreshes the portfolio log row.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Report" data-status="draft" data-title="Matter briefing">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/matter-briefing.html">Matter briefing</a></h4>
+                  <p class="skill__line">Summarizes one matter&#x27;s posture, changes, deadlines, and open questions for a leadership update.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Track" data-status="draft" data-title="Matter closeout">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/matter-closeout.html">Matter closeout</a></h4>
+                  <p class="skill__line">Tracks the closeout of a matter, recording outcome and lessons before archiving it.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Report" data-status="draft" data-title="Portfolio status rollup">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/portfolio-status-rollup.html">Portfolio status rollup</a></h4>
+                  <p class="skill__line">Summarizes the active portfolio by risk, stage, deadlines, and stale matters in one report.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Draft" data-status="draft" data-title="Outside counsel status requests">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/outside-counsel-status-requests.html">Outside counsel status requests</a></h4>
+                  <p class="skill__line">Drafts weekly status request emails to outside counsel for each active matter.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Demands and subpoenas</h3>
+            <ul class="skills">
+              <li class="skill" data-area="disputes" data-kind="Triage" data-status="draft" data-title="Demand intake">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/demand-intake.html">Demand intake</a></h4>
+                  <p class="skill__line">Prepares a structured intake of parties, facts, and strength of position before a demand letter is drafted.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Draft" data-status="draft" data-title="Demand letter draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/demand-letter-draft.html">Demand letter draft</a></h4>
+                  <p class="skill__line">Drafts a demand letter from the finished intake after a privilege and waiver checklist.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Triage" data-status="draft" data-title="Inbound demand triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/inbound-demand-triage.html">Inbound demand triage</a></h4>
+                  <p class="skill__line">Sorts an incoming demand letter by merit and scope and lists response options for counsel.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Triage" data-status="draft" data-title="Subpoena triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/subpoena-triage.html">Subpoena triage</a></h4>
+                  <p class="skill__line">Sorts a served subpoena by scope and burden and prepares an objections framework and deadline list.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Evidence</h3>
+            <ul class="skills">
+              <li class="skill" data-area="disputes" data-kind="Track" data-status="draft" data-title="Legal hold log">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/legal-hold-log.html">Legal hold log</a></h4>
+                  <p class="skill__line">Tracks issued holds, drafts the notice, and lists each refresh or release date on the calendar.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Track" data-status="draft" data-title="Case chronology">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/case-chronology.html">Case chronology</a></h4>
+                  <p class="skill__line">Builds a dated chronology from the matter documents, de-duplicated and tagged by significance.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Review" data-status="draft" data-title="Privilege log review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/privilege-log-review.html">Privilege log review</a></h4>
+                  <p class="skill__line">Reviews a privilege log, sorts the entries that look clear, and flags the close ones for attorney review.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Draft" data-status="draft" data-title="Deposition outline">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/deposition-outline.html">Deposition outline</a></h4>
+                  <p class="skill__line">Builds an outline for a witness deposition from their documents, organized around the case theory.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Briefs and claims</h3>
+            <ul class="skills">
+              <li class="skill" data-area="disputes" data-kind="Draft" data-status="draft" data-title="Brief section draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/brief-section-draft.html">Brief section draft</a></h4>
+                  <p class="skill__line">Drafts a section of a brief in house style with facts cited and arguments tied to the case theory.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="disputes" data-kind="Review" data-status="draft" data-title="Claim chart">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/claim-chart.html">Claim chart</a></h4>
+                  <p class="skill__line">Builds an element chart with each cell pin-cited and gaps flagged as the priority output.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="people" aria-labelledby="people-title">
+          <div class="area__head">
+            <h2 id="people-title">People</h2>
+            <p class="area__count">17 skills, all drafts</p>
+          </div>
+          <p class="area__line">Hiring, leave, pay and policies, separations, investigations and new countries. <a class="area__pack" href="downloads/packs/bringdown-people-drafts-0.0.1.zip" download>Download all 17 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 17 skills</span><span class="when-open">Hide the 17 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Hiring</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Review" data-status="draft" data-title="Offer letter review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/offer-letter-review.html">Offer letter review</a></h4>
+                  <p class="skill__line">Reviews an offer letter and restrictive covenants for the hiring jurisdiction and flags what departs.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Triage" data-status="draft" data-title="Worker classification check">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/worker-classification-check.html">Worker classification check</a></h4>
+                  <p class="skill__line">Checks a proposed engagement against the jurisdiction tests and flags misclassification risk in the facts.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Leave</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Leave deadline tracker">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/leave-deadline-tracker.html">Leave deadline tracker</a></h4>
+                  <p class="skill__line">Checks open leaves and lists only the ones with a designation, certification, or exhaustion deadline near.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Leave register entry">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/leave-register-entry.html">Leave register entry</a></h4>
+                  <p class="skill__line">Tracks a new leave in the register so designation, certification, and exhaustion clocks are watched.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Pay and policies</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Report" data-status="draft" data-title="Wage and hour Q&amp;A">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/wage-and-hour-qa.html">Wage and hour Q&amp;A</a></h4>
+                  <p class="skill__line">Summarizes the controlling wage and hour rule for the specific jurisdiction with the citation attached.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Draft" data-status="draft" data-title="Policy draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/policy-draft.html">Policy draft</a></h4>
+                  <p class="skill__line">Drafts an employment policy with state addenda where the law differs across your footprint.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Review" data-status="draft" data-title="Handbook change review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/handbook-change-review.html">Handbook change review</a></h4>
+                  <p class="skill__line">Reviews a proposed handbook edit against the current version and flags state supplements it affects.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Separations</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Review" data-status="draft" data-title="Termination review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/termination-review.html">Termination review</a></h4>
+                  <p class="skill__line">Reviews a termination for high-risk flags, severance and release terms, and final pay timing by state.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Investigations</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Investigation framework">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-framework.html">Investigation framework</a></h4>
+                  <p class="skill__line">Tracks the privileged log, coverage, and memo structure for an open investigation matter.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Triage" data-status="draft" data-title="Investigation intake">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-intake.html">Investigation intake</a></h4>
+                  <p class="skill__line">Prepares a new investigation matter with an intake checklist and a privileged log ready for entries.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Investigation log update">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-log-update.html">Investigation log update</a></h4>
+                  <p class="skill__line">Tracks new documents and notes in the investigation log and lists what was reviewed for coverage.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Report" data-status="draft" data-title="Investigation query">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-query.html">Investigation query</a></h4>
+                  <p class="skill__line">Summarizes answers from the investigation log on conflicts, gaps, and the strongest evidence per issue.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Draft" data-status="draft" data-title="Investigation memo draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-memo-draft.html">Investigation memo draft</a></h4>
+                  <p class="skill__line">Drafts or updates the privileged memo from the investigation log, for counsel to settle before use.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Draft" data-status="draft" data-title="Investigation summary">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/investigation-summary.html">Investigation summary</a></h4>
+                  <p class="skill__line">Drafts an audience-specific summary of the privileged memo for HR, leadership, or outside counsel.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">New countries</h3>
+            <ul class="skills">
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Expansion planning framework">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/expansion-planning-framework.html">Expansion planning framework</a></h4>
+                  <p class="skill__line">Tracks the gap list, counsel briefing requests, and decision framing for an international hire.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Triage" data-status="draft" data-title="Expansion kickoff">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/expansion-kickoff.html">Expansion kickoff</a></h4>
+                  <p class="skill__line">Prepares an expansion plan for a new country with intake answers, framing, and open questions listed.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="people" data-kind="Track" data-status="draft" data-title="Expansion status update">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/expansion-status-update.html">Expansion status update</a></h4>
+                  <p class="skill__line">Tracks the expansion plan to show what is now unblocked, overdue, and next in priority.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="ip" aria-labelledby="ip-title">
+          <div class="area__head">
+            <h2 id="ip-title">Ideas and brands</h2>
+            <p class="area__count">8 skills, all drafts</p>
+          </div>
+          <p class="area__line">Clear a name or a product, enforce your rights, and keep the portfolio current. <a class="area__pack" href="downloads/packs/bringdown-ip-drafts-0.0.1.zip" download>Download all 8 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 8 skills</span><span class="when-open">Hide the 8 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Clear</h3>
+            <ul class="skills">
+              <li class="skill" data-area="ip" data-kind="Triage" data-status="draft" data-title="Trademark clearance first pass">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/trademark-clearance-first-pass.html">Trademark clearance first pass</a></h4>
+                  <p class="skill__line">Checks a proposed mark against knockout results and lists similar marks as a first look, not an opinion.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="ip" data-kind="Triage" data-status="draft" data-title="Patent freedom first pass">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/patent-freedom-first-pass.html">Patent freedom first pass</a></h4>
+                  <p class="skill__line">Checks a product against plausible patents and builds a claim chart first pass, not an opinion, for counsel.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="ip" data-kind="Triage" data-status="draft" data-title="Invention disclosure screen">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/invention-disclosure-screen.html">Invention disclosure screen</a></h4>
+                  <p class="skill__line">Checks an invention disclosure for novelty, eligibility, and bar dates and routes it to counsel.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Enforce</h3>
+            <ul class="skills">
+              <li class="skill" data-area="ip" data-kind="Triage" data-status="draft" data-title="Infringement flag list">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/infringement-flag-list.html">Infringement flag list</a></h4>
+                  <p class="skill__line">Checks a suspected infringement across rights and lists the factors on each side, not a finding.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="ip" data-kind="Draft" data-status="draft" data-title="Cease and desist">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/cease-and-desist.html">Cease and desist</a></h4>
+                  <p class="skill__line">Drafts a demand letter asserting your rights, or sorts an incoming one into response options.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="ip" data-kind="Draft" data-status="draft" data-title="Takedown notice draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/takedown-notice-draft.html">Takedown notice draft</a></h4>
+                  <p class="skill__line">Drafts a takedown notice or counter-notice, or sorts an incoming one into response options.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Maintain</h3>
+            <ul class="skills">
+              <li class="skill" data-area="ip" data-kind="Track" data-status="draft" data-title="IP portfolio register">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/ip-portfolio-register.html">IP portfolio register</a></h4>
+                  <p class="skill__line">Tracks registrations, renewals, and maintenance fees, and flags gaps and lapses in the register.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="ip" data-kind="Review" data-status="draft" data-title="Open source license check">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/open-source-license-check.html">Open source license check</a></h4>
+                  <p class="skill__line">Checks a dependency list for copyleft obligations and license conflicts before code ships.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="privacy-ai" aria-labelledby="privacy-ai-title">
+          <div class="area__head">
+            <h2 id="privacy-ai-title">Privacy and AI</h2>
+            <p class="area__count">11 skills, all drafts</p>
+          </div>
+          <p class="area__line">Assess a new use of data or AI, answer requests, and keep policy in step with practice. <a class="area__pack" href="downloads/packs/bringdown-privacy-ai-drafts-0.0.1.zip" download>Download all 11 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 11 skills</span><span class="when-open">Hide the 11 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Assess a new use</h3>
+            <ul class="skills">
+              <li class="skill" data-area="privacy-ai" data-kind="Triage" data-status="draft" data-title="Processing activity triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/processing-activity-triage.html">Processing activity triage</a></h4>
+                  <p class="skill__line">Checks whether a new activity needs an impact assessment and routes it to the right next step.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Draft" data-status="draft" data-title="Privacy impact assessment">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/privacy-impact-assessment.html">Privacy impact assessment</a></h4>
+                  <p class="skill__line">Drafts a privacy impact assessment for a new feature or processing activity in house format.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Triage" data-status="draft" data-title="Use case triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/use-case-triage.html">Use case triage</a></h4>
+                  <p class="skill__line">Sorts a proposed use case into approved, conditional, or not approved with the conditions listed.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Draft" data-status="draft" data-title="Impact assessment draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/impact-assessment-draft.html">Impact assessment draft</a></h4>
+                  <p class="skill__line">Drafts a structured impact assessment for a system, as a first look for counsel to confirm.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Track" data-status="draft" data-title="System role register">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/system-role-register.html">System role register</a></h4>
+                  <p class="skill__line">Tracks each regulated system&#x27;s role and risk tier in a register for counsel to review.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Answer requests</h3>
+            <ul class="skills">
+              <li class="skill" data-area="privacy-ai" data-kind="Draft" data-status="draft" data-title="DSAR response draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/dsar-response-draft.html">DSAR response draft</a></h4>
+                  <p class="skill__line">Drafts the response to a data subject request after checking identity, systems, and exemptions.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Policy in step</h3>
+            <ul class="skills">
+              <li class="skill" data-area="privacy-ai" data-kind="Track" data-status="draft" data-title="Privacy policy sweep">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/privacy-policy-sweep.html">Privacy policy sweep</a></h4>
+                  <p class="skill__line">Checks saved assessments and reviews to flag where the privacy policy has fallen out of step with practice.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Track" data-status="draft" data-title="Policy drift sweep">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/policy-drift-sweep.html">Policy drift sweep</a></h4>
+                  <p class="skill__line">Checks saved assessments and reviews to flag where practice has drifted from the written policy.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Draft" data-status="draft" data-title="Usage policy draft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/usage-policy-draft.html">Usage policy draft</a></h4>
+                  <p class="skill__line">Drafts an internal usage policy built from published model policies, for attorney review before adoption.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">New laws</h3>
+            <ul class="skills">
+              <li class="skill" data-area="privacy-ai" data-kind="Report" data-status="draft" data-title="Privacy gap analysis">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/privacy-gap-analysis.html">Privacy gap analysis</a></h4>
+                  <p class="skill__line">Compares a new privacy law against current policy and practice and lists gaps with owners and dates.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="privacy-ai" data-kind="Report" data-status="draft" data-title="Regulation gap analysis">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/regulation-gap-analysis.html">Regulation gap analysis</a></h4>
+                  <p class="skill__line">Compares a new regulation against current governance and lists gaps with owners and deadlines.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="products" aria-labelledby="products-title">
+          <div class="area__head">
+            <h2 id="products-title">Products and marketing</h2>
+            <p class="area__count">4 skills, all drafts</p>
+          </div>
+          <p class="area__line">Launch reviews, feature risk and marketing claims. <a class="area__pack" href="downloads/packs/bringdown-products-drafts-0.0.1.zip" download>Download all 4 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 4 skills</span><span class="when-open">Hide the 4 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Launches and claims</h3>
+            <ul class="skills">
+              <li class="skill" data-area="products" data-kind="Triage" data-status="draft" data-title="Quick question triage">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/quick-question-triage.html">Quick question triage</a></h4>
+                  <p class="skill__line">Sorts a quick product question into fine, needs a look, or hold, based on your calibration.</p>
+                </div>
+                <span class="skill__kind">Triage</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="products" data-kind="Review" data-status="draft" data-title="Launch review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/launch-review.html">Launch review</a></h4>
+                  <p class="skill__line">Reviews a launch against your framework category by category and lists the issues in a memo.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="products" data-kind="Review" data-status="draft" data-title="Feature risk deep dive">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/feature-risk-deep-dive.html">Feature risk deep dive</a></h4>
+                  <p class="skill__line">Reviews a flagged feature for likelihood and impact and lists the mitigations that would help.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="products" data-kind="Review" data-status="draft" data-title="Marketing claims review">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/marketing-claims-review.html">Marketing claims review</a></h4>
+                  <p class="skill__line">Reviews marketing copy and flags claims that need support, reframing, or removal.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <section class="area" id="regulatory" aria-labelledby="regulatory-title">
+          <div class="area__head">
+            <h2 id="regulatory-title">Regulatory change</h2>
+            <p class="area__count">6 skills, all drafts</p>
+          </div>
+          <p class="area__line">Watch for new rules, compare them with your policies, and close the gaps. <a class="area__pack" href="downloads/packs/bringdown-regulatory-drafts-0.0.1.zip" download>Download all 6 drafts <span aria-hidden="true">↓</span></a></p>
+          <details class="area__body" open>
+            <summary><span class="when-closed">Show the 6 skills</span><span class="when-open">Hide the 6 skills</span></summary>
+          <div class="group">
+            <h3 class="group__title">Watch</h3>
+            <ul class="skills">
+              <li class="skill" data-area="regulatory" data-kind="Report" data-status="draft" data-title="Regulatory feed check">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/regulatory-feed-check.html">Regulatory feed check</a></h4>
+                  <p class="skill__line">Checks regulatory feeds and reports what is new since the last check against your materiality threshold.</p>
+                </div>
+                <span class="skill__kind">Report</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="regulatory" data-kind="Track" data-status="draft" data-title="Comment period tracker">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/comment-period-tracker.html">Comment period tracker</a></h4>
+                  <p class="skill__line">Tracks open comment windows and lists the decision recorded for each one.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Compare</h3>
+            <ul class="skills">
+              <li class="skill" data-area="regulatory" data-kind="Review" data-status="draft" data-title="Regulation policy diff">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/regulation-policy-diff.html">Regulation policy diff</a></h4>
+                  <p class="skill__line">Compares a regulatory change against the policy library and lists which policies it touches.</p>
+                </div>
+                <span class="skill__kind">Review</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3 class="group__title">Close the gaps</h3>
+            <ul class="skills">
+              <li class="skill" data-area="regulatory" data-kind="Track" data-status="draft" data-title="Gap tracker framework">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/gap-tracker-framework.html">Gap tracker framework</a></h4>
+                  <p class="skill__line">Tracks open remediation gaps, routes them to owners, and reports what is aging or unresolved.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="regulatory" data-kind="Track" data-status="draft" data-title="Open gaps list">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/open-gaps-list.html">Open gaps list</a></h4>
+                  <p class="skill__line">Lists the gaps still open in the tracker so they can be closed or accepted with a recorded reason.</p>
+                </div>
+                <span class="skill__kind">Track</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+              <li class="skill" data-area="regulatory" data-kind="Draft" data-status="draft" data-title="Policy redraft">
+                <div class="skill__main">
+                  <h4 class="skill__title"><a href="skills/policy-redraft.html">Policy redraft</a></h4>
+                  <p class="skill__line">Drafts a marked-up policy change that closes a tracked gap, as a starting point for internal review.</p>
+                </div>
+                <span class="skill__kind">Draft</span>
+                <span class="skill__status"><span class="skill__draft">Draft</span></span>
+              </li>
+            </ul>
+          </div>
+          </details>
+        </section>
+        <!-- catalogue:end -->
+        </div>
+
+        <p class="catalogue__empty" id="catalogue-empty" hidden>No skill matches those filters.</p>
+
+        <!-- Pick the drafts you want tested first -->
+        <div class="pickbar" id="pickbar">
+          <p id="pick-count" role="status">Tell us which drafts you want tested first.</p>
+          <a class="btn btn--ghost" id="email-list" rel="noopener noreferrer" href="mailto:partner@stratcorp.ai?subject=Bringdown%3A%20drafts%20we%20want%20tested%20first">Email my list</a>
+        </div>
+
+        <p class="fine catalogue__source">Every skill is adapted from Anthropic’s open claude-for-legal library, commit 4a6c651, retrieved 25 November 2026, under Apache-2.0. The themes are ours. The email opens in your own mail client, addressed to partner@stratcorp.ai.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__name">Bringdown</p>
+        <p>Published by <a href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a>, a board-level AI governance advisory.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="skills.html">Skills</a>
+          <a href="deal-bringdown.html">Deal Bringdown</a>
+          <a href="brief.html">Sample brief</a>
+          <a href="firm.html">For firms</a>
+          <a href="readiness.html">SharePoint readiness</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+      <div>
+        <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
+        <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
+        <p>No analytics, forms or payment processing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

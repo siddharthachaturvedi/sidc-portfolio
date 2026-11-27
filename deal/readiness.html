@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SharePoint readiness: Bringdown</title>
+  <meta name="description" content="A free four-stage checklist for getting a law firm's SharePoint library ready for Microsoft Copilot Tuning, with what Microsoft says tuning needs.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="head.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__product" href="index.html" aria-label="Bringdown, home">
+          <img src="mark.svg" alt="" width="28" height="28">
+          <span>Bringdown</span>
+        </a>
+        <a class="brand__house" href="https://stratcorp.ai" rel="noopener noreferrer">by StratCorp.AI <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Pages">
+        <ul>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="deal-bringdown.html">Deal Bringdown</a></li>
+          <li><a href="firm.html" aria-current="true">For firms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <a class="btn btn--small" href="downloads/deal-bringdown-v0.0.1.zip" download>Download Deal Bringdown <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-head">
+      <div class="wrap">
+        <p class="label"><a href="firm.html">For firms</a> / SharePoint readiness</p>
+        <h1>Get your SharePoint ready for tuning</h1>
+        <p class="lede">Microsoft Copilot Tuning is in early preview, and most firms cannot use it yet. The preparation is worth doing now for a plainer reason: clean libraries, the right permissions and approved final documents in one place also make ordinary Copilot answers safer and better, tuned or not.</p>
+      </div>
+    </div>
+
+    <section class="section section--rule" aria-labelledby="tuning-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label">What Microsoft says</p>
+          <h2 id="tuning-title">What tuning is, and where it stands</h2>
+        </div>
+
+        <div class="facts">
+          <div>
+            <h3>What it is</h3>
+            <p>Microsoft says Copilot Tuning lets an organization build task-specific agents from its own documents, at three levels: tune the context (goals, examples and quality measures), tune the tools, or tune the model.</p>
+          </div>
+          <div>
+            <h3>Where it stands</h3>
+            <p>It is an early access preview for a limited set of customers. Microsoft says that during the preview only tenants with at least 5,000 Microsoft Copilot licenses are eligible. An administrator switches it on in the Microsoft 365 admin center.</p>
+          </div>
+          <div>
+            <h3>What Microsoft says it needs</h3>
+            <ul class="dash-list">
+              <li>The documents are in SharePoint, and you select a folder.</li>
+              <li>Text formats such as .docx and .pdf.</li>
+              <li>At least 20 example documents of a page or more. Hundreds usually do better.</li>
+              <li>Goals and quality measures written in plain language.</li>
+              <li>An audience chosen by security group.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What happens to the documents</h3>
+            <ul class="dash-list">
+              <li>A snapshot is taken when you tune and is not refreshed, so changes mean retraining.</li>
+              <li>Deleting the tuned agent deletes its model and snapshot.</li>
+              <li>Microsoft says your data is not used to train general models for other tenants.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" aria-labelledby="catch-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">In our reading</p>
+          <h2 id="catch-title">The catch for law firms</h2>
+        </div>
+        <div>
+          <p>Most firms keep matter documents in a document management system such as iManage or NetDocuments. Tuning reads SharePoint only. So approved documents have to be copied into a SharePoint library, where the document system’s ethical walls no longer protect them.</p>
+          <p>In our reading, that library must therefore hold only what every intended user is allowed to see.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label">The checklist</p>
+          <h2 id="checklist-title">Four stages, in order</h2>
+        </div>
+
+        <ol class="stages" data-reveal="steps">
+          <li>
+            <h3>Decide</h3>
+            <ul class="dash-list">
+              <li>Confirm eligibility with your Microsoft account team.</li>
+              <li>Pick one practice area and one task.</li>
+              <li>Have partners define “approved final work product”.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Clear</h3>
+            <ul class="dash-list">
+              <li>Run Microsoft’s SharePoint readiness basics: oversharing reports, site lifecycle, and restricted discovery on sensitive sites.</li>
+              <li>Check client consent, engagement terms and outside-counsel guidelines for each matter’s documents.</li>
+              <li>Remove client-identifying and privileged content, or keep to firm-owned precedents and templates.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Build the library</h3>
+            <ul class="dash-list">
+              <li>One dedicated SharePoint library of final, approved documents, with no drafts or duplicates.</li>
+              <li>A consistent folder and naming scheme, with columns for document type, practice area, jurisdiction, date and approver.</li>
+              <li>Supported formats, and enough documents: 20 at the least, hundreds if you can.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Control and test</h3>
+            <ul class="dash-list">
+              <li>Make the security group of intended users the only audience, the same as or narrower than the people who can read the source.</li>
+              <li>Apply sensitivity labels, and leave out restricted matters and anything behind an ethical wall.</li>
+              <li>Hold back a separate set of examples for testing.</li>
+              <li>Have partners write the quality measures.</li>
+              <li>Write down how documents are withdrawn and when to retrain or delete, and keep human review of every output.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="offer-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">What is offered</p>
+          <h2 id="offer-title">The checklist is free</h2>
+        </div>
+        <div>
+          <dl class="tested">
+            <div>
+              <dt>Available now</dt>
+              <dd>This checklist, free.</dd>
+            </div>
+            <div>
+              <dt>Coming soon</dt>
+              <dd>A readiness review as part of Firm setup, in which StratCorp.AI works through the checklist with your firm.</dd>
+            </div>
+          </dl>
+          <p class="readiness__limits">StratCorp.AI does not run Microsoft’s tuning and cannot grant access to it. Microsoft’s program rules change, so confirm them with your Microsoft account team. This page is not legal advice.</p>
+          <p><a class="link-quiet" href="firm.html">See Firm setup</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" aria-labelledby="sources-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">Sources</p>
+          <h2 id="sources-title">Microsoft’s own pages</h2>
+          <p>Microsoft Learn pages, as updated 19 November 2026.</p>
+        </div>
+        <ul class="link-list">
+          <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/copilot/manage/copilot-tuning-overview" rel="noopener noreferrer">Microsoft: Copilot Tuning overview <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/copilot/manage/copilot-tuning-admin-guide" rel="noopener noreferrer">Microsoft: Copilot Tuning admin guide <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/copilot/manage/copilot-tuning-faq" rel="noopener noreferrer">Microsoft: Copilot Tuning questions and answers <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/sharepoint/get-ready-copilot-sharepoint-advanced-management" rel="noopener noreferrer">Microsoft: get SharePoint ready for Copilot <span aria-hidden="true">↗</span></a></li>
+          <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/purview/information-barriers-sharepoint" rel="noopener noreferrer">Microsoft: information barriers in SharePoint <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__name">Bringdown</p>
+        <p>Published by <a href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a>, a board-level AI governance advisory.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="skills.html">Skills</a>
+          <a href="deal-bringdown.html">Deal Bringdown</a>
+          <a href="brief.html">Sample brief</a>
+          <a href="firm.html">For firms</a>
+          <a href="readiness.html">SharePoint readiness</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+      <div>
+        <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
+        <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
+        <p>No analytics, forms or payment processing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

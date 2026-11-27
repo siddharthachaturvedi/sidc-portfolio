@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>About: Bringdown</title>
+  <meta name="description" content="The release record for Bringdown: one skill available at version 0.0.1, 91 drafts, what has and has not been tested, common questions, and the license.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="head.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__product" href="index.html" aria-label="Bringdown, home">
+          <img src="mark.svg" alt="" width="28" height="28">
+          <span>Bringdown</span>
+        </a>
+        <a class="brand__house" href="https://stratcorp.ai" rel="noopener noreferrer">by StratCorp.AI <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Pages">
+        <ul>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="deal-bringdown.html">Deal Bringdown</a></li>
+          <li><a href="firm.html">For firms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+        <a class="btn btn--small" href="downloads/deal-bringdown-v0.0.1.zip" download>Download Deal Bringdown <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-head">
+      <div class="wrap">
+        <p class="label">About</p>
+        <h1>About Bringdown</h1>
+        <p class="lede">Open legal skills for Microsoft 365 Copilot, published by StratCorp.AI. The name comes from the M&amp;A bring-down: the pre-closing check that what was true at signing is still true.</p>
+        <div class="actions">
+          <a class="btn" href="downloads/deal-bringdown-v0.0.1.zip" download>Download the free skill <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--rule" id="release-record" aria-labelledby="release-record-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">As of 26 November 2026</p>
+          <h2 id="release-record-title">Release record</h2>
+        </div>
+
+        <div class="record">
+          <h3>The suite</h3>
+          <p>One skill is available: Deal Bringdown, version 0.0.1. Ninety-one more are drafts, version 0.0.1, published in full. A draft becomes available only after it has been run on a sample matter and its output published.</p>
+
+          <h3>The 83 adapted drafts</h3>
+          <ul class="dash-list">
+            <li>Adapted for Copilot on 26 November 2026. Each keeps the substance of its original and replaces what Copilot does not have: configuration files become firm positions you supply, saved registers become files you attach, and commands, schedules and integrations are removed.</li>
+            <li>All 83 pass an automated format check: required fields, size, file references, the shared ground rules word for word, and no leftover commands or file paths.</li>
+            <li>A second reader, a different AI model from the one that wrote them, compared all 83 with their originals. It found nothing to fix in 2, minor points in 47, and a substantive fault in 34. Examples: a deadline measured from the wrong date, a sign-off gate that could be skipped, a skill that would draft or summarize without the record it depends on, and a risk rating the firm had never set.</li>
+            <li>Many findings were statements of law in the originals that the reader believed were wrong or out of date. The reader worked from memory and looked nothing up, so each correction is tagged for a lawyer to verify.</li>
+            <li>The findings were applied by the model that wrote the drafts. The fixes have not had a second read of their own.</li>
+            <li>No draft has been run on a sample matter. None has been tested in Microsoft 365. No lawyer has reviewed any of them. Statutes, cases and figures carried over from the originals were not checked against current law.</li>
+          </ul>
+
+          <h3>The 8 new drafts</h3>
+          <ul class="dash-list">
+            <li>Eight drafts have no original for most or all of their text. Two are status briefs built on Deal Bringdown, for securities offerings and for municipal bond issues. Three report closed deals: a deal record, a league-table submission and a period rollup. Three are for court docketing: intake, report and check.</li>
+            <li>They were written on 26 and 27 November 2026 from general knowledge, by an AI model and not by a practitioner. All eight pass the same format check.</li>
+            <li>A second reader, a different AI model, reviewed each one once, from memory. It found faults in all eight, 88 findings in total. Examples: a signed page held in escrow counted as proof of signing, a court order that exists only as a notice email treated as not the document, a deadline row wrongly marked vacated that no report would ever show, and a confidential rankings submission offered as a way round a missing client consent. The findings were applied. The fixes have not been re-read.</li>
+            <li>One of the eight, Docket check, was run once on a fictional case, outside Copilot. Its output is published in full on the <a href="docket-check-example.html">worked example</a> page. It reported all eleven planted problems. One run on invented documents does not show what it will do on real ones.</li>
+            <li>None has been tested in Microsoft 365 or read by a lawyer or a docketing professional. The docketing drafts must not be relied on for court deadlines.</li>
+          </ul>
+
+          <h3>Source library</h3>
+          <p>Eighty-four of the 92 skills are adapted from Anthropic’s open claude-for-legal library, under Apache-2.0, at commit 4a6c651, retrieved 25 November 2026. The other eight were written for Bringdown and are also under Apache-2.0. The library is arranged by practice area. Bringdown rearranges it into eight themes. Deal Bringdown is the adaptation of that library’s <code>corporate-legal/deal-team-summary</code> skill. Each package carries the license and a notice of what changed.</p>
+
+          <h3>Available now</h3>
+          <p>Deal Bringdown skill, version 0.0.1, an early release under the Apache-2.0 license. It is adapted from Anthropic’s open deal-team-summary skill and was substantially rewritten for Microsoft 365 Copilot Chat. The package is four text files. A shorter version of the same rules is also published as a prompt to paste.</p>
+
+          <h3>Tested, Deal Bringdown only</h3>
+          <ul class="dash-list">
+            <li>Structural checks of the package: required fields, file references, encoding and ZIP layout.</li>
+            <li>Two synthetic scenarios covering contradictory closure claims, duplicate and missing issues, unrated risks, evidence dated after the cutoff, coverage arithmetic, instructions embedded in documents and restricted-audience material.</li>
+            <li>The three sample-matter runs shown on the sample brief page: one deal-lead update, one working-team report and one comparison with a prior brief, each a fresh run of the skill with Claude Sonnet 5.5 outside Copilot.</li>
+          </ul>
+
+          <h3>Not yet tested</h3>
+          <p>Installation and runtime behavior inside a real Microsoft 365 tenant, including upload, skill selection and whether Copilot creates Word or Excel files from the skill. The pasted prompt has not been tested in Copilot. Results from outside Copilot do not establish how the skill behaves in Copilot.</p>
+
+          <h3>Not yet available</h3>
+          <ul class="dash-list">
+            <li>Firm setup. The intended price is US$490 once per legal entity, with optional updates at US$145 a year after the first year. Terms will be published before any sale.</li>
+            <li>An admin-deployable package. Microsoft’s documentation says an administrator can deploy skills to chosen groups through the Microsoft 365 admin center. This skill is not yet shipped in that form.</li>
+          </ul>
+
+          <h3>What depends on Microsoft</h3>
+          <p>Eligibility, permissions and data processing are set by Microsoft and by your tenant. Microsoft’s documentation requires Copilot (Premium) for personal Chat skills and says skills are unsupported in tenants using Information Barriers.</p>
+
+          <h3>What is not claimed</h3>
+          <p>No review by legal practitioners, no customer adoption, and no affiliation with or endorsement by Microsoft or Anthropic. The skill’s instructions describe what it is instructed to do. They are not a guarantee of what a model will produce.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">Questions</p>
+          <h2 id="faq-title">Questions before you bring it in</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>What does our Copilot environment need?</summary>
+            <div class="faq__answer">
+              <p>Uploading a personal Chat skill requires Microsoft Copilot (Premium). Microsoft says skills are unsupported in tenants that use Information Barriers, which matters for firms that rely on them for ethical walls. Ask your administrator to confirm both points before anyone uploads the skill.</p>
+              <p>Microsoft’s documentation says an administrator can deploy skills to chosen groups through the Microsoft 365 admin center. This package is not yet shipped in admin-deployable form. Without upload rights, you can paste the prompt instead.</p>
+              <p><a href="https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills" rel="noopener noreferrer">Microsoft’s documentation on Copilot Chat skills <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Can we edit the instructions and report formats?</summary>
+            <div class="faq__answer">
+              <p>Yes. The skill is plain Markdown under the Apache-2.0 license. You can change the instructions, replace the report structures with your house template and keep your version internal. If you redistribute it, keep the license and attribution notices.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does StratCorp.AI receive our client information?</summary>
+            <div class="faq__answer">
+              <p>No. The package has no scripts, connector, account or telemetry. Your documents, prompts and briefs are processed by Microsoft under your firm’s agreement and your tenant’s settings. StratCorp.AI has no part in that processing.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does installing the skill train or tune a model?</summary>
+            <div class="faq__answer">
+              <p>No. A skill is a set of instructions that Copilot reads. It does not train or tune a model.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Has it been reviewed by US or Canadian lawyers?</summary>
+            <div class="faq__answer">
+              <p>No, and it is not written to give legal advice in any jurisdiction. It organizes the findings your team supplies and shows where they came from. It has not been validated by US or Canadian practitioners, so counsel remains responsible for legal conclusions, filing decisions and the final report.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="license" aria-labelledby="license-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">License</p>
+          <h2 id="license-title">License and sources</h2>
+        </div>
+        <div>
+          <p>The skill is licensed under Apache-2.0. <code>LICENSE.txt</code> and <code>NOTICE.txt</code> are in the package and record what was changed from Anthropic’s original.</p>
+          <ul class="link-list">
+            <li><a class="link-quiet" href="https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills" rel="noopener noreferrer">Microsoft: build Copilot Chat skills <span aria-hidden="true">↗</span></a></li>
+            <li><a class="link-quiet" href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">Anthropic: claude-for-legal library <span aria-hidden="true">↗</span></a></li>
+            <li><a class="link-quiet" href="https://github.com/anthropics/claude-for-legal/blob/main/corporate-legal/skills/deal-team-summary/SKILL.md" rel="noopener noreferrer">Anthropic: original deal-team-summary skill <span aria-hidden="true">↗</span></a></li>
+            <li><a class="link-quiet" href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__name">Bringdown</p>
+        <p>Published by <a href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI <span aria-hidden="true">↗</span></a>, a board-level AI governance advisory.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="skills.html">Skills</a>
+          <a href="deal-bringdown.html">Deal Bringdown</a>
+          <a href="brief.html">Sample brief</a>
+          <a href="firm.html">For firms</a>
+          <a href="readiness.html">SharePoint readiness</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+      <div>
+        <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
+        <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
+        <p>No analytics, forms or payment processing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
