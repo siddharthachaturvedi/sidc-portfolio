@@ -9,6 +9,7 @@
  *   5. Interactive sample brief, built from window.BRINGDOWN_DEMO
  *      (compact on the Deal Bringdown page, full on the Sample brief page)
  *   6. Skills catalogue: filters, deep links and the pick list
+ *   7. Home: the interest fields compose an email; nothing is sent from the page
  *
  * Only `excerpt` in the demo data is treated as HTML (trusted local data).
  * Every other string is written with textContent.
@@ -582,4 +583,47 @@ function el(tag, className, text) {
   tools.hidden = false;
   updatePicks();
   setArea(window.location.hash.slice(1), false);
+})();
+
+/* ---------- 7. Home: express interest ---------- */
+
+(function initInterest() {
+  const fields = document.getElementById('interest-fields');
+  const link = document.getElementById('interest-email');
+  if (!fields || !link) return;
+
+  const address = link.getAttribute('href').split('?')[0];
+
+  function value(id) {
+    const node = document.getElementById(id);
+    return node ? node.value.trim() : '';
+  }
+
+  function update() {
+    const picked = Array.from(fields.querySelectorAll('#interest-areas input:checked'))
+      .map((box) => box.value);
+    const firm = value('interest-firm');
+    const lines = [
+      'We are interested in Bringdown.',
+      '',
+      'Name: ' + value('interest-name'),
+      'Firm or organization: ' + firm,
+      'Role: ' + value('interest-role'),
+      'Lawyers at the firm: ' + value('interest-size'),
+      'Microsoft 365 Copilot today: ' + value('interest-copilot'),
+      'What we would use: ' + picked.join(', '),
+      'How we would want to get it: ' + value('interest-model'),
+      '',
+      'Anything else: ',
+      ''
+    ];
+    const subject = 'Bringdown: interest' + (firm ? ' from ' + firm : '');
+    link.setAttribute('href', address + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\r\n')));
+  }
+
+  fields.addEventListener('input', update);
+  fields.addEventListener('change', update);
+  fields.hidden = false;
+  update();
 })();

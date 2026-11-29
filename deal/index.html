@@ -60,7 +60,8 @@
           <p class="lede">Bringdown is a set of open skills for Microsoft 365 Copilot. Each one drafts, reviews or tracks a piece of legal work, and is instructed to show where every line came from. One skill has been run on a sample matter and is available today. Ninety-one more are drafts in eight themes, published in full. None has been tested in Microsoft 365.</p>
 
           <div class="actions">
-            <a class="btn btn--sheen" href="deal-bringdown.html">Try Deal Bringdown</a>
+            <a class="btn btn--sheen" href="#interest">Express interest</a>
+            <a class="link-quiet" href="deal-bringdown.html">Try Deal Bringdown</a>
             <a class="link-quiet" href="skills.html">Browse all 92 skills</a>
           </div>
         </div>
@@ -153,6 +154,27 @@
     </section>
 
     <!-- 3. The library -->
+    <!-- New drafts: the two kinds of work firms ask for by name -->
+    <section class="section section--rule" id="packs" aria-labelledby="packs-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="label">New drafts</p>
+          <h2 id="packs-title">Deal reporting and docketing</h2>
+          <p>Two kinds of work that firms name when they ask what Copilot could take on. Eight drafts cover them. They were written for Bringdown from general knowledge, and no lawyer has read them yet.</p>
+        </div>
+        <div class="doors">
+          <a class="door spot" href="skills.html#deals">
+            <span class="door__q">Deal reporting</span>
+            <span class="door__a">Status briefs for M&amp;A, securities offerings and bond issues, and a sourced deal list for rankings submissions</span>
+          </a>
+          <a class="door spot" href="docket-check-example.html">
+            <span class="door__q">Docketing</span>
+            <span class="door__a">Read the dates in a court order, report what is coming due, and check the register against the orders. See one run on a fictional case</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="library" aria-labelledby="library-title">
       <div class="wrap">
         <div class="section__head">
@@ -255,6 +277,84 @@
       </div>
     </section>
 
+    <!-- Express interest: the fields compose an email. Nothing is sent from the page. -->
+    <section class="section section--grey" id="interest" aria-labelledby="interest-title">
+      <div class="wrap split">
+        <div class="section__head">
+          <p class="label">For firms and legal teams</p>
+          <h2 id="interest-title">Express interest</h2>
+          <p>Tell us what you would use and how you would want to get it. Your answers decide which skills are tested and validated first.</p>
+        </div>
+        <div class="interest">
+          <div class="interest__fields" id="interest-fields" hidden>
+            <div class="tools__row">
+              <label class="field field--grow">
+                <span class="field__label">Your name</span>
+                <input type="text" id="interest-name" autocomplete="name">
+              </label>
+              <label class="field field--grow">
+                <span class="field__label">Firm or organization</span>
+                <input type="text" id="interest-firm" autocomplete="organization">
+              </label>
+            </div>
+            <div class="tools__row">
+              <label class="field field--grow">
+                <span class="field__label">Your role</span>
+                <input type="text" id="interest-role" autocomplete="organization-title">
+              </label>
+              <label class="field">
+                <span class="field__label">Lawyers at the firm</span>
+                <select id="interest-size">
+                  <option value="">Choose</option>
+                  <option>1 to 10</option>
+                  <option>11 to 50</option>
+                  <option>51 to 200</option>
+                  <option>More than 200</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Microsoft 365 Copilot today</span>
+                <select id="interest-copilot">
+                  <option value="">Choose</option>
+                  <option>Yes</option>
+                  <option>Planning to</option>
+                  <option>No</option>
+                  <option>Not sure</option>
+                </select>
+              </label>
+            </div>
+            <fieldset class="interest__checks" id="interest-areas">
+              <legend class="field__label">What you would use</legend>
+              <label class="check"><input type="checkbox" value="Deal reporting"> Deal reporting</label>
+              <label class="check"><input type="checkbox" value="Docketing"> Docketing</label>
+              <label class="check"><input type="checkbox" value="Contracts"> Contracts</label>
+              <label class="check"><input type="checkbox" value="Disputes"> Disputes</label>
+              <label class="check"><input type="checkbox" value="People"> People</label>
+              <label class="check"><input type="checkbox" value="Privacy and AI"> Privacy and AI</label>
+              <label class="check"><input type="checkbox" value="Firm setup"> Firm setup</label>
+              <label class="check"><input type="checkbox" value="A pilot at our firm"> A pilot at our firm</label>
+            </fieldset>
+            <div class="tools__row">
+              <label class="field field--grow">
+                <span class="field__label">How you would want to get it</span>
+                <select id="interest-model">
+                  <option value="">Choose</option>
+                  <option>Free and open, fitted by our own team</option>
+                  <option>Pay once per firm for a validated pack</option>
+                  <option>A subscription with updates</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" id="interest-email" rel="noopener noreferrer" href="mailto:partner@stratcorp.ai?subject=Bringdown%3A%20interest&amp;body=We%20are%20interested%20in%20Bringdown.%0D%0A%0D%0AName%3A%20%0D%0AFirm%20or%20organization%3A%20%0D%0ARole%3A%20%0D%0ALawyers%20at%20the%20firm%3A%20%0D%0AMicrosoft%20365%20Copilot%20today%20%28yes%2C%20planning%20to%2C%20no%29%3A%20%0D%0AWhat%20we%20would%20use%20%28deal%20reporting%2C%20docketing%2C%20contracts%2C%20other%29%3A%20%0D%0AHow%20we%20would%20want%20to%20get%20it%20%28free%20and%20open%2C%20pay%20once%20per%20firm%2C%20subscription%29%3A%20%0D%0A%0D%0AAnything%20else%3A%20%0D%0A">Email my interest</a>
+          </div>
+          <p class="fine">This opens an email in your own mail app, and you can edit it before you send. Nothing you type here is stored or sent by this site. Expressing interest is not an order. Validated packs are planned, and no price has been set.</p>
+        </div>
+      </div>
+    </section>
+
     <div class="backing-line">
       <div class="wrap">
         <p>Would you back, partner on or pilot this? <a href="firm.html#back">Back this idea</a></p>
@@ -281,7 +381,7 @@
       <div>
         <p>Licensed under Apache-2.0. Adapted from Anthropic’s open <a href="https://github.com/anthropics/claude-for-legal" rel="noopener noreferrer">claude-for-legal library <span aria-hidden="true">↗</span></a>.</p>
         <p>Microsoft, Microsoft 365 and Copilot are trademarks of the Microsoft group of companies. StratCorp.AI is not affiliated with or endorsed by Microsoft or Anthropic.</p>
-        <p>No analytics, forms or payment processing.</p>
+        <p>No analytics or payment processing. Nothing you type here is sent by this site.</p>
       </div>
     </div>
   </footer>
