@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Stratified Design Package | /stratified skill &amp; PDF engine</title>
+  <meta name="description" content="Download and install the Stratified Advisory design system, /stratified agent skill, founding Codex style seeds, plainspoken linter, and ReportLab A4 PDF engine.">
+  <meta name="theme-color" content="#8B2F41">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="INSTALL.md" title="AI Agent Installation Protocol">
+  <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand">
+        <a class="brand__mark" href="./" aria-current="page">
+          <img src="mark.svg" alt="" width="26" height="26">
+          <span>Stratified</span>
+        </a>
+        <span class="brand__sub">Design Package &amp; /stratified Skill</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="https://stratcorp.ai" rel="noopener noreferrer">StratCorp.AI ↗</a>
+        <a class="btn btn--small" href="downloads/stratified-design-package.tar.gz" download>Download package (4.2 MB) ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">Stratified Advisory · Design System v1.1 · Codex-First</p>
+          <h1 class="hero__title">Install the Stratified design system in one prompt.</h1>
+          <p class="hero__lede">Everything needed to write, illustrate via OpenAI Codex, and compile Stratified Advisory A4 print perspectives locally across Codex, Claude Code, Cursor, and any coding agent.</p>
+
+          <div class="prompt-box" aria-labelledby="prompt-heading">
+            <div class="prompt-box__head">
+              <span class="prompt-box__label" id="prompt-heading">Paste into Codex, Claude Code, Cursor, or any AI agent</span>
+              <button class="btn btn--small" type="button" data-copy-target="agent-prompt">Copy prompt</button>
+            </div>
+            <p class="prompt-box__text" id="agent-prompt">Please go and download the stratified design package from https://sidc.ai/stratified and install it locally for my agents and create a skill called /stratified for my AI to use.</p>
+          </div>
+
+          <div class="hero__meta">
+            <a href="#agent-protocol">Agent install protocol ↓</a>
+            <a href="INSTALL.md">Raw INSTALL.md</a>
+            <a href="SKILL.md">Raw SKILL.md</a>
+            <a href="manifest.json">manifest.json</a>
+          </div>
+        </div>
+
+        <figure class="hero__plate">
+          <img src="assets/coordination-preview.png" width="1280" height="720" alt="Architectural illustration showing five freestanding doorways threaded by a burgundy ribbon resolving to a calm three-person table.">
+          <figcaption class="hero__caption">Founding style seed (<code>coordination-illustration.png</code>, C2PA-signed OpenAI Codex plate) bundled inside the package alongside <code>verification-illustration.png</code>, variable fonts, and native vector table, chart, and flow templates.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="codex-rule" aria-label="Codex requirement">
+      <div class="wrap codex-rule__inner">
+        <span class="codex-rule__tag">Design via Codex: always</span>
+        <p class="codex-rule__text">Editorial illustrations always run through <strong>OpenAI Codex</strong> (<code>image_gen</code> anchored to the bundled style seeds), never other image generators or clip-art. Works inside any AI agent: if OpenAI Codex is not installed on the computer yet, the installer and <code>/stratified</code> skill automatically detect that and tell the user how to install it (<code>npm install -g @openai/codex &amp;&amp; codex login</code> or <a href="https://chatgpt.com/codex" rel="noopener noreferrer">chatgpt.com/codex</a>).</p>
+      </div>
+    </section>
+
+    <section class="section" id="agent-protocol" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">For AI Agents &amp; Terminal Users</p>
+          <h2 class="section__title" id="protocol-title">Agent download &amp; installation protocol</h2>
+          <p class="section__sub">If your user asked you to fetch <code>https://sidc.ai/stratified</code>, install the package locally, and create the <code>/stratified</code> skill, run the verified installer below (or follow <a href="INSTALL.md">INSTALL.md</a> on Windows PowerShell).</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel__head">
+            <span>macOS · Linux · WSL (verifies SHA-256 before installing to ~/.stratified)</span>
+            <button class="btn btn--dark-copy" type="button" data-copy-target="cli-cmd">Copy command</button>
+          </div>
+          <pre><code id="cli-cmd">curl -fsSL https://sidc.ai/stratified/install.sh | sh</code></pre>
+        </div>
+
+        <ol class="agent-steps">
+          <li><strong>Direct archive URL</strong>: <a href="downloads/stratified-design-package.tar.gz"><code>https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz</code></a> (SHA-256: <code>aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa</code>).</li>
+          <li><strong>Toolkit location</strong>: Installs to <code>~/.stratified</code>, sets up <code>~/.stratified/.venv</code> (ReportLab, FontTools, Pillow), instantiates the bundled <code>Inter</code> and <code>Source Serif 4</code> optical fonts offline, and compiles <code>~/.stratified/output/pdf/template-proof.pdf</code>.</li>
+          <li><strong>Skill registration (<code>/stratified</code> &amp; <code>$stratified</code>)</strong>: Installs into <code>~/.codex/skills/stratified</code> (with <code>agents/openai.yaml</code>), <code>~/.claude/skills/stratified</code>, <code>~/.agents/skills/stratified</code>, and <code>~/.cursor/skills/stratified</code> + <code>~/.cursor/commands/stratified.md</code>.</li>
+          <li><strong>Mandatory post-install check to report to your user</strong>: Run <code>~/.stratified/bin/stratified-doctor</code>. If it reports <code>CODEX_CLI : MISSING</code>, tell the user clearly that Stratified illustrations always require <strong>OpenAI Codex</strong> (<code>npm install -g @openai/codex &amp;&amp; codex login</code> or the Codex Desktop app at <code>https://chatgpt.com/codex</code>).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="compatibility" aria-labelledby="compat-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Cross-Agent Compatibility</p>
+          <h2 class="section__title" id="compat-title">Works in any AI system. Illustrations stay in Codex.</h2>
+          <p class="section__sub">Every agent installs the same <code>/stratified</code> skill, prose linter, and PDF engine; non-Codex agents delegate artwork to Codex CLI or prompt you if Codex is missing.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ruled-table">
+            <thead>
+              <tr>
+                <th>AI system</th>
+                <th>Installed skill path</th>
+                <th>How to invoke</th>
+                <th>How illustrations run</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-primary">
+                <td>OpenAI Codex (Primary)</td>
+                <td><code>~/.codex/skills/stratified/</code></td>
+                <td><code>$stratified</code> or <code>/stratified</code></td>
+                <td>Native built-in <code>image_gen</code> + <code>view_image</code> on the bundled style seeds.</td>
+              </tr>
+              <tr>
+                <td>Claude Code</td>
+                <td><code>~/.claude/skills/stratified/</code></td>
+                <td><code>/stratified</code></td>
+                <td>Delegates to <code>codex</code> via <code>codex_illustrate.py --run</code>; alerts user if Codex is missing.</td>
+              </tr>
+              <tr>
+                <td>Cursor</td>
+                <td><code>~/.cursor/skills/stratified/</code> &amp; <code>commands/stratified.md</code></td>
+                <td><code>/stratified</code></td>
+                <td>Delegates to <code>codex</code> via <code>codex_illustrate.py --run</code>; alerts user if Codex is missing.</td>
+              </tr>
+              <tr>
+                <td>Gemini CLI · Antigravity · Windsurf · .agents</td>
+                <td><code>~/.agents/skills/stratified/</code></td>
+                <td><code>/stratified</code> or natural request</td>
+                <td>Delegates to <code>codex</code> via <code>codex_illustrate.py --run</code>; alerts user if Codex is missing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contents" aria-labelledby="contents-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Package Contents</p>
+          <h2 class="section__title" id="contents-title">Every skill, approach, seed, and tool in one archive</h2>
+          <p class="section__sub">Nothing calls external font CDNs or third-party servers at build time; PDF compilation runs 100% offline once bootstrapped.</p>
+        </div>
+
+        <div class="inventory">
+          <div class="inventory__item">
+            <h3 class="inventory__title"><span class="inventory__num">01</span>/stratified Skill &amp; Codex Metadata</h3>
+            <p class="inventory__desc"><code>skills/stratified/SKILL.md</code> plus <code>agents/openai.yaml</code> and vector mark so the skill works natively in Codex Desktop/CLI as well as Claude Code, Cursor, and <code>.agents</code>.</p>
+          </div>
+          <div class="inventory__item">
+            <h3 class="inventory__title"><span class="inventory__num">02</span>Plainspoken &amp; Zero-Slop Approach</h3>
+            <p class="inventory__desc"><code>plainspoken-approach.md</code> and <code>pdf/plainspoken_lint.py</code>: enforces zero em/en-dashes in body prose, bans AI buzzwords and contrast-drama clichés, and checks contiguous <code>[1]..[N]</code> citations.</p>
+          </div>
+          <div class="inventory__item">
+            <h3 class="inventory__title"><span class="inventory__num">03</span>Founding C2PA Style Seeds &amp; Architectural Rubric</h3>
+            <p class="inventory__desc"><code>coordination-illustration.png</code> and <code>verification-illustration.png</code> with <code>.prompt.md</code> sidecars, <code>architectural-illustration-approach.md</code>, and the mandatory 4-question visual audit.</p>
+          </div>
+          <div class="inventory__item">
+            <h3 class="inventory__title"><span class="inventory__num">04</span>ReportLab A4 Engine &amp; Native Analytical Templates</h3>
+            <p class="inventory__desc"><code>build_perspective.py</code> and <code>parallel_build.py</code> with embedded <code>Source Serif 4</code> + <code>Inter</code> optical fonts, <code>brand/tokens.json</code>, and native vector <code>{{table}}</code>, <code>{{chart}}</code>, <code>{{flow}}</code>, and <code>{{scorecard}}</code> blocks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>Stratified Advisory (StratCorp.AI) · Design &amp; Perspective System v1.1</span>
+      <span><a href="INSTALL.md">INSTALL.md</a> · <a href="SKILL.md">SKILL.md</a> · <a href="manifest.json">manifest.json</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

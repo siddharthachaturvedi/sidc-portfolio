@@ -1,0 +1,32 @@
+{
+  "name": "stratified-design-package",
+  "skillName": "stratified",
+  "slashCommand": "/stratified",
+  "codexSkillToken": "$stratified",
+  "version": "1.1.0",
+  "publisher": "Stratified Advisory (StratCorp.AI)",
+  "primaryAgent": "OpenAI Codex",
+  "requiresCodexForIllustrations": true,
+  "missingCodexNotice": "Stratified Advisory editorial illustrations are always generated through OpenAI Codex (image_gen anchored to the bundled style seeds). Install OpenAI Codex via 'npm install -g @openai/codex && codex login' or download the Codex Desktop app from https://chatgpt.com/codex.",
+  "urls": {
+    "landing": "https://sidc.ai/stratified/",
+    "installScript": "https://sidc.ai/stratified/install.sh",
+    "installGuideMarkdown": "https://sidc.ai/stratified/INSTALL.md",
+    "skillMarkdown": "https://sidc.ai/stratified/SKILL.md",
+    "archiveTarGz": "https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz"
+  },
+  "checksums": {
+    "stratified-design-package.tar.gz": {
+      "algorithm": "sha256",
+      "digest": "aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa"
+    }
+  },
+  "installTargets": {
+    "toolkitHome": "~/.stratified",
+    "codex": "~/.codex/skills/stratified",
+    "claudeCode": "~/.claude/skills/stratified",
+    "universalAgents": "~/.agents/skills/stratified",
+    "cursorSkill": "~/.cursor/skills/stratified",
+    "cursorCommand": "~/.cursor/commands/stratified.md"
+  }
+}

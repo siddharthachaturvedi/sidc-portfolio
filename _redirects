@@ -19,3 +19,7 @@
 
 # Bringdown, the legal skills site. Unlisted: noindex on every page, not in the sitemap.
 /deal   /deal/   301
+
+# Stratified Advisory design package & /stratified skill. Unlisted: noindex, not in the sitemap.
+/stratified            /stratified/                                           301
+/stratified/download   /stratified/downloads/stratified-design-package.tar.gz 302
