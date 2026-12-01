@@ -18,7 +18,7 @@
   "checksums": {
     "stratified-design-package.tar.gz": {
       "algorithm": "sha256",
-      "digest": "aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa"
+      "digest": "80f6f2fa0636f085bf1b5edecd0a1fedcf68192ff5763cdcfbabf1f67f5ecbd8"
     }
   },
   "installTargets": {

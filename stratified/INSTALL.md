@@ -27,7 +27,7 @@ Or inspect first, then run:
 ```sh
 TMP=$(mktemp -d)
 curl -fsSL https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz -o "$TMP/pkg.tar.gz"
-# Expected SHA-256: aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa
+# Expected SHA-256: 80f6f2fa0636f085bf1b5edecd0a1fedcf68192ff5763cdcfbabf1f67f5ecbd8
 shasum -a 256 "$TMP/pkg.tar.gz"
 tar -xzf "$TMP/pkg.tar.gz" -C "$TMP"
 sh "$TMP/stratified-design-package/install-local.sh"
@@ -50,7 +50,7 @@ rm -rf "$TMP"
 $StratHome = Join-Path $HOME ".stratified"
 $TmpTar = Join-Path $env:TEMP "stratified-design-package.tar.gz"
 Invoke-WebRequest -Uri "https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz" -OutFile $TmpTar
-if ((Get-FileHash $TmpTar -Algorithm SHA256).Hash.ToLower() -ne "aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa") {
+if ((Get-FileHash $TmpTar -Algorithm SHA256).Hash.ToLower() -ne "80f6f2fa0636f085bf1b5edecd0a1fedcf68192ff5763cdcfbabf1f67f5ecbd8") {
   throw "SHA-256 mismatch"
 }
 New-Item -ItemType Directory -Force -Path $StratHome | Out-Null

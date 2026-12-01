@@ -117,13 +117,27 @@ a:hover {
 .brand__mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  color: var(--deep);
   text-decoration: none;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.1875rem;
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* Clips unmodified 1000x501 brand/logo.png to its exact alpha bbox (112, 158, 914, 344) */
+.brand__logo-clip {
+  position: relative;
+  display: block;
+  width: 138px;
+  height: 32px;
+  overflow: hidden;
+}
+
+.brand__logo-clip img {
+  position: absolute;
+  left: -19.27px;
+  top: -27.19px;
+  width: 172.07px;
+  height: 86.21px;
+  max-width: none;
+  display: block;
 }
 
 .brand__sub {

@@ -11,7 +11,7 @@ set -eu
 
 BASE_URL="${STRATIFIED_BASE_URL:-https://sidc.ai/stratified}"
 ARCHIVE_URL="$BASE_URL/downloads/stratified-design-package.tar.gz"
-EXPECTED_SHA256="aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa"
+EXPECTED_SHA256="80f6f2fa0636f085bf1b5edecd0a1fedcf68192ff5763cdcfbabf1f67f5ecbd8"
 
 TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/stratified-install.XXXXXX")
 cleanup() {

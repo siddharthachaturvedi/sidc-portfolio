@@ -8,7 +8,7 @@
   <title>Stratified Design Package | /stratified skill &amp; PDF engine</title>
   <meta name="description" content="Download and install the Stratified Advisory design system, /stratified agent skill, founding Codex style seeds, plainspoken linter, and ReportLab A4 PDF engine.">
   <meta name="theme-color" content="#8B2F41">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/markdown" href="INSTALL.md" title="AI Agent Installation Protocol">
   <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,9 +20,10 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <div class="brand">
-        <a class="brand__mark" href="./" aria-current="page">
-          <img src="mark.svg" alt="" width="26" height="26">
-          <span>Stratified</span>
+        <a class="brand__mark" href="./" aria-current="page" aria-label="Stratified">
+          <span class="brand__logo-clip">
+            <img src="assets/logo.png" alt="Stratified" width="1000" height="501">
+          </span>
         </a>
         <span class="brand__sub">Design Package &amp; /stratified Skill</span>
       </div>
@@ -88,7 +89,7 @@
         </div>
 
         <ol class="agent-steps">
-          <li><strong>Direct archive URL</strong>: <a href="downloads/stratified-design-package.tar.gz"><code>https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz</code></a> (SHA-256: <code>aeac68f5e0adadd623e0b06f4ba2a56ad6984d6da19cd6b5a563d34bc2088faa</code>).</li>
+          <li><strong>Direct archive URL</strong>: <a href="downloads/stratified-design-package.tar.gz"><code>https://sidc.ai/stratified/downloads/stratified-design-package.tar.gz</code></a> (SHA-256: <code>80f6f2fa0636f085bf1b5edecd0a1fedcf68192ff5763cdcfbabf1f67f5ecbd8</code>).</li>
           <li><strong>Toolkit location</strong>: Installs to <code>~/.stratified</code>, sets up <code>~/.stratified/.venv</code> (ReportLab, FontTools, Pillow), instantiates the bundled <code>Inter</code> and <code>Source Serif 4</code> optical fonts offline, and compiles <code>~/.stratified/output/pdf/template-proof.pdf</code>.</li>
           <li><strong>Skill registration (<code>/stratified</code> &amp; <code>$stratified</code>)</strong>: Installs into <code>~/.codex/skills/stratified</code> (with <code>agents/openai.yaml</code>), <code>~/.claude/skills/stratified</code>, <code>~/.agents/skills/stratified</code>, and <code>~/.cursor/skills/stratified</code> + <code>~/.cursor/commands/stratified.md</code>.</li>
           <li><strong>Mandatory post-install check to report to your user</strong>: Run <code>~/.stratified/bin/stratified-doctor</code>. If it reports <code>CODEX_CLI : MISSING</code>, tell the user clearly that Stratified illustrations always require <strong>OpenAI Codex</strong> (<code>npm install -g @openai/codex &amp;&amp; codex login</code> or the Codex Desktop app at <code>https://chatgpt.com/codex</code>).</li>
