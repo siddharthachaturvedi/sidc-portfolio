@@ -594,14 +594,15 @@ html:not(.js) #copy-prompt {
   cursor: pointer;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1080px) {
   .brand {
     flex: none;
   }
 }
 
-/* Narrow screens. Without JavaScript the nav simply wraps under the brand. */
-@media (max-width: 999px) {
+/* Narrow screens. Without JavaScript the nav simply wraps under the brand.
+   The full row needs about 1040px, so it starts at 1080px. */
+@media (max-width: 1079px) {
   .site-header__inner {
     flex-wrap: wrap;
     padding-block: 0.5rem;
