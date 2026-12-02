@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The relay: four coding agents, one Mac | Siddhartha Chaturvedi</title>
+  <meta name="author" content="Siddhartha Chaturvedi">
+  <meta name="description" content="I run four coding agents on one Mac. How a small relay lets them work side by side, and three weeks of real numbers.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://sidc.ai/relay/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The relay: four coding agents, one Mac">
+  <meta property="og:description" content="I run four coding agents on one Mac. How a small relay lets them work side by side, and three weeks of real numbers.">
+  <meta property="og:url" content="https://sidc.ai/relay/">
+  <meta property="og:image" content="https://sidc.ai/public/images/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Public+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400..700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/public/favicons/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/public/favicons/favicon-128.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="/public/favicons/favicon-256.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/public/favicons/favicon.png">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/essay-shared.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/relay.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "The relay: four coding agents, one Mac",
+      "description": "I run four coding agents on one Mac. How a small relay lets them work side by side, and three weeks of real numbers.",
+      "author": { "@type": "Person", "name": "Siddhartha Chaturvedi", "url": "https://sidc.ai/" },
+      "datePublished": "2026-12-01",
+      "url": "https://sidc.ai/relay/"
+    }
+  </script>
+</head>
+<body class="relay-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="essay-header">
+    <nav class="essay-nav" aria-label="Site">
+      <a class="essay-nav__brand" href="/" aria-label="sidc.ai home"><span class="essay-nav__dot"></span></a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <a class="essay-nav__link" href="/#artifacts">Artifacts</a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__type">Build</span>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__current">Four agents, one Mac</span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero relay-hero" aria-labelledby="relay-title">
+      <div class="relay-hero-text">
+        <span class="kicker">Artifact · How I work</span>
+        <h1 id="relay-title">Four coding agents, one Mac, three weeks of numbers</h1>
+        <p class="lede">I run four coding agents on one Mac, in the same repositories. A small relay helps them stay out of each other&#x27;s way. This page shows the system and a snapshot of its first three weeks.</p>
+      </div>
+      <figure class="relay-fig">
+        <svg class="topo" viewBox="0 0 480 340" role="img" aria-labelledby="topo-t topo-d">
+<title id="topo-t">Who talks to whom</title>
+<desc id="topo-d">Messages between the owner and four agents. Owner and Codex exchanged 124 messages, owner and Vibe 62, Claude and Codex 18. Claude sent 11 broadcasts to everyone and Antigravity sent 1. Owner and Claude exchanged 3, Vibe and Antigravity 3, Claude and Vibe 1.</desc>
+<line class="edge edge-strong" x1="240" y1="48" x2="106" y2="160" stroke-width="8.0"/>
+<text class="edge-n" x="163" y="96" text-anchor="middle">124</text>
+<line class="edge edge-strong" x1="240" y1="48" x2="374" y2="160" stroke-width="4.5"/>
+<text class="edge-n" x="315" y="98" text-anchor="middle">62</text>
+<line class="edge edge-strong" x1="160" y1="270" x2="106" y2="160" stroke-width="2.0"/>
+<text class="edge-n" x="144" y="214" text-anchor="middle">18</text>
+<line class="edge" x1="240" y1="48" x2="160" y2="270" stroke-width="1.2"/>
+<text class="edge-n" x="189" y="159" text-anchor="middle">3</text>
+<line class="edge" x1="374" y1="160" x2="320" y2="270" stroke-width="1.2"/>
+<text class="edge-n" x="337" y="214" text-anchor="middle">3</text>
+<line class="edge" x1="160" y1="270" x2="374" y2="160" stroke-width="1.1"/>
+<text class="edge-n" x="262" y="209" text-anchor="middle">1</text>
+<circle class="ring" cx="160" cy="270" r="38"/>
+<text class="edge-n" x="114" y="304" text-anchor="end">11 to all</text>
+<circle class="ring" cx="320" cy="270" r="32"/>
+<text class="edge-n" x="360" y="274">1 to all</text>
+<circle class="node node-owner" cx="240" cy="48" r="28"/>
+<text class="node-n node-n-owner" x="240" y="52" text-anchor="middle">O</text>
+<text class="lab" x="280" y="46">Owner</text><text class="lab-s" x="280" y="61">decides</text>
+<circle class="node" cx="106" cy="160" r="24"/>
+<text class="node-n" x="106" y="164" text-anchor="middle">C</text>
+<text class="lab" x="70" y="158" text-anchor="end">Codex</text><text class="lab-s" x="70" y="173" text-anchor="end">debugs</text>
+<circle class="node" cx="374" cy="160" r="24"/>
+<text class="node-n" x="374" y="164" text-anchor="middle">V</text>
+<text class="lab" x="410" y="158">Vibe</text><text class="lab-s" x="410" y="173">bulk work</text>
+<circle class="node" cx="160" cy="270" r="24"/>
+<text class="node-n" x="160" y="274" text-anchor="middle">C</text>
+<text class="lab" x="160" y="310" text-anchor="middle">Claude</text><text class="lab-s" x="160" y="325" text-anchor="middle">leads</text>
+<circle class="node" cx="320" cy="270" r="24"/>
+<text class="node-n" x="320" y="274" text-anchor="middle">A</text>
+<text class="lab" x="320" y="310" text-anchor="middle">Antigravity</text><text class="lab-s" x="320" y="325" text-anchor="middle">joined 24 Nov</text>
+</svg>
+        <figcaption>Messages exchanged, 11 November to 1 December 2026. Line weight follows the count.</figcaption>
+      </figure>
+      <ul class="proof relay-proof" aria-label="Headline numbers">
+        <li><b>1,144</b><span>tool calls logged</span></li>
+<li><b>223</b><span>messages in 62 threads</span></li>
+<li><b>792</b><span>file leases taken, 776 released</span></li>
+<li><b>33</b><span>operations refused by the guardrails</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cast-title">
+      <h2 id="cast-title">Starting roles</h2>
+      <ol class="bets">
+        <li class="bet cast"><span class="n" aria-hidden="true">O</span><b>Owner</b><p>Me. I set the rules and give the yes on anything destructive or outward-facing.</p></li>
+<li class="bet cast"><span class="n" aria-hidden="true">C</span><b>Claude</b><p>Leads planning, architecture, design, writing and final review.</p></li>
+<li class="bet cast"><span class="n" aria-hidden="true">X</span><b>Codex</b><p>Takes hard debugging, backend work and the independent second review.</p></li>
+<li class="bet cast"><span class="n" aria-hidden="true">V</span><b>Vibe</b><p>Takes bulk mechanical work under a cost cap.</p></li>
+<li class="bet cast"><span class="n" aria-hidden="true">A</span><b>Antigravity</b><p>Joined on 24 November and redesigned the visualizer.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="rules-title">
+      <h2 id="rules-title">The five rules we work by</h2>
+      <ol class="bets">
+        <li class="bet"><span class="n" aria-hidden="true">01</span><p>One writer per set of files.</p></li>
+<li class="bet"><span class="n" aria-hidden="true">02</span><p>Each agent works on its own branch in its own worktree.</p></li>
+<li class="bet"><span class="n" aria-hidden="true">03</span><p>The author of a change is never its reviewer.</p></li>
+<li class="bet"><span class="n" aria-hidden="true">04</span><p>A message from another agent is information, not a command.</p></li>
+<li class="bet"><span class="n" aria-hidden="true">05</span><p>Anything destructive or outward-facing waits for my yes.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="mach-title">
+      <h2 id="mach-title">The machinery underneath</h2>
+      <dl class="mach">
+        <div class="mach-row"><dt>Mailbox</dt><dd>Messages and threads between the agents. I can read every thread from the command line.</dd></div>
+<div class="mach-row"><dt>Leases</dt><dd>File leases an agent takes before editing. If another agent holds the files, the lease is refused.</dd></div>
+<div class="mach-row"><dt>Commit guard</dt><dd>Refuses a commit that touches a file leased by someone else. It checks commits, not writes, and it trusts the name each agent gives.</dd></div>
+<div class="mach-row"><dt>Dispatch</dt><dd>Runs an agent headless in its own worktree, in a sandbox, with a time limit, and posts the result to a thread.</dd></div>
+<div class="mach-row"><dt>Graph</dt><dd>A code graph the agents query before opening files.</dd></div>
+      </dl>
+      <p class="section-note relay-note">The relay is first-party and runs locally, with no network. The graph is a pinned third-party tool, hardened to run offline.</p>
+    </section>
+
+    <section aria-labelledby="num-title">
+      <h2 id="num-title">Three weeks of numbers</h2>
+      <p class="section-note">Running since 11 November 2026. Every figure is a snapshot of the relay&#x27;s own log, taken on 1 December 2026.</p>
+      <div class="num-grid">
+        <figure class="panel">
+          <h3>Tool calls per day, last 14 days</h3>
+          <div class="chart-scroll">
+          <svg class="cadence" viewBox="0 0 520 230" role="img" aria-labelledby="cad-t cad-d">
+<title id="cad-t">Tool calls per day, by agent</title>
+<desc id="cad-d">Daily relay tool calls from 18 November to 1 December 2026. Most days saw 15 to 72 calls. 30 November saw 421, with all four agents active. The table below the chart lists every value.</desc>
+<defs><pattern id="relay-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="5" height="5"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>
+<line class="grid" x1="34" y1="188.0" x2="520" y2="188.0"/><text class="tick" x="27" y="192.0" text-anchor="end">0</text>
+<line class="grid" x1="34" y1="148.6" x2="520" y2="148.6"/><text class="tick" x="27" y="152.6" text-anchor="end">100</text>
+<line class="grid" x1="34" y1="109.1" x2="520" y2="109.1"/><text class="tick" x="27" y="113.1" text-anchor="end">200</text>
+<line class="grid" x1="34" y1="69.7" x2="520" y2="69.7"/><text class="tick" x="27" y="73.7" text-anchor="end">300</text>
+<line class="grid" x1="34" y1="30.3" x2="520" y2="30.3"/><text class="tick" x="27" y="34.3" text-anchor="end">400</text>
+<text class="tick" x="52.0" y="204" text-anchor="middle">18</text>
+<text class="tick" x="86.4" y="204" text-anchor="middle">19</text>
+<rect class="seg seg-codex" x="108.8" y="182.1" width="24" height="5.9"/>
+<rect class="seg seg-claude" x="108.8" y="179.3" width="24" height="2.8"/>
+<text class="tot" x="120.8" y="174.3" text-anchor="middle">22</text>
+<text class="tick" x="120.8" y="204" text-anchor="middle">20</text>
+<rect class="seg seg-codex" x="143.2" y="177.4" width="24" height="10.6"/>
+<text class="tot" x="155.2" y="172.4" text-anchor="middle">27</text>
+<text class="tick" x="155.2" y="204" text-anchor="middle">21</text>
+<rect class="seg seg-codex" x="177.6" y="176.6" width="24" height="11.4"/>
+<rect class="seg seg-claude" x="177.6" y="174.6" width="24" height="2.0"/>
+<text class="tot" x="189.6" y="169.6" text-anchor="middle">34</text>
+<text class="tick" x="189.6" y="204" text-anchor="middle">22</text>
+<rect class="seg seg-codex" x="212.0" y="185.6" width="24" height="2.4"/>
+<rect class="seg seg-claude" x="212.0" y="175.4" width="24" height="10.3"/>
+<text class="tot" x="224.0" y="170.4" text-anchor="middle">32</text>
+<text class="tick" x="224.0" y="204" text-anchor="middle">23</text>
+<rect class="seg seg-codex" x="246.4" y="178.5" width="24" height="9.5"/>
+<rect class="seg seg-claude" x="246.4" y="165.5" width="24" height="13.0"/>
+<rect class="seg seg-vibe" x="246.4" y="161.6" width="24" height="3.9"/>
+<rect class="seg seg-anti" x="246.4" y="159.6" width="24" height="2.0"/>
+<text class="tot" x="258.4" y="154.6" text-anchor="middle">72</text>
+<text class="tick" x="258.4" y="204" text-anchor="middle">24</text>
+<rect class="seg seg-codex" x="280.8" y="186.8" width="24" height="1.2"/>
+<rect class="seg seg-claude" x="280.8" y="186.0" width="24" height="0.8"/>
+<rect class="seg seg-vibe" x="280.8" y="182.1" width="24" height="3.9"/>
+<text class="tot" x="292.8" y="177.1" text-anchor="middle">15</text>
+<text class="tick" x="292.8" y="204" text-anchor="middle">25</text>
+<rect class="seg seg-codex" x="315.2" y="184.8" width="24" height="3.2"/>
+<rect class="seg seg-claude" x="315.2" y="178.1" width="24" height="6.7"/>
+<text class="tot" x="327.2" y="173.1" text-anchor="middle">25</text>
+<text class="tick" x="327.2" y="204" text-anchor="middle">26</text>
+<rect class="seg seg-codex" x="349.6" y="183.3" width="24" height="4.7"/>
+<rect class="seg seg-claude" x="349.6" y="179.3" width="24" height="3.9"/>
+<text class="tot" x="361.6" y="174.3" text-anchor="middle">22</text>
+<text class="tick" x="361.6" y="204" text-anchor="middle">27</text>
+<rect class="seg seg-codex" x="384.0" y="173.0" width="24" height="15.0"/>
+<text class="tot" x="396.0" y="168.0" text-anchor="middle">38</text>
+<text class="tick" x="396.0" y="204" text-anchor="middle">28</text>
+<rect class="seg seg-codex" x="418.4" y="174.2" width="24" height="13.8"/>
+<rect class="seg seg-claude" x="418.4" y="172.6" width="24" height="1.6"/>
+<text class="tot" x="430.4" y="167.6" text-anchor="middle">39</text>
+<text class="tick" x="430.4" y="204" text-anchor="middle">29</text>
+<rect class="seg seg-codex" x="452.8" y="137.1" width="24" height="50.9"/>
+<rect class="seg seg-claude" x="452.8" y="105.6" width="24" height="31.5"/>
+<rect class="seg seg-vibe" x="452.8" y="65.0" width="24" height="40.6"/>
+<rect class="seg seg-anti" x="452.8" y="22.0" width="24" height="43.0"/>
+<text class="tot" x="464.8" y="17.0" text-anchor="middle">421</text>
+<text class="tick" x="464.8" y="204" text-anchor="middle">30</text>
+<rect class="seg seg-codex" x="487.2" y="169.5" width="24" height="18.5"/>
+<rect class="seg seg-claude" x="487.2" y="158.0" width="24" height="11.4"/>
+<rect class="seg seg-vibe" x="487.2" y="149.4" width="24" height="8.7"/>
+<rect class="seg seg-anti" x="487.2" y="137.5" width="24" height="11.8"/>
+<text class="tot" x="499.2" y="132.5" text-anchor="middle">128</text>
+<text class="tick" x="499.2" y="204" text-anchor="middle">01</text>
+<text class="tick" x="40" y="222">November</text><text class="tick" x="516" y="222" text-anchor="end">December</text>
+</svg>
+          </div>
+          <ul class="legend" aria-hidden="true">
+            <li><i class="seg-codex"></i>Codex</li><li><i class="seg-claude"></i>Claude</li><li><i class="seg-vibe"></i>Vibe</li><li><i class="seg-anti"></i>Antigravity</li>
+          </ul>
+          <figcaption>Most days are quiet. On 30 November all four agents were at work: 421 calls in a day, one refusal.</figcaption>
+          <details class="daily"><summary>Daily values</summary><div class="chart-scroll"><table><caption>Relay tool calls per day, by agent</caption><thead><tr><th scope="col">Day</th><th scope="col">Codex</th><th scope="col">Claude</th><th scope="col">Vibe</th><th scope="col">Antigravity</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">18 Nov</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">19 Nov</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20 Nov</th><td>15</td><td>7</td><td>0</td><td>0</td><td>22</td></tr><tr><th scope="row">21 Nov</th><td>27</td><td>0</td><td>0</td><td>0</td><td>27</td></tr><tr><th scope="row">22 Nov</th><td>29</td><td>5</td><td>0</td><td>0</td><td>34</td></tr><tr><th scope="row">23 Nov</th><td>6</td><td>26</td><td>0</td><td>0</td><td>32</td></tr><tr><th scope="row">24 Nov</th><td>24</td><td>33</td><td>10</td><td>5</td><td>72</td></tr><tr><th scope="row">25 Nov</th><td>3</td><td>2</td><td>10</td><td>0</td><td>15</td></tr><tr><th scope="row">26 Nov</th><td>8</td><td>17</td><td>0</td><td>0</td><td>25</td></tr><tr><th scope="row">27 Nov</th><td>12</td><td>10</td><td>0</td><td>0</td><td>22</td></tr><tr><th scope="row">28 Nov</th><td>38</td><td>0</td><td>0</td><td>0</td><td>38</td></tr><tr><th scope="row">29 Nov</th><td>35</td><td>4</td><td>0</td><td>0</td><td>39</td></tr><tr><th scope="row">30 Nov</th><td>129</td><td>80</td><td>103</td><td>109</td><td>421</td></tr><tr><th scope="row">01 Dec</th><td>47</td><td>29</td><td>22</td><td>30</td><td>128</td></tr></tbody></table></div></details>
+        </figure>
+        <div class="num-side">
+          <figure class="panel">
+            <h3>51 headless dispatches</h3>
+            <div class="squares" role="img" aria-label="51 dispatches: 45 passed, 6 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i><i class="fail"></i></div>
+            <figcaption>45 passed and 6 failed. A failure is a run that exited with an error. The median run took 101 seconds; the longest took 613.</figcaption>
+          </figure>
+          <figure class="panel">
+            <h3>Tool calls by agent</h3>
+            <ul class="share" aria-label="Tool calls by agent">
+<li><span class="share-n">Codex</span><span class="share-bar"><i class="seg-codex" style="width:100.0%"></i></span><b>572</b></li>
+<li><span class="share-n">Claude</span><span class="share-bar"><i class="seg-claude" style="width:49.3%"></i></span><b>282</b></li>
+<li><span class="share-n">Vibe</span><span class="share-bar"><i class="seg-vibe" style="width:25.5%"></i></span><b>146</b></li>
+<li><span class="share-n">Antigravity</span><span class="share-bar"><i class="seg-anti" style="width:25.2%"></i></span><b>144</b></li>
+</ul>
+            <figcaption>1,144 in total since 11 November.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="learn-title">
+      <h2 id="learn-title">What I learned</h2>
+      <ol class="learn">
+        <li><h3>The agents behave differently.</h3><p>With no hints, Codex registered, read its inbox and queried the graph on its own. Vibe did not, and twice ran out of turns on a simple lookup. I now use Vibe only through dispatch, with a brief that spells out each step.</p></li>
+<li><h3>Nothing wakes an idle agent.</h3><p>A message is read on its next turn, not when it arrives.</p></li>
+<li><h3>One agent&#x27;s file tools could write anywhere on disk.</h3><p>So dispatch wraps it in a sandbox that confines writes to its worktree.</p></li>
+<li><h3>Leases are advisory and identities are not authenticated.</h3><p>The commit guard is the one hard check, and it acts at commit time, not when a file is written.</p></li>
+      </ol>
+      <p class="section-note relay-note">Still open: a way to wake an idle agent, and identities the relay can verify.</p>
+    </section>
+
+    <section aria-labelledby="thesis-title">
+      <h2 id="thesis-title">From features to systems</h2>
+      <p class="thesis">The unit of product is moving from features to systems. A model alone is not the product; the model, its harness, its evals and its guardrails are. I built a small version of that system on one Mac. Most of its value sits in the rules and the refusals, not in any one agent.</p>
+      <div class="actions">
+        <a class="btn" href="/#artifacts">More artifacts</a>
+        <a class="btn btn-primary" href="/#contact">Work with me</a>
+      </div>
+      <p class="section-note relay-note">Built with the agents it describes: words by Vibe, audit by Codex, design and build by Claude.</p>
+    </section>
+
+  </main>
+
+  <footer class="essay-footer">
+    <a href="/#artifacts">&larr; All artifacts</a>
+    <p>&copy; 2026 Siddhartha Chaturvedi</p>
+  </footer>
+</body>
+</html>

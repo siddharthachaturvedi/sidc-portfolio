@@ -6,7 +6,25 @@
    Consumes design tokens from css/tokens.css (loaded first in <head>).
    ═══════════════════════════════════════════ */
 
-/* ── Navigation bar ── */
+/* ── Artifact chrome: one header and one footer for every essay, build and doodle.
+   Breadcrumb: home dot / Artifacts / type / title. Footer: back link and copyright.
+   A page wider than the reading column sets --artifact-width and --artifact-gutter. ── */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm, 16px);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-xs, 8px) var(--space-sm, 16px);
+  background: var(--ink);
+  color: var(--surface-slate, #faf8f5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.skip-link:focus {
+  top: var(--space-sm, 16px);
+}
+
 .essay-header {
   position: fixed;
   top: 0;
@@ -70,6 +88,15 @@
   color: var(--line);
   font-weight: 300;
   user-select: none;
+}
+
+.essay-nav__type {
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.essay-nav__link {
+  white-space: nowrap;
 }
 
 .essay-nav__current {
@@ -205,9 +232,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  max-width: 680px;
+  max-width: var(--artifact-width, 680px);
   margin: 0 auto;
-  padding: 2.5rem 24px 3rem;
+  padding: 2.5rem var(--artifact-gutter, 24px) 3rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -270,7 +297,9 @@
 }
 
 @media (max-width: 480px) {
-  .essay-nav__current {
+  /* The title drops out on a phone, and takes its leading slash with it */
+  .essay-nav__current,
+  .essay-nav__sep:has(+ .essay-nav__current) {
     display: none;
   }
 
