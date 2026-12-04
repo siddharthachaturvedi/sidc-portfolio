@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doodles | Siddhartha Chaturvedi</title>
   <meta name="author" content="Siddhartha Chaturvedi">
-  <meta name="description" content="Short, sourced visual stories about public work worth celebrating. Every number links to its source.">
+  <meta name="description" content="Short, sourced visual stories: public work worth celebrating, and hard ideas explained on a napkin. Every number links to its source.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="canonical" href="https://sidc.ai/doodles/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Doodles | Siddhartha Chaturvedi">
-  <meta property="og:description" content="Short, sourced visual stories about public work worth celebrating. Every number links to its source.">
+  <meta property="og:description" content="Short, sourced visual stories: public work worth celebrating, and hard ideas explained on a napkin. Every number links to its source.">
   <meta property="og:url" content="https://sidc.ai/doodles/">
   <meta property="og:image" content="https://sidc.ai/doodles/wolbachia/og.png">
   <meta property="og:image:alt" content="Project Wolbachia at ten: a grid of mosquitoes filling in as Singapore's releases reach more households.">
@@ -87,6 +87,7 @@
     }
     .doodle-card:hover,
     .doodle-card:focus-visible { transform: translateY(-3px); border-color: var(--vermillion); background: #fffdfa; }
+    .doodle-card + .doodle-card { margin-top: var(--space-xl); }
     .doodle-card__visual { border-bottom: 1px solid var(--ink); background: var(--bg-washi); overflow: hidden; }
     /* The share image carries its own 2px frame; a slight zoom tucks it under the card's border. */
     .doodle-card__visual img { display: block; width: 100%; height: auto; transform: scale(1.02); }
@@ -161,8 +162,20 @@
   <main class="doodles" id="main-content">
     <p class="doodles__kicker">Doodles // MMXXVI</p>
     <h1 class="doodles__title">Doodles<span>.</span></h1>
-    <p class="doodles__lede">Short visual stories about public work worth celebrating. Every number on screen links to its source.</p>
+    <p class="doodles__lede">Short visual stories: public work worth celebrating, and hard ideas explained on a napkin. Every number on screen links to its source.</p>
 
+    <a class="doodle-card" href="/doodles/more-context/">
+      <div class="doodle-card__visual">
+        <img src="/doodles/more-context/og.png" width="1200" height="630" alt="Napkin doodle: You hold up a very long list while the Dog trots back with a basket only half full. More context can make AI worse.">
+      </div>
+      <div class="doodle-card__body">
+        <span class="doodle-card__eyebrow">Doodle 02 // Napkin 01, Prompting</span>
+        <h2>Why more context can make AI worse</h2>
+        <p>Giving AI more text is not free. In a 2025 report on 18 models, results got worse as inputs grew; an older test found the middle of a long input did worst. Five steps on a napkin, and the habit that follows: send less, and put the question last.</p>
+        <div class="doodle-card__meta"><span>December 2026</span><span>32-second film</span><span>Sources and excerpts</span></div>
+        <span class="doodle-card__link">Open the doodle &rarr;</span>
+      </div>
+    </a>
     <a class="doodle-card" href="/doodles/wolbachia/">
       <div class="doodle-card__visual">
         <img src="/doodles/wolbachia/og.png" width="1200" height="630" alt="Project Wolbachia at ten: a grid of mosquitoes filling in as Singapore's releases reach more households, with outlined squares for the end-2026 target.">

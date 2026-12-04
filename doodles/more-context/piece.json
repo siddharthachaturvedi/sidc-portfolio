@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "slug": "more-context",
+    "number": 1,
+    "series": "Napkin",
+    "title": "Why more context can make AI worse",
+    "engine": "napkin-engine v2",
+    "lang": "en-US",
+    "checked": "2026-12-04",
+    "stroke": 8,
+    "seed": 1493463229,
+    "look": {
+      "preset": "medium"
+    }
+  },
+  "sources": {
+    "S1": {
+      "cite": "Nelson F. Liu et al. \"Lost in the Middle: How Language Models Use Long Contexts.\" Transactions of the ACL 12 (2024), pp. 157 to 173. Per-position results: arXiv v3 only (20 Nov 2023), linked here.",
+      "url": "https://arxiv.org/abs/2307.03172v3",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "for": [
+            "b2",
+            "b4",
+            "b5"
+          ],
+          "where": "Section 2.3, bold paragraph lead (TACL p. 161; arXiv v3 p. 5)",
+          "excerpt": "Model performance is highest when relevant information occurs at the beginning or end of its input context."
+        },
+        {
+          "for": [
+            "b4"
+          ],
+          "where": "Section 2.3 (TACL p. 161; arXiv v3 p. 5)",
+          "excerpt": "In particular, we see a distinctive U-shaped performance curve"
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "arXiv v3 only: Appendix G.2, Table 6 (PDF p. 18), row GPT-3.5-Turbo, columns Index 0, Index 4, Index 9, Index 14, Index 19 (positions 1, 5, 10, 15, 20). Not printed in the TACL version.",
+          "excerpt": "GPT-3.5-Turbo 75.8% 57.2% 53.8% 55.4% 63.2%"
+        },
+        {
+          "for": [
+            "b4"
+          ],
+          "where": "arXiv v3 only: Appendix G.2, caption of Table 6 (PDF p. 18)",
+          "excerpt": "Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "arXiv v3 only: Appendix G, opening paragraph (PDF p. 18)",
+          "excerpt": "“Index n” indicates performance when the document with the answer occurs at position n + 1"
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "arXiv v3 only: Appendix F, caption of Table 3 (PDF p. 17)",
+          "excerpt": "Table 3: Token count statistics for each of the evaluated models on each of the document question answering settings."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "arXiv v3 only: Appendix F, Table 3, row GPT-3.5-Turbo, columns 10 docs, 20 docs and 30 docs, each avg plus or minus stdev, then max. The 20 docs mean is 2946.2 tokens, which the piece rounds to about 3k.",
+          "excerpt": "GPT-3.5-Turbo 1475.6 ± 86.5 1960 2946.2 ± 155.1 3920 4419.2 ± 226.5 6101"
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Table 1, row GPT-3.5-Turbo, columns Closed-Book and Oracle (TACL p. 161; arXiv v3 p. 5)",
+          "excerpt": "GPT-3.5-Turbo 56.1% 88.3%"
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section 2.3 (TACL p. 161; arXiv v3 p. 5), defining the oracle setting",
+          "excerpt": "in the oracle setting, language models are given the single document that contains the answer and must use it to answer the question."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Caption of Table 1 (TACL p. 161; arXiv v3 p. 5)",
+          "excerpt": "Table 1: Closed-book and oracle accuracy of language models on the multi-document question answering task."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section 2.3 (TACL p. 162; arXiv v3 p. 5)",
+          "excerpt": "in the worst case, performance in 20- and 30-document settings is lower than performance without any input documents (i.e., closed-book performance; 56.1%)"
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Section 2.2, footnote 5 (TACL p. 161); the Figure 1 and Figure 5 legends read gpt-3.5-turbo-0613",
+          "excerpt": "We use the 0613 OpenAI model versions."
+        },
+        {
+          "for": [
+            "b2",
+            "b5",
+            "web"
+          ],
+          "where": "Section 1 (TACL p. 159) and again Section 5 (TACL p. 166)",
+          "excerpt": "providing the language model with more information may help it perform the downstream task, but it also increases the amount of content that the model must reason over, potentially decreasing accuracy."
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Section 5 (TACL p. 166)",
+          "excerpt": "effective reranking of retrieved documents (pushing relevant information closer to the start of the input context) or ranked list truncation (retrieving fewer documents when appropriate; Arampatzis et al., 2009) may be promising directions"
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section 6.3, The Serial-Position Effect (TACL p. 167; arXiv v3 p. 10)",
+          "excerpt": "The U-shaped curve we observe in this work has a connection in psychology known as the serial-position effect (Ebbinghaus, 1913; Murdock Jr, 1962), that states that in free-association recall of elements from a list, humans tend to best remember the first and last elements of the list."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section 6.3, the paper's own caveat (TACL p. 167; arXiv v3 p. 10)",
+          "excerpt": "Observing a serial-position-like effect in language models is perhaps surprising, since the self-attention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts."
+        }
+      ]
+    },
+    "S2": {
+      "cite": "Kelly Hong, Anton Troynikov, Jeff Huber. \"Context Rot: How Increasing Input Tokens Impacts LLM Performance.\" Chroma, July 14, 2025.",
+      "url": "https://www.trychroma.com/research/context-rot",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "for": [
+            "b3",
+            "card"
+          ],
+          "where": "Opening summary, below the title and authors",
+          "excerpt": "In this report, we evaluate 18 LLMs, including the state-of-the-art GPT-4.1, Claude 4, Gemini 2.5, and Qwen3 models."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Appendix, Models Tested, OpenAI list (one model per line in the original; joined here with commas)",
+          "excerpt": "o3, GPT-4.1, GPT-4.1 mini, GPT-4.1 nano, GPT-4o, GPT-4 Turbo, GPT-3.5 Turbo"
+        },
+        {
+          "for": [
+            "b2",
+            "b3",
+            "b5",
+            "card"
+          ],
+          "where": "Section Needle in a Haystack Extension, list after \"We demonstrate the following\"",
+          "excerpt": "Across all experiments, model performance consistently degrades with increasing input length."
+        },
+        {
+          "for": [
+            "b3"
+          ],
+          "where": "Opening summary",
+          "excerpt": "Our results reveal that models do not use their context uniformly; instead, their performance grows increasingly unreliable as input length grows."
+        },
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Appendix, Models Tested (the misspelling is in the original)",
+          "excerpt": "Not all 18 models are included in each experiement due to context window or thinking_budget constraints."
+        },
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Section Needle-Question Similarity, Results (position was tested here and showed no notable effect)",
+          "excerpt": "Testing across 11 needle positions, we find no notable variation in performance for this specific NIAH task."
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Section LongMemEval, Results (focused prompts average about 300 tokens; full prompts about 113k tokens; both sizes are in the Experiment section)",
+          "excerpt": "Across all models, we see significantly higher performance on focused prompts compared to full prompts."
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Section LongMemEval, Experiment (the full prompts)",
+          "excerpt": "These prompts average out to ~113k tokens."
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Section LongMemEval, Experiment (the focused prompts)",
+          "excerpt": "Focused prompts average to ~300 tokens, which are derived from the originally labeled dataset and manual adjustments."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section Impact of Distractors, Results",
+          "excerpt": "Even a single distractor reduces performance relative to the baseline (needle only), and adding four distractors compounds this degradation further."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section Needle in a Haystack Extension, the comparison \"Distractor vs. Irrelevant Context\"",
+          "excerpt": "Distractors are topically related to the needle, but do not quite answer the question"
+        }
+      ]
+    },
+    "S3": {
+      "cite": "Anthropic. \"Prompting best practices\", section \"Long context prompting\". Claude documentation.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "accessed": "2026-12-02",
+      "quotes": [
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Long context prompting, lead sentence (scope)",
+          "excerpt": "When working with large documents or data-rich inputs (20k+ tokens), structure your prompt carefully to get the best results"
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "Long context prompting, first bullet",
+          "excerpt": "Put long-form data at the top: Place your long documents and inputs near the top of your prompt, above your query, instructions, and examples. This improves performance across all models."
+        },
+        {
+          "for": [
+            "b5",
+            "card",
+            "web"
+          ],
+          "where": "Long context prompting, the note under the first bullet",
+          "excerpt": "Queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs."
+        }
+      ]
+    },
+    "S4": {
+      "cite": "Yining Li et al. \"On the Position Bias of Large Language Models: A Comprehensive Study.\" arXiv preprint, October 16, 2026.",
+      "url": "https://arxiv.org/abs/2610.22807v1",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b2",
+            "b4",
+            "b5",
+            "web"
+          ],
+          "where": "Appendix A, Additional Results, paragraph The U-Shape (refers to Figure 4, multi-document QA)",
+          "excerpt": "placing the golden document at the beginning or the end of the context generally yields better performance than placing it in the middle."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Section 1, Introduction, the first key finding",
+          "excerpt": "increasing model size substantially alleviates this issue, with frontier models such as GPT-5.2 and DeepSeek-V4 exhibiting markedly greater robustness."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Section 4.2, Main Results, paragraph Impact of Model Scale (multi-document tasks)",
+          "excerpt": "the performance differences for large-scale models, such as Qwen3-235B-MoE, DeepSeek V3.2 and V4, and GPT-5.2, are maintained within 5 points across most languages other than Arabic."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Section 1, Introduction, the first key finding",
+          "excerpt": "we confirm that position bias is pronounced in small-scale models"
+        }
+      ]
+    },
+    "S5": {
+      "cite": "Google. \"Long context\", Gemini API documentation.",
+      "url": "https://ai.google.dev/gemini-api/docs/long-context",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b5",
+            "card",
+            "web"
+          ],
+          "where": "FAQs, \"Where is the best place to put my query in the context window?\"",
+          "excerpt": "In most cases, especially if the total context is long, the model's performance will be better if you put your query / question at the end of the prompt (after all the other context)."
+        }
+      ]
+    }
+  },
+  "data": {
+    "d1": {
+      "src": "S1",
+      "where": "arXiv v3 Appendix G.2, Table 6, row GPT-3.5-Turbo, columns Index 0, 4, 9, 14, 19 (positions 1, 5, 10, 15, 20); baseline from Table 1, Closed-Book",
+      "how": "Copied as printed. Index n is position n + 1 (Appendix G), so Index 0, 4, 9, 14 and 19 are positions 1, 5, 10, 15 and 20 of 20 passages. Model snapshot gpt-3.5-turbo-0613 (footnote 5), not the 16K variant. Only these five published points are plotted; the line between them is a sketch, not data.",
+      "x": [
+        1,
+        5,
+        10,
+        15,
+        20
+      ],
+      "y": [
+        75.8,
+        57.2,
+        53.8,
+        55.4,
+        63.2
+      ],
+      "unit": "%",
+      "baseline": {
+        "label": "closed-book, no passages",
+        "y": 56.1,
+        "where": "Table 1, row GPT-3.5-Turbo, column Closed-Book (TACL p. 161; arXiv v3 p. 5)"
+      },
+      "axis": {
+        "from": 40,
+        "to": 80,
+        "break": true
+      }
+    }
+  },
+  "plates": {
+    "key": {
+      "file": "plates/key-c1.png",
+      "w": 1122,
+      "h": 1402,
+      "parts": {
+        "you-strip": [
+          60,
+          371,
+          473,
+          733
+        ],
+        "dog-sparse-proud": [
+          571,
+          681,
+          502,
+          428
+        ]
+      }
+    },
+    "poses": {
+      "file": "plates/poses-c1.png",
+      "w": 1774,
+      "h": 887,
+      "parts": {
+        "you-puzzled": [
+          94,
+          184,
+          209,
+          567
+        ],
+        "you-explain": [
+          378.5,
+          184,
+          291.5,
+          567
+        ],
+        "you-overwhelmed": [
+          684.5,
+          184,
+          252.5,
+          567
+        ],
+        "you-card": [
+          1023,
+          184,
+          285,
+          567
+        ],
+        "you-hand-over": [
+          1304.5,
+          184,
+          418.5,
+          567
+        ]
+      }
+    },
+    "poses-dog": {
+      "file": "plates/poses-dog-c1.png",
+      "w": 1254,
+      "h": 1254,
+      "parts": {
+        "dog-tilt-sparse": [
+          27,
+          208,
+          411,
+          369
+        ],
+        "dog-full": [
+          443,
+          210,
+          351,
+          367
+        ],
+        "dog-full-wag": [
+          818,
+          210,
+          365,
+          367
+        ],
+        "dog-sit": [
+          0,
+          724,
+          355,
+          366
+        ],
+        "dog-flop-mid": [
+          355,
+          776,
+          411,
+          317
+        ],
+        "dog-flop": [
+          768,
+          860,
+          486,
+          240
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "kind": "hook",
+      "dur": 4.5,
+      "headline": "More context, worse AI?",
+      "caption": "Hand over the whole list. Not everything comes back.",
+      "labels": {
+        "list": "the whole list"
+      },
+      "src": [],
+      "alt": "You stand on the left, puzzled, holding up the top of a very long blank list that hangs down and curls across the floor. An arrow labeled the whole list runs down it to the curl. On the right the Dog faces You and hops proudly in place, carrying a basket that is only about half full: an apple and a carton.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "key:you-strip",
+          "x": 76,
+          "y": 338,
+          "s": 0.85,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "key:dog-sparse-proud",
+          "x": 560,
+          "y": 602,
+          "s": 0.85,
+          "at": 0
+        },
+        {
+          "v": "write",
+          "text": "@list",
+          "x": 440,
+          "y": 470,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "point",
+          "from": [
+            452,
+            500
+          ],
+          "to": [
+            420,
+            860
+          ],
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "hop",
+          "ref": "key:dog-sparse-proud",
+          "to": [
+            560,
+            602
+          ],
+          "hops": 1,
+          "height": 40,
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "effect",
+      "dur": 7,
+      "caption": "Long lists lose more; short ones mostly come back whole.",
+      "labels": {
+        "gap": "often weakest"
+      },
+      "src": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "tag": "Longer: S2 Chroma. Middle: S1 Liu, S4 Li 2026 preprint. Ticks: not data",
+      "alt": "Left: a long column of 20 boxes. Ticks land on most of the boxes near the top and the bottom; most of the empty boxes sit in the middle. Beside it the Dog tilts its head over a basket that is only about half full. A green bracket marks the middle, labeled often weakest. Right: a small card of three boxes, all ticked.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "key:dog-sparse-proud",
+          "x": 190,
+          "y": 613,
+          "s": 0.8,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "strip",
+          "id": "long",
+          "x": 96,
+          "y": 128,
+          "n": 20,
+          "size": 24,
+          "dir": "v",
+          "at": 0,
+          "dur": 0,
+          "gap": 18
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 754,
+          "y": 430,
+          "w": 120,
+          "h": 220,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "draw",
+          "shape": "strip",
+          "id": "short",
+          "x": 794,
+          "y": 458,
+          "n": 3,
+          "size": 40,
+          "dir": "v",
+          "at": 0,
+          "dur": 0,
+          "gap": 22
+        },
+        {
+          "v": "tick",
+          "strip": "long",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            10,
+            13,
+            15,
+            17,
+            18,
+            20
+          ],
+          "at": 0.3
+        },
+        {
+          "v": "swap",
+          "ref": "key:dog-sparse-proud",
+          "to": "poses-dog:dog-tilt-sparse",
+          "s": 1.01,
+          "at": 1.5
+        },
+        {
+          "v": "tick",
+          "strip": "short",
+          "items": [
+            1,
+            2,
+            3
+          ],
+          "at": 2.4
+        },
+        {
+          "v": "draw",
+          "shape": "bracket",
+          "from": [
+            140,
+            782
+          ],
+          "to": [
+            140,
+            296
+          ],
+          "side": "below",
+          "pen": "green",
+          "at": 3.7
+        },
+        {
+          "v": "write",
+          "text": "@gap",
+          "x": 195,
+          "y": 548,
+          "at": 4.2,
+          "pen": "green"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "kind": "proof",
+      "dur": 6.5,
+      "headline": "Longer inputs still hurt.",
+      "caption": "A 2025 report on 18 models: results got worse as inputs grew.",
+      "labels": {
+        "grow": "results slip"
+      },
+      "src": [
+        "S2"
+      ],
+      "tag": "S2 Chroma 2025: 18 models, including GPT-4.1. Arrow: schematic, not data",
+      "alt": "A row of boxes grows to the right in three steps. A hand-drawn arrow slopes gently down under the whole row, labeled results slip; it is a sketch, not data. The Dog sits watching, then sinks and flops over, happy and tired.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses-dog:dog-sit",
+          "x": 520,
+          "y": 538,
+          "s": 1.15,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "strip",
+          "id": "grow",
+          "x": 100,
+          "y": 372,
+          "n": 3,
+          "size": 56,
+          "dir": "h",
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "extend",
+          "strip": "grow",
+          "by": 9,
+          "steps": 3,
+          "at": 0.4
+        },
+        {
+          "v": "point",
+          "from": [
+            110,
+            450
+          ],
+          "to": [
+            920,
+            500
+          ],
+          "at": 2.4
+        },
+        {
+          "v": "write",
+          "text": "@grow",
+          "x": 200,
+          "y": 515,
+          "at": 3
+        },
+        {
+          "v": "act",
+          "ref": "poses-dog:dog-sit",
+          "at": 4.2,
+          "seq": [
+            [
+              "poses-dog:dog-flop-mid",
+              0
+            ],
+            [
+              "poses-dog:dog-flop",
+              0.17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "kind": "catch",
+      "dur": 7,
+      "caption": "2023: the middle did worst. 2026: the biggest models dip far less.",
+      "labels": {
+        "first": "first",
+        "last": "last",
+        "yt": "answered right",
+        "xt": "spot in list"
+      },
+      "src": [
+        "S1",
+        "S4"
+      ],
+      "tag": "Chart: S1 Liu et al., gpt-3.5-turbo-0613, 2023. 2026: S4 Li et al., preprint",
+      "alt": "You stand on the left, puzzled, then point at a hand-drawn chart of answers right, from one 2023 test. Its axis starts at 40%. One key passage sat somewhere among 20, about 3k tokens of text. Five dots show how often gpt-3.5-turbo-0613 answered correctly when that passage sat at spot 1, 5, 10, 15 or 20 in the list: 75.8%, 57.2%, 53.8%, 55.4% and 63.2%. A sketched U line joins them. Labels mark the first and last spots. The caption adds that in a 2026 study the biggest models dipped far less.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses:you-puzzled",
+          "x": 78.5,
+          "y": 338,
+          "s": 0.97,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "line",
+          "from": [
+            85,
+            890
+          ],
+          "to": [
+            300,
+            890
+          ],
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "draw",
+          "shape": "axes",
+          "data": "d1",
+          "x": 470,
+          "y": 370,
+          "w": 520,
+          "h": 400,
+          "at": 0.3
+        },
+        {
+          "v": "write",
+          "text": "@yt",
+          "x": 452,
+          "y": 310,
+          "at": 1
+        },
+        {
+          "v": "write",
+          "text": "@xt",
+          "x": 690,
+          "y": 905,
+          "at": 1.6
+        },
+        {
+          "v": "plot",
+          "data": "d1",
+          "x": 470,
+          "y": 370,
+          "w": 520,
+          "h": 400,
+          "at": 2.3
+        },
+        {
+          "v": "swap",
+          "ref": "poses:you-puzzled",
+          "to": "poses:you-explain",
+          "anchor": "topleft",
+          "at": 3.9
+        },
+        {
+          "v": "write",
+          "text": "@first",
+          "x": 535,
+          "y": 396,
+          "at": 4.1
+        },
+        {
+          "v": "write",
+          "text": "@last",
+          "x": 900,
+          "y": 507,
+          "at": 4.6
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "kind": "rule",
+      "dur": 7,
+      "headline": "Send a shorter list.",
+      "caption": "Cut what the task does not need. Long input? Put the question last.",
+      "labels": {
+        "order": "first or last"
+      },
+      "src": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "tag": "Send less: S1, S2. First or last: S1, S4 preprint. Question last: S3, S5",
+      "alt": "You hold a small blank card, then lean forward and hand it over, and three short lines appear on it: a short list. The first line is in green, and an arrow from the label first or last points to it. On the right the Dog tilts its head over a half-full basket, then has a full basket in its mouth and hops once toward You.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses:you-card",
+          "x": 85.2,
+          "y": 391.7,
+          "s": 0.97,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "poses-dog:dog-tilt-sparse",
+          "x": 590,
+          "y": 582.4,
+          "s": 1.01,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "line",
+          "from": [
+            82,
+            943.7
+          ],
+          "to": [
+            300,
+            943.7
+          ],
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "swap",
+          "ref": "poses:you-card",
+          "to": "poses:you-hand-over",
+          "anchor": "topleft",
+          "at": 0.9
+        },
+        {
+          "v": "draw",
+          "shape": "line",
+          "from": [
+            421,
+            593
+          ],
+          "to": [
+            463,
+            593
+          ],
+          "pen": "green",
+          "at": 1,
+          "dur": 0.1
+        },
+        {
+          "v": "draw",
+          "shape": "line",
+          "from": [
+            421,
+            614
+          ],
+          "to": [
+            463,
+            614
+          ],
+          "at": 1.12,
+          "dur": 0.1
+        },
+        {
+          "v": "draw",
+          "shape": "line",
+          "from": [
+            441,
+            635
+          ],
+          "to": [
+            463,
+            635
+          ],
+          "at": 1.24,
+          "dur": 0.1
+        },
+        {
+          "v": "write",
+          "text": "@order",
+          "x": 500,
+          "y": 525,
+          "at": 1.5
+        },
+        {
+          "v": "point",
+          "from": [
+            522,
+            550
+          ],
+          "to": [
+            498,
+            586
+          ],
+          "at": 1.9
+        },
+        {
+          "v": "swap",
+          "ref": "poses-dog:dog-tilt-sparse",
+          "to": "poses-dog:dog-full",
+          "at": 2.4
+        },
+        {
+          "v": "hop",
+          "ref": "poses-dog:dog-tilt-sparse",
+          "to": [
+            550,
+            582.4
+          ],
+          "hops": 1,
+          "height": 40,
+          "at": 2.8
+        }
+      ]
+    }
+  ],
+  "card": {
+    "base": "b1",
+    "headline": "More context can make AI worse.",
+    "line": "Long inputs can still hurt. Send less, and put your question last.",
+    "src": [
+      "S2",
+      "S3",
+      "S5"
+    ],
+    "parts": []
+  },
+  "carousel": {
+    "swipe": true,
+    "credit": "Drawings: Codex. Words: Vibe and Sid. Design and motion: Claude."
+  },
+  "web": {
+    "title": "Why more context can make AI worse",
+    "lede": "Giving AI more text is not free. In Chroma's report on 18 models, results got worse as inputs grew. An older test found the middle did worst; a preprint says the biggest new models dip far less. Send less, and put the question last.",
+    "description": "In Chroma's report on 18 models, results got worse as inputs grew. An older test found the middle did worst. Send less; put the question last.",
+    "text": [
+      "You hand the Dog a very long shopping list. It comes back proud, but the basket is only about half full. You handed over everything; not everything came back.",
+      "Side by side: a long list comes back thin, and a short one mostly comes back. The gaps drawn here cluster in the middle, which tests have often found to be the weakest spot. That is a tendency, not a rule, and a short list is not perfect either.",
+      "Do longer inputs still hurt? A July 2025 report from Chroma tested 18 models, from GPT-3.5 Turbo to GPT-4.1, Claude 4, Gemini 2.5 and Qwen3, and saw results get worse as inputs grew across its experiments. Some models sat out some experiments. In one of its needle tests, where the answer sat made no notable difference.",
+      "The chart comes from a 2023 test. A model answered a question from 20 passages, about 3k tokens of text (2,946.2 tokens on average). One passage held the answer, and the researchers moved it from first to last. When it came first, gpt-3.5-turbo-0613 got 75.8% right; at the 10th spot, 53.8%; last, 63.2%. The paper calls this a U-shaped curve, like the way people best remember the first and last items of a list. With no passages at all, the model got 56.1% from memory alone, so at its worst spot the extra text did slightly worse than nothing. With only the passage that held the answer it got 88.3%. In an October 2026 preprint, Li et al. ran a similar test on models up to GPT-5.2 and DeepSeek-V4. The study generally found better results with the answer at the start or end, but the biggest models dipped far less: within 5 points across most languages other than Arabic. Smaller models still showed a clear dip.",
+      "So send a shorter list. Cut what the task does not need, lookalike passages included: in the 2025 report, even one passage on the same topic that did not quite answer the question lowered results, and focused prompts of about 300 tokens beat full prompts of about 113k tokens. Where you can, put the key item first or last. For long inputs, put the question at the end; Anthropic's and Google's guides both advise it."
+    ],
+    "todo": [
+      "Send less: cut what the task does not need.",
+      "Cut lookalike passages too. In the Chroma report, even one passage on the same topic that did not quite answer the question lowered results.",
+      "Put the key item first or last. The older test found the biggest dip in the middle; a newer preprint found the biggest models dip far less, and smaller ones still dip.",
+      "For long inputs (Anthropic's guide means 20k tokens and up), put the long material first and the question last (S3, S5)."
+    ],
+    "explore": {
+      "beat": "b4",
+      "data": "d1",
+      "steps": 5,
+      "label": "Move the key item along the list of 20 (gpt-3.5-turbo-0613, 2023)",
+      "valuetext": "Key item at position {x} of 20: {y} right"
+    }
+  },
+  "corrections": []
+}

@@ -49,7 +49,8 @@ Essays, builds and doodles. They share one section on the home page: https://sid
 - "Four agents, one Mac" (https://sidc.ai/relay/): how Siddhartha runs Claude Code, Codex, Mistral Vibe and Antigravity in the same repositories through a local relay (mailbox, file leases, commit guard, sandboxed dispatch), with a snapshot of three weeks of numbers taken on 1 December 2026.
 
 ### Doodles
-Short, sourced visual stories about public work worth celebrating. Index: https://sidc.ai/doodles/
+Short, sourced visual stories: public work worth celebrating, and hard ideas explained on a napkin. Index: https://sidc.ai/doodles/
+- "Why more context can make AI worse" (https://sidc.ai/doodles/more-context/): Napkin 01, a 32-second stop-motion explainer with a step-through page and the exact source excerpts. A 2025 Chroma report on 18 models saw results worsen as inputs grew. In an older test (Liu et al., published in TACL 2024), gpt-3.5-turbo-0613 answered least accurately when the passage holding the answer sat in the middle of about 3k tokens of input; a 2026 preprint (Li et al.) found the largest models far less affected. The advice: send less, and put the question last.
 - "Project Wolbachia at ten" (https://sidc.ai/doodles/wolbachia/): an animated timeline of Singapore's National Environment Agency releasing male Wolbachia-carrying mosquitoes since 18 October 2016, from the first field study to the randomised trial and the households reached. Every number is sourced; data at https://sidc.ai/doodles/wolbachia/data.json and data.csv. Independent tribute, not affiliated with NEA.
 
 ## Prompts
