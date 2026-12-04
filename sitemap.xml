@@ -49,6 +49,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://sidc.ai/doodles/prompt-injection/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sidc.ai/doodles/more-context/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>

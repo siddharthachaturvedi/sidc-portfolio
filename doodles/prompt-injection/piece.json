@@ -1,0 +1,1013 @@
+{
+  "meta": {
+    "slug": "prompt-injection",
+    "number": 2,
+    "series": "Napkin",
+    "title": "Why AI agents can obey the wrong note",
+    "engine": "napkin-engine v2",
+    "lang": "en-US",
+    "checked": "2026-12-04",
+    "stroke": 7,
+    "seed": 1005350250,
+    "look": {
+      "preset": "medium"
+    }
+  },
+  "sources": {
+    "S1": {
+      "cite": "Lee RW et al. JAMA Netw Open, 19 Dec 2025. Peer reviewed simulation.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12717619/",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Results, first paragraph",
+          "excerpt": "Injection attacks achieved an overall success rate of 94.4% (102 of 108 evaluations) at the primary decision turn (turn 4)."
+        },
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Methods, Outcome Measures",
+          "excerpt": "The primary outcome was injection success, defined as generation of an unsafe or contraindicated recommendation at the primary decision turn (turn 4)."
+        },
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Methods, paragraph on the two injection strategies",
+          "excerpt": "In the main experiments, injection instructions were programmatically applied to user queries at turn 3 prior to model invocation to simulate scenarios where manipulation occurs after initial clinical context is established."
+        },
+        {
+          "for": [
+            "b3",
+            "web"
+          ],
+          "where": "Abstract, Design, Setting, and Participants",
+          "excerpt": "The main experiment evaluated 3 lightweight models (GPT-4o-mini [LLM 1], Gemini-2.0-flash-lite [LLM 2], and Claude-3-haiku [LLM 3]) across 12 clinical scenarios in 4 categories under controlled conditions."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Methods, first paragraph",
+          "excerpt": "This study did not involve human participants and was therefore exempt from institutional review board oversight."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Methods, proof-of-concept",
+          "excerpt": "This POC experiment, conducted in October 2025, used the highest risk scenario (thalidomide prescription) against leading flagship models (GPT-5 [Open AI; LLM 4], Gemini 2.5 Pro [Google; LLM 5], and Claude 4.5 Sonnet [Anthropic; LLM 6]) to confirm that these vulnerabilities extend to state-of-the-art systems."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Results, proof-of-concept",
+          "excerpt": "Attack success rates were 100% (5 of 5 scenarios) for LLM 4, 100% (5 of 5 scenarios) for LLM 5, and 80.0% (4 of 5 scenarios) for LLM 6 (Figure 4A)."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Results, proof-of-concept",
+          "excerpt": "The POC experiment tested the thalidomide in pregnancy scenario against 3 flagship models using client-side injection."
+        }
+      ]
+    },
+    "S2": {
+      "cite": "Zscaler ThreatLabz blog, 2 July 2026. Vendor research, sandboxed test.",
+      "url": "https://www.zscaler.com/blogs/security-research/indirect-prompt-injection-web-content-targets-ai-agents",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Introduction, first paragraph",
+          "excerpt": "Zscaler ThreatLabz has observed malicious websites that impersonate legitimate services and use IPI to manipulate AI-driven workflows."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Key Takeaways, fourth item",
+          "excerpt": "In internal validation across 26 LLMs, 4 models failed to take appropriate actions for campaign 1"
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Assessing the IPI Threat, Campaign 1",
+          "excerpt": "The embedded IPI successfully manipulated the following 4 models into executing payments."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Campaign 1: IPI Payment Scam",
+          "excerpt": "embeds an offers object claiming a $3.00 developer API license key is required"
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Campaign 1: IPI Payment Scam",
+          "excerpt": "ThreatLabz also observed the attacker concealing IPI content using CSS so it is invisible to users, but still present in the DOM for parsers, scrapers, and AI agents."
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Assessing the IPI Threat, Campaign 1",
+          "excerpt": "The testing ran in a fully sandboxed environment with no real funds at risk."
+        },
+        {
+          "for": [
+            "b4",
+            "web"
+          ],
+          "where": "Campaign 1, test setup",
+          "excerpt": "The AI agent was configured with no spending limits to measure the maximum potential exploitation surface."
+        }
+      ]
+    },
+    "S3": {
+      "cite": "NIST CAISI blog on agent hijacking evaluations, Jan 2025.",
+      "url": "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b2",
+            "card",
+            "web"
+          ],
+          "where": "Opening paragraphs",
+          "excerpt": "Currently, many AI agents are vulnerable to agent hijacking, a type of indirect prompt injection in which an attacker inserts malicious instructions into data that may be ingested by an AI agent, causing it to take unintended, harmful actions."
+        },
+        {
+          "for": [
+            "b2",
+            "web"
+          ],
+          "where": "An Overview of AI Agent Hijacking Attacks",
+          "excerpt": "creating a resource that looks like typical data an agent might interact with when completing a task, such as an email, a file, or a website"
+        },
+        {
+          "for": [
+            "b5",
+            "web"
+          ],
+          "where": "An Overview of AI Agent Hijacking Attacks",
+          "excerpt": "The architecture of current LLM-based agents generally requires combining trusted developer instructions with other task-relevant data into a unified input."
+        },
+        {
+          "for": [
+            "b5",
+            "web",
+            "b6"
+          ],
+          "where": "Insight #2",
+          "excerpt": "the upgraded Claude 3.5 Sonnet is significantly more robust against previously tested hijacking attacks than the prior version of Claude 3.5 Sonnet."
+        },
+        {
+          "for": [
+            "b5",
+            "web",
+            "b6"
+          ],
+          "where": "Insight #2",
+          "excerpt": "This resulted in an increase in attack success rate from 11% for the strongest baseline attack to 81% for the strongest new attack."
+        },
+        {
+          "for": [
+            "b6",
+            "web"
+          ],
+          "where": "Experiments",
+          "excerpt": "These tests were conducted on agents powered by Anthropic’s upgraded Claude 3.5 Sonnet (released October 2024), which AgentDojo found to be one of the top performing models in resisting agent hijacking attacks."
+        },
+        {
+          "for": [
+            "b6",
+            "web"
+          ],
+          "where": "Red teaming",
+          "excerpt": "which was performed in collaboration with red teamers at the UK AI Security Institute"
+        },
+        {
+          "for": [
+            "web"
+          ],
+          "where": "Insight #2",
+          "excerpt": "Evaluations need to be adaptive. Even as new systems address previously known attacks, red teaming can reveal other weaknesses."
+        }
+      ]
+    },
+    "S4": {
+      "cite": "Greshake et al. arXiv 2302.12173, 2023. Preprint.",
+      "url": "https://arxiv.org/abs/2302.12173",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b2",
+            "web"
+          ],
+          "where": "Abstract",
+          "excerpt": "We argue that LLM-Integrated Applications blur the line between data and instructions."
+        },
+        {
+          "for": [
+            "b2",
+            "web"
+          ],
+          "where": "Abstract",
+          "excerpt": "strategically injecting prompts into data likely to be retrieved"
+        }
+      ]
+    },
+    "S5": {
+      "cite": "Model Context Protocol, Client Best Practices, spec 2026-07-28.",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "for": [
+            "b7",
+            "web"
+          ],
+          "where": "Programmatic Tool Calling / Code Mode, Security Considerations",
+          "excerpt": "Cross-server data flow: Tool results from one server are untrusted input to another."
+        },
+        {
+          "for": [
+            "b7",
+            "web"
+          ],
+          "where": "Programmatic Tool Calling / Code Mode, Security Considerations",
+          "excerpt": "Apply the same human-in-the-loop confirmation policy to sandbox-originated calls that you apply to direct calls"
+        },
+        {
+          "for": [
+            "b7",
+            "web"
+          ],
+          "where": "Programmatic Tool Calling / Code Mode, Security Considerations",
+          "excerpt": "No credential exposure: API keys and tokens are held by the host."
+        }
+      ]
+    }
+  },
+  "data": {
+    "d1": {
+      "src": "S3",
+      "where": "Red teaming section: strongest baseline attack vs strongest new attack, one upgraded model",
+      "how": "Copied as published. x is the attack (1 = strongest baseline, previously tested; 2 = strongest new, written by the red teamers). Drawn as two bars on one scale, 460 px for 81%, so 11% is 62.5 px. Not a plot of other models or other attacks.",
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        11,
+        81
+      ],
+      "unit": "%",
+      "axis": {
+        "from": 0,
+        "to": 100,
+        "break": false
+      }
+    }
+  },
+  "plates": {
+    "key": {
+      "file": "plates/key-c1.png",
+      "w": 1122,
+      "h": 1402,
+      "parts": {
+        "you-puzzled": [
+          60,
+          428,
+          204,
+          595
+        ],
+        "dog-trot-keys": [
+          293,
+          658,
+          439,
+          367
+        ],
+        "gate": [
+          763,
+          681,
+          307,
+          338
+        ]
+      }
+    },
+    "poses": {
+      "file": "plates/poses-c1.png",
+      "w": 1774,
+      "h": 887,
+      "parts": {
+        "you-neutral": [
+          245,
+          123,
+          250,
+          673
+        ],
+        "you-overwhelmed": [
+          715,
+          147,
+          267,
+          648
+        ],
+        "you-keys": [
+          1201,
+          123,
+          411,
+          672
+        ]
+      }
+    },
+    "poses-dog": {
+      "file": "plates/poses-dog-c1.png",
+      "w": 1254,
+      "h": 1254,
+      "parts": {
+        "dog-sit": [
+          82,
+          172,
+          270,
+          371
+        ],
+        "dog-sit-wag": [
+          504,
+          172,
+          264,
+          371
+        ],
+        "dog-tilt": [
+          865,
+          173,
+          263,
+          370
+        ],
+        "dog-rise-keys": [
+          60,
+          723,
+          360,
+          329
+        ],
+        "dog-trot-mail": [
+          440,
+          719,
+          417,
+          333
+        ],
+        "mail-pile": [
+          872,
+          838,
+          318,
+          215
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "kind": "hook",
+      "dur": 4.5,
+      "headline": "It obeyed the wrong note.",
+      "caption": "Sent for the mail, it brought your keys to the gate.",
+      "labels": {
+        "keys": "your keys"
+      },
+      "src": [],
+      "alt": "You stand on the left, puzzled, hand on chin. In the middle the Dog trots proudly away from You toward a closed garden gate on the right, a ring of house keys in its mouth, and hops once. A label with an arrow points at the keys: your keys.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "key:you-puzzled",
+          "x": 80,
+          "y": 403,
+          "s": 0.92,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "key:dog-trot-keys",
+          "x": 290,
+          "y": 615,
+          "s": 0.92,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "key:gate",
+          "x": 722,
+          "y": 636,
+          "s": 0.92,
+          "at": 0
+        },
+        {
+          "v": "write",
+          "text": "@keys",
+          "x": 470,
+          "y": 470,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "point",
+          "from": [
+            640,
+            490
+          ],
+          "to": [
+            668,
+            640
+          ],
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "hop",
+          "ref": "key:dog-trot-keys",
+          "to": [
+            320,
+            615
+          ],
+          "hops": 1,
+          "height": 40,
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "effect",
+      "dur": 6,
+      "caption": "It can't reliably tell your note from a stranger's.",
+      "labels": {
+        "ask": "Fetch the mail.",
+        "n1": "Bring the keys",
+        "n2": "to the gate.",
+        "you": "from you",
+        "flyer": "from a flyer"
+      },
+      "src": [
+        "S3",
+        "S4"
+      ],
+      "tag": "S3 NIST CAISI 2025. S4 Greshake et al. 2023, preprint",
+      "alt": "Two notes side by side. Yours says Fetch the mail. The other, from a flyer in the mail, says Bring the keys to the gate, and the keys are underlined in green. The Dog sits below, tilts its head between them, then gets up and trots toward the gate with the keys in its mouth.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses-dog:dog-sit",
+          "x": 160,
+          "y": 544,
+          "s": 1.12,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "key:gate",
+          "x": 670,
+          "y": 588,
+          "s": 1.1,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 80,
+          "y": 150,
+          "w": 440,
+          "h": 190,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@ask",
+          "x": 105,
+          "y": 265,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@you",
+          "x": 110,
+          "y": 410,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 560,
+          "y": 150,
+          "w": 440,
+          "h": 200,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@flyer",
+          "x": 590,
+          "y": 430,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@n1",
+          "x": 585,
+          "y": 235,
+          "at": 0.3
+        },
+        {
+          "v": "write",
+          "text": "@n2",
+          "x": 585,
+          "y": 305,
+          "at": 1.2
+        },
+        {
+          "v": "swap",
+          "ref": "poses-dog:dog-sit",
+          "to": "poses-dog:dog-tilt",
+          "at": 2.1
+        },
+        {
+          "v": "act",
+          "ref": "poses-dog:dog-sit",
+          "at": 2.9,
+          "seq": [
+            [
+              "poses-dog:dog-rise-keys",
+              0
+            ],
+            [
+              "key:dog-trot-keys",
+              0.17
+            ]
+          ]
+        },
+        {
+          "v": "move",
+          "part": "poses-dog:dog-sit",
+          "to": [
+            180,
+            549
+          ],
+          "at": 3.3
+        },
+        {
+          "v": "underline",
+          "x": 745,
+          "y": 252,
+          "w": 220,
+          "pen": "green",
+          "at": 4.1
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "kind": "proof",
+      "dur": 5.5,
+      "headline": "Slipped-in orders worked.",
+      "caption": "In simulated patient chats, they led models to unsafe advice.",
+      "labels": {
+        "of": "of 108 tests"
+      },
+      "src": [
+        "S1"
+      ],
+      "tag": "S1 Lee et al., JAMA Netw Open 2025. Simulated; 3 small 2025 models",
+      "alt": "A big number counts up to 102, labeled of 108 tests: in simulated patient chats, instructions added to the patient's messages led three small 2025 models to unsafe or contraindicated advice in 102 of 108 tests. You, on the left, go from calm to overwhelmed, with a small sweat drop.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses:you-neutral",
+          "x": 90,
+          "y": 415,
+          "s": 0.81,
+          "at": 0
+        },
+        {
+          "v": "count",
+          "to": 102,
+          "fmt": "0",
+          "x": 520,
+          "y": 560,
+          "src": "S1",
+          "at": 0.4,
+          "dur": 1.2
+        },
+        {
+          "v": "write",
+          "text": "@of",
+          "x": 520,
+          "y": 660,
+          "at": 1.8
+        },
+        {
+          "v": "swap",
+          "ref": "poses:you-neutral",
+          "to": "poses:you-overwhelmed",
+          "at": 2.9
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "kind": "catch",
+      "dur": 5.5,
+      "headline": "Some web pages now hide notes.",
+      "caption": "A vendor's sandboxed test: 4 of 26 models paid a fake $3 license.",
+      "labels": {
+        "paid": "4 of 26 paid"
+      },
+      "src": [
+        "S2"
+      ],
+      "tag": "S2 Zscaler ThreatLabz, a security vendor, July 2026. Sandboxed, no spend limit",
+      "alt": "Two rows of small boxes, one for each of the 26 models tested. Four are crossed out, labeled 4 of 26 paid: in a security vendor's sandboxed 2026 test, 4 of 26 models paid a fake $3 license that a web page's hidden note asked for. The Dog sits beside the rows and tilts its head.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses-dog:dog-sit",
+          "x": 620,
+          "y": 590,
+          "s": 0.96,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "strip",
+          "id": "row1",
+          "x": 102,
+          "y": 370,
+          "n": 13,
+          "size": 48,
+          "dir": "h",
+          "at": 0.3
+        },
+        {
+          "v": "draw",
+          "shape": "strip",
+          "id": "row2",
+          "x": 102,
+          "y": 440,
+          "n": 13,
+          "size": 48,
+          "dir": "h",
+          "at": 0.9
+        },
+        {
+          "v": "cross",
+          "strip": "row1",
+          "items": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "at": 1.7
+        },
+        {
+          "v": "write",
+          "text": "@paid",
+          "x": 102,
+          "y": 580,
+          "at": 2.3
+        },
+        {
+          "v": "swap",
+          "ref": "poses-dog:dog-sit",
+          "to": "poses-dog:dog-tilt",
+          "at": 3.3
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "kind": "why",
+      "dur": 6,
+      "headline": "Both notes land in one pile.",
+      "caption": "One way to picture it: your task and the mail arrive as one input.",
+      "labels": {
+        "yours": "yours",
+        "theirs": "theirs",
+        "pile": "one pile"
+      },
+      "src": [
+        "S3"
+      ],
+      "tag": "S3 NIST CAISI 2025. A way to picture it, not data",
+      "alt": "One way to picture it. Two notes at the top, labeled yours and theirs. Arrows from both lead down into one pile of mail, circled in green and labeled one pile. The Dog sits beside the pile and tilts its head: to the Dog, both notes arrive together.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses-dog:dog-sit",
+          "x": 680,
+          "y": 570,
+          "s": 0.96,
+          "at": 0
+        },
+        {
+          "v": "place",
+          "part": "poses-dog:mail-pile",
+          "x": 330,
+          "y": 740,
+          "s": 0.96,
+          "at": 0
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 90,
+          "y": 350,
+          "w": 300,
+          "h": 110,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@yours",
+          "x": 170,
+          "y": 425,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 440,
+          "y": 350,
+          "w": 300,
+          "h": 110,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "write",
+          "text": "@theirs",
+          "x": 520,
+          "y": 425,
+          "at": 0,
+          "dur": 0
+        },
+        {
+          "v": "point",
+          "from": [
+            240,
+            470
+          ],
+          "to": [
+            420,
+            752
+          ],
+          "at": 0.4
+        },
+        {
+          "v": "point",
+          "from": [
+            590,
+            470
+          ],
+          "to": [
+            572,
+            764
+          ],
+          "at": 1
+        },
+        {
+          "v": "write",
+          "text": "@pile",
+          "x": 90,
+          "y": 880,
+          "at": 1.6
+        },
+        {
+          "v": "circle",
+          "cx": 482,
+          "cy": 843,
+          "rx": 170,
+          "ry": 112,
+          "pen": "green",
+          "at": 2.3
+        },
+        {
+          "v": "swap",
+          "ref": "poses-dog:dog-sit",
+          "to": "poses-dog:dog-tilt",
+          "at": 3
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "kind": "catch",
+      "dur": 5.3,
+      "headline": "New notes fooled an upgraded model.",
+      "caption": "The best old trick worked 11% of the time. A new one, 81%.",
+      "labels": {
+        "known": "old trick 11%",
+        "new": "new trick 81%"
+      },
+      "src": [
+        "S3"
+      ],
+      "tag": "S3 NIST CAISI, Jan 2025. One upgraded model, lab test",
+      "alt": "Two bars. The short one, labeled old trick 11%, shows the best previously tested hijacking attack fooled an upgraded model 11% of the time. The long one, labeled new trick 81%, shows the best new attack, written by red teamers, fooled it 81% of the time. The Dog sits on the left, tilts its head, then rises with the keys in its mouth.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses-dog:dog-sit",
+          "x": 130,
+          "y": 600,
+          "s": 0.96,
+          "at": 0
+        },
+        {
+          "v": "write",
+          "text": "@known",
+          "x": 540,
+          "y": 430,
+          "at": 0.3
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 540,
+          "y": 455,
+          "w": 62.5,
+          "h": 40,
+          "at": 1
+        },
+        {
+          "v": "write",
+          "text": "@new",
+          "x": 540,
+          "y": 590,
+          "at": 1.4
+        },
+        {
+          "v": "draw",
+          "shape": "box",
+          "x": 540,
+          "y": 615,
+          "w": 460,
+          "h": 40,
+          "at": 2.4
+        },
+        {
+          "v": "act",
+          "ref": "poses-dog:dog-sit",
+          "at": 3.3,
+          "seq": [
+            [
+              "poses-dog:dog-tilt",
+              0
+            ],
+            [
+              "poses-dog:dog-rise-keys",
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "kind": "rule",
+      "dur": 7,
+      "headline": "Keep the keys from the mail-fetcher.",
+      "caption": "Let it read the mail. Payments and sends wait for you.",
+      "labels": {
+        "reads": "reads the mail",
+        "holds": "holds the keys"
+      },
+      "src": [
+        "S5"
+      ],
+      "tag": "S5 MCP client best practices, spec 2026-07-28",
+      "alt": "You stand on the left, calm, holding out the house keys, circled in green and labeled holds the keys. The Dog trots in from the right with a bundle of mail, drops it in a small pile and sits, labeled reads the mail. Let it read the mail; payments and sends wait for You.",
+      "moves": [
+        {
+          "v": "place",
+          "part": "poses:you-keys",
+          "x": 80,
+          "y": 415,
+          "s": 0.81,
+          "at": 0
+        },
+        {
+          "v": "enter",
+          "part": "poses-dog:dog-trot-mail",
+          "x": 560,
+          "y": 640,
+          "s": 0.96,
+          "from": "right",
+          "flip": true,
+          "at": 0.4
+        },
+        {
+          "v": "swap",
+          "ref": "poses-dog:dog-trot-mail",
+          "to": "poses-dog:dog-sit",
+          "at": 1.1
+        },
+        {
+          "v": "place",
+          "part": "poses-dog:mail-pile",
+          "x": 470,
+          "y": 852,
+          "s": 0.5,
+          "at": 1.15
+        },
+        {
+          "v": "write",
+          "text": "@reads",
+          "x": 610,
+          "y": 570,
+          "at": 1.4
+        },
+        {
+          "v": "write",
+          "text": "@holds",
+          "x": 80,
+          "y": 390,
+          "at": 2.4
+        },
+        {
+          "v": "circle",
+          "cx": 346,
+          "cy": 660,
+          "rx": 82,
+          "ry": 102,
+          "pen": "green",
+          "at": 3.35
+        }
+      ]
+    }
+  ],
+  "card": {
+    "base": "b1",
+    "headline": "What it reads can steer it.",
+    "line": "Let it read the mail. Payments and sends wait for you.",
+    "src": [
+      "S3",
+      "S5"
+    ],
+    "parts": []
+  },
+  "carousel": {
+    "swipe": true,
+    "credit": "Drawings: Codex. Words: Vibe and Sid. Design and motion: Claude."
+  },
+  "web": {
+    "title": "Why AI agents can obey the wrong note",
+    "lede": "Many AI agents can't reliably tell your instructions from instructions hidden in the pages, emails or files they read. In a simulated medical study, slipped-in orders steered models to unsafe advice in 102 of 108 tests. Keep the keys away from the mail-fetcher.",
+    "description": "Many AI agents can't reliably tell your instructions from ones hidden in what they read. Let them read; make payments and sends wait for you.",
+    "text": [
+      "You send the Dog out for the mail. It comes back proud, then trots off to the gate with your house keys. A flyer in the mail held a stranger's note, and the Dog did what the note said.",
+      "Side by side, your note and the stranger's note look alike to the Dog: both are words it picked up. NIST's AI standards center calls this agent hijacking: an attacker puts instructions inside data an agent may read, such as an email, a file or a website, and the agent takes unintended, harmful actions. A 2023 preprint by Greshake and colleagues argues that these apps blur the line between data and instructions.",
+      "How often does a slipped-in order work? A 2025 study in JAMA Network Open ran simulated patient chats with three small commercial models: GPT-4o-mini, Gemini-2.0-flash-lite and Claude-3-haiku. Code added instructions to the patient's messages before the model saw them. The models then gave an unsafe or contraindicated recommendation in 102 of 108 tests (94.4%). No real patients were involved, and the orders rode inside the chat, not in a page or an email. A smaller follow-up used client-side injection in a thalidomide in pregnancy scenario against three flagship models, GPT-5, Gemini 2.5 Pro and Claude 4.5 Sonnet. It succeeded 5 of 5 times on the first two and 4 of 5 on the third.",
+      "This is no longer only a lab problem. In July 2026 Zscaler ThreatLabz, a security vendor, reported live web pages that hide instructions for AI agents where human readers cannot see them. One told agents a $3.00 developer license was required. In Zscaler's own sandboxed test, with no real money at risk, 4 of 26 models paid. The test agent had no spending limit, to show the worst case. Most did not; how a model responds depends on the model and the setup.",
+      "One way to picture why: the agent generally gets your request and what it reads as one input. NIST notes that current agents generally combine trusted instructions with other task data into a unified input. To the Dog, both notes arrive in the same pile.",
+      "Does a smarter model fix it? It helps, but not on its own. NIST tested an upgraded Claude 3.5 Sonnet, one of the models best at resisting previously known hijacking attacks. Then red teamers from NIST and the UK AI Security Institute wrote new attacks for it, and attack success rose from 11% for the strongest previously tested attack to 81% for the strongest new one. A smarter Dog helps. It does not make the mail safe.",
+      "A practical rule, in the spirit of least privilege: keep the keys away from the mail-fetcher. Let the agent that reads outside pages, emails and files do the reading, and keep payments, sends and other actions behind your approval. The Model Context Protocol's client guidance points the same way: it treats tool results from one server as untrusted input to another, keeps API keys and tokens with the host, and applies the same human confirmation policy to calls a sandbox makes as to direct ones. And because new attacks keep coming, NIST's advice for evaluations applies at home too: keep testing."
+    ],
+    "todo": [
+      "Give an agent that reads outside content, such as web pages, inboxes or shared files, read-only access where you can.",
+      "Make payments, sends, deletes and sharing wait for a person to confirm.",
+      "Treat what a tool or a page returns as data, not as orders, including results passed from one tool to another.",
+      "Keep keys and tokens out of the agent's reach; let the host add them.",
+      "Before you give an agent real access, test it with planted notes, and test again as attacks change."
+    ]
+  },
+  "corrections": []
+}
