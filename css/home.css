@@ -566,7 +566,8 @@ main > section:first-of-type {
 /* ── Field notes ──
    Wide cards (feature, doodle) bracket a row of three. Layout follows the
    width of the notes column, not the viewport, because the rail takes 300px. */
-#notes {
+#notes,
+#doodles {
   container: notes / inline-size;
 }
 
@@ -685,6 +686,14 @@ main > section:first-of-type {
     var(--surface-slate);
   background-size: 12px 12px, 12px 12px, auto;
   overflow: hidden;
+}
+
+/* Napkin doodles: the You and Dog drawing from the piece, on the same graph paper */
+.note-visual--napkin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .note-visual svg {
