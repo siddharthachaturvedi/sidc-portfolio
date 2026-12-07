@@ -60,7 +60,9 @@ Decision-grade prompts for MBA students, executives and startup operators. Own s
 - Each prompt stands alone when copied. MIT licensed. Source: https://github.com/siddharthachaturvedi/prompts
 
 ## Skills
-Longer, tool-using workflows for agents. 6 skills in three groups, each complete in its own folder: a SKILL.md plus any reference files it reads. Index: https://prompts.sidc.ai/#skills (short link https://sidc.ai/skills).
+Longer, tool-using workflows for agents. 7 skills in four groups, each complete in its own folder: a SKILL.md plus any reference files it reads. Index: https://prompts.sidc.ai/#skills (short link https://sidc.ai/skills).
+- All in one. Run every skill below in one pass.
+  - megaskill: sets up and tunes a whole agent system in one pass: the six skills below in order, plus RTK (Rust Token Killer) to cut tokens on shell output, and verification and validation loops. Proves each phase before the next.
 - Coordinate. Give every agent the context, and move work between them.
   - full-context-backbone: the standing setup that gives every agent full context before it acts. Carries a card each for Claude Code, Codex and Mistral Vibe.
   - handoff: the brief that moves work to another agent, and the report that comes back.
