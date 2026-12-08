@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual research essay on AI coding, verification, and where to draw the line on agent autonomy.">
+  <meta name="author" content="Siddhartha Chaturvedi">
+  <title>Software 3.0 | Siddhartha Chaturvedi</title>
+  <link rel="canonical" href="https://sidc.ai/essays/software-3/">
+  <link rel="icon" href="/public/favicons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Public+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/essay-shared.css">
+  <link rel="stylesheet" href="/essays/software-3/atlas.css?v=2">
+  <script src="/essays/software-3/atlas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="essay-header">
+    <nav class="essay-nav" aria-label="Site">
+      <a class="essay-nav__brand" href="/" aria-label="sidc.ai home"><span class="essay-nav__dot"></span></a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <a class="essay-nav__link" href="/#artifacts">Artifacts</a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__type">Essay</span>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__current">Software 3.0</span>
+    </nav>
+  </header>
+  <main id="main-content" class="atlas">
+    <section class="atlas-cover" aria-labelledby="atlas-title">
+      <div class="atlas-shell atlas-cover__grid">
+        <div class="atlas-cover__copy">
+          <p class="atlas-label">Research essay · December 2026</p>
+          <h1 id="atlas-title">Software<br>3.0<span aria-hidden="true">.</span></h1>
+          <p class="atlas-dek">Language can tell software what you want. The work is deciding what counts as done.</p>
+          <a class="atlas-cover__link" href="#layers">Start with the three layers <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="stack">
+          <figcaption class="atlas-label">Three ways to specify behavior</figcaption>
+          <ol>
+            <li><span class="stack__version">3.0</span><div><strong>Describe the goal</strong><span>Prompts · tools · context</span></div></li>
+            <li><span class="stack__version">2.0</span><div><strong>Learn from examples</strong><span>Data · training · weights</span></div></li>
+            <li><span class="stack__version">1.0</span><div><strong>Write the rules</strong><span>Code · inputs · tests</span></div></li>
+          </ol>
+          <p>Three layers in one system, each with its own way to check the result.</p>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="atlas-index" aria-label="Essay sections">
+      <div class="atlas-shell">
+        <a href="#layers">Layers</a><a href="#evidence">Evidence</a><a href="#verification">Verification</a><a href="#autonomy">Autonomy</a><a href="#archive">2025 edition</a>
+      </div>
+    </nav>
+
+    <div class="atlas-shell">
+      <section class="atlas-chapter" id="layers" aria-labelledby="layers-title">
+        <p class="atlas-label">How the layers fit</p>
+        <h2 id="layers-title">One task, three kinds of software.</h2>
+        <p class="atlas-intro">In a support workflow, a model can read a ticket and propose a reply. A classifier can rank it against familiar cases. A rule still decides whether the account is eligible for a refund. Each layer does something the other layers can check.</p>
+        <ol class="atlas-layers">
+          <li><span class="atlas-label">1.0 · Code</span><strong>Enforce the policy</strong><p>Run an eligibility rule against the account record and assert the result in a test.</p></li>
+          <li><span class="atlas-label">2.0 · Models</span><strong>Classify the case</strong><p>Learn from labeled tickets and check errors on examples the model never saw in training.</p></li>
+          <li><span class="atlas-label">3.0 · Language</span><strong>Draft an explanation</strong><p>Give the model the applicable policy and evaluate whether the reply is accurate across several runs.</p></li>
+        </ol>
+        <p class="atlas-source">This is a worked example based on Andrej Karpathy’s June 2025 framing. <a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ">Watch the original YC talk</a>.</p>
+      </section>
+
+      <section class="atlas-chapter" id="evidence" aria-labelledby="evidence-title">
+        <p class="atlas-label">What the studies measured</p>
+        <h2 id="evidence-title">Writing code and shipping software are different jobs.</h2>
+        <p class="atlas-intro">When a team can open changes faster, it can give reviewers more work without getting fixes to customers any sooner. In a November 2026 working paper, Chen and Stratton tracked what happened at firms after adoption of coding agents.</p>
+
+        <figure class="atlas-chart" aria-labelledby="chart-title">
+          <figcaption id="chart-title">
+            <strong>A year after firms adopted coding agents</strong>
+            <span>Estimated change relative to each outcome’s baseline</span>
+          </figcaption>
+          <ol>
+            <li><span>Pull requests opened</span><span class="atlas-chart__track" aria-hidden="true"><span style="--bar:59.5%"></span></span><strong>+35.7%</strong></li>
+            <li><span>Time from submission to merge</span><span class="atlas-chart__track atlas-chart__track--wait" aria-hidden="true"><span style="--bar:93.5%"></span></span><strong>+56.1%</strong></li>
+            <li><span>Jira issues resolved</span><span class="atlas-chart__track atlas-chart__track--uncertain" aria-hidden="true"><span style="--bar:22.833%"></span></span><strong>+13.7%</strong></li>
+          </ol>
+          <div class="atlas-chart__scale" aria-hidden="true"><span>0%</span><span>30%</span><span>60%</span></div>
+          <p>The Jira estimate sits at the edge of statistical significance. The researchers compared adoption timing across 655 firms, and measured agent effects on top of earlier code-assistant effects. See Figures 3, 4 and 7. <a href="https://fion.ac/jellyfish.pdf">Chen and Stratton, November 2026 working paper</a>.</p>
+        </figure>
+
+        <div class="atlas-studies">
+          <h3>Why other experiments land differently</h3>
+          <dl>
+            <div><dt><strong>+26%</strong> completed tasks</dt><dd>Three randomized field experiments covered 4,867 developers using a code-completion assistant. The combined estimate masks variation across companies and experience levels. <a href="https://doi.org/10.1287/mnsc.2025.00535">Cui et al., <cite>Management Science</cite>, 2026</a>.</dd></div>
+            <div class="atlas-studies__slower"><dt><strong>+19%</strong> longer per task</dt><dd>In early 2025, 16 experienced open-source developers took longer with AI on 246 tasks in repositories they knew. The follow-up cannot cleanly estimate newer tools’ speedup because participation changed. <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR’s randomized study</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>.</dd></div>
+          </dl>
+          <p>Across three generations of coding tools and more than 500,000 GitHub developers, a separate working paper found larger gains in coding activity than in releases. The study compares adoption cohorts using repository and usage data. <a href="https://www.nber.org/papers/w35275">Demirer, Musolff and Yang, September 2026 working paper</a>.</p>
+          <p>A six-month randomized trial with 960 quantitative social scientists, 400 of whom were offered the agent, found that offering a coding agent increased the number of projects started. The estimated change in finished papers was +3.5%, with a 95% confidence interval of −6.4% to +14.5%. The trial measured an offer of access and a tutorial, and some control participants adopted agents independently. <a href="https://www.anthropic.com/research/working-papers/2026-03">Lyttelton et al., December 2026 working paper</a>.</p>
+          <p class="atlas-source">These studies measured different outcomes in different settings. In your team, track time to accepted change, review load and regressions alongside coding time.</p>
+        </div>
+      </section>
+
+      <section class="atlas-chapter" id="verification" aria-labelledby="verification-title">
+        <p class="atlas-label">Where verification fits</p>
+        <h2 id="verification-title">Check the state the agent leaves behind.</h2>
+        <p class="atlas-intro">If an agent says a refund was issued, the outcome is the ledger entry. If it says it fixed a bug, the outcome is a change that passes the old tests and a new test for the failure. Keep the logs. Grade the result separately.</p>
+
+        <ol class="atlas-flow" aria-label="A workflow for verifying agent output">
+          <li><span class="atlas-label">Before</span><h3>Define</h3><p>Write what should happen and collect real examples, including edge cases.</p></li>
+          <li><span class="atlas-label">During</span><h3>Record</h3><p>Capture the inputs, tool actions and outputs for each attempt.</p></li>
+          <li><span class="atlas-label">After</span><h3>Compare</h3><p>Inspect the final state. Use tests for concrete requirements and expert review for judgment calls.</p></li>
+        </ol>
+
+        <p>Run the same case more than once. Add failures you encounter to the regression suite, and keep evaluation cases apart from the examples used to tune your prompts. Assess the model, its tools and its permissions together. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s engineering guide to agent evals</a>.</p>
+        <aside class="atlas-aside"><p><strong>Context needs maintenance.</strong> In OpenAI’s Codex case study, the team moved guidance out of a long instruction file and into linked, versioned documents. Give the agent a route to the policy, its owner and its last update. This is an engineering case report from one organization. <a href="https://openai.com/index/harness-engineering/">OpenAI’s harness engineering report, February 2026</a>.</p></aside>
+      </section>
+
+      <section class="atlas-chapter" id="autonomy" aria-labelledby="autonomy-title">
+        <p class="atlas-label">Who can change what</p>
+        <h2 id="autonomy-title">Set permission for each action.</h2>
+        <p class="atlas-intro">The same assistant can draft a reply, open a pull request and prepare a production change. Those actions carry different consequences. Each needs its own controls and checks.</p>
+
+        <div class="atlas-simulator">
+          <fieldset class="atlas-options" hidden>
+            <legend>Example action</legend>
+            <label><input type="radio" name="example-action" value="draft" checked><span>Draft a reply</span></label>
+            <label><input type="radio" name="example-action" value="branch"><span>Open a pull request</span></label>
+            <label><input type="radio" name="example-action" value="production"><span>Deploy a change</span></label>
+          </fieldset>
+          <div class="atlas-actions" aria-live="polite">
+            <div class="atlas-action" data-action="draft"><h3>Draft a reply</h3><dl><dt>Agent can</dt><dd>Read the ticket and relevant policy, then prepare a draft.</dd><dt>Control</dt><dd>The reply stays in the editor until a person sends it.</dd><dt>Check</dt><dd>Policy matches the reply and the reply discloses only what the customer may see.</dd></dl></div>
+            <div class="atlas-action" data-action="branch"><h3>Open a pull request</h3><dl><dt>Agent can</dt><dd>Change an isolated branch and run checks in a test environment.</dd><dt>Control</dt><dd>Use branch protection, required review and an account scoped to that repository.</dd><dt>Check</dt><dd>The change meets the acceptance criteria and existing tests pass.</dd></dl></div>
+            <div class="atlas-action" data-action="production"><h3>Deploy a change</h3><dl><dt>Agent can</dt><dd>Assemble the release notes, checks and rollback instructions.</dd><dt>Control</dt><dd>A named operator approves deployment through the release system.</dd><dt>Check</dt><dd>Verify the deployed version and health signals. Test that rollback works.</dd></dl></div>
+          </div>
+        </div>
+
+        <p>Treat text from pages, tickets and files as input to the task. Keep authority in the application’s access controls, and log which actions ran under which permission. Route requests to a more capable model when tests show that it helps, then compare the cost and latency per accepted result. <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST’s Generative AI Profile</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s workflow and agent patterns</a>.</p>
+      </section>
+
+      <section class="atlas-chapter atlas-chapter--archive" id="archive" aria-labelledby="archive-title">
+        <p class="atlas-label">Earlier edition</p>
+        <h2 id="archive-title">The November 2025 paper.</h2>
+        <p>The original paper covers compute, infrastructure, governance and the model landscape as it stood in November 2025.</p>
+        <details class="atlas-archive">
+          <summary>Read the full November 2025 paper</summary>
+          <div class="atlas-paper">
+            <nav aria-label="Original paper contents"><ol>
+        <li><a href="#01-the-macro-shift-evolution">01. The Macro Shift (Evolution)</a></li>
+        <li><a href="#02-vibe-coding-paradigm">02. Vibe Coding (Paradigm)</a></li>
+        <li><a href="#03-system-of-intelligence-architecture">03. System of Intelligence (Architecture)</a></li>
+        <li><a href="#04-the-supply-chain-ecosystem">04. The Supply Chain (Ecosystem)</a></li>
+        <li><a href="#05-compute-strategy">05. Compute Strategy</a></li>
+        <li><a href="#06-the-autonomy-slider-organization">06. The Autonomy Slider (Organization)</a></li>
+        <li><a href="#07-the-security-crisis">07. The Security Crisis</a></li>
+        <li><a href="#08-the-new-qa">08. The New QA</a></li>
+        <li><a href="#09-the-ai-native-web-infrastructure">09. The AI-Native Web (Infrastructure)</a></li>
+        <li><a href="#appendix-the-state-of-the-models-nov-2025">Appendix: The State of the Models (Nov 2025)</a></li>
+        <li><a href="#conclusion-the-master-thesis-recap">Conclusion: The Master Thesis Recap</a></li>
+            </ol></nav>
+
+<h2 id="01-the-macro-shift-evolution">01. The Macro Shift
+(Evolution)</h2>
+<p><strong>Strategic Imperative:</strong> We are fundamentally changing
+how software is constructed. The stack is moving from deterministic code
+to probabilistic models.</p>
+<h3 id="the-eras">The Eras</h3>
+<ol type="1">
+<li><strong>Software 1.0 (Classical Stack):</strong>
+<ul>
+<li><strong>Nature:</strong> Explicit Logic.</li>
+<li><strong>Mechanism:</strong> Hand-crafted logic. Deterministic
+execution. Humans write C++, Python.</li>
+<li><strong>Bottleneck:</strong> Complexity limits scale.</li>
+</ul></li>
+<li><strong>Software 2.0 (Neural Stack):</strong>
+<ul>
+<li><strong>Nature:</strong> Optimization.</li>
+<li><strong>Mechanism:</strong> Training networks on data. Logic is
+learned, not written. Humans write PyTorch.</li>
+<li><strong>Bottleneck:</strong> Data curation costs.</li>
+</ul></li>
+<li><strong>Software 3.0 (Generative Stack):</strong>
+<ul>
+<li><strong>Nature:</strong> Natural Language.</li>
+<li><strong>Mechanism:</strong> Prompting the LLM OS. Logic is generated
+via semantic intent. Humans write English.</li>
+<li><strong>Bottleneck:</strong> Reliability.</li>
+</ul></li>
+</ol>
+<h3 id="key-insights">Key Insights</h3>
+<ul>
+<li>Software 1.0: Programmers write explicit code. Bottleneck is
+complexity.</li>
+<li>Software 2.0: Neural Nets learn from data. Bottleneck is data
+quality.</li>
+<li>Software 3.0: LLMs generate logic from intent. Bottleneck is
+reliability.</li>
+<li>The stack is becoming probabilistic. Expect non-determinism.</li>
+</ul>
+<h3 id="late-2025-state-of-play">Late 2025 State of Play</h3>
+<p>As of November 2025, the transition to Software 3.0 has accelerated
+dramatically:</p>
+<ul>
+<li><strong>GPT-5.1</strong> was released in November 2025 with improved
+conversational tone and enhanced customization options.</li>
+<li><strong>Claude 4.5</strong> released September 29, 2025, achieving
+61.4% on OSWorld benchmarks.</li>
+<li><strong>DeepSeek V3.1</strong> has demonstrated frontier reasoning
+at a fraction of the cost.</li>
+<li>The gap between "user" and "developer" continues to blur as natural
+language becomes the primary interface.</li>
+</ul>
+<hr />
+<h2 id="02-vibe-coding-paradigm">02. Vibe Coding (Paradigm)</h2>
+<p><strong>Strategic Imperative:</strong> The barrier to entry for
+software creation has collapsed. We are moving from 'Writing Code' to
+'Managing Vibes' via natural language.</p>
+<h3 id="the-shift">The Shift</h3>
+<ul>
+<li><strong>Software 1.0:</strong> Syntax.
+<code>def parse_log(line): match = re.search(...)</code></li>
+<li><strong>Software 3.0:</strong> Vibes.
+<code>Prompt: "Analyze this log. I want a structured JSON response..."</code></li>
+</ul>
+<h3 id="executive-directive">Executive Directive</h3>
+<p>Transition your team from 'Syntax Memorizers' to 'Critical Thinkers'.
+The skill is no longer writing the loop; it is verifying that the
+generated loop creates the right outcome.</p>
+<h3 id="key-insights-1">Key Insights</h3>
+<ul>
+<li>English is the new hottest programming language.</li>
+<li><strong>Vibe Coding:</strong> You don't write the code; you manage
+the 'Vibe' (Prompt) and verify the output.</li>
+<li>The code itself is now the easiest part. The real work shifts to
+Authentication, Deployments, and Integration.</li>
+<li>The output is probabilistic. You accept occasional 'hallucinations'
+in exchange for massive velocity.</li>
+</ul>
+<h3 id="the-tooling-landscape-late-2025">The Tooling Landscape (Late
+2025)</h3>
+<p>The tooling ecosystem has matured significantly:</p>
+<ul>
+<li>Claude Code launched web and mobile versions in October 2025,
+allowing developers to create and manage AI coding agents from their
+browser.</li>
+<li>Claude 4.5 is now available in GitHub Copilot.</li>
+<li>Popular tools like Lovable.dev and Bolt.new have collapsed the
+barrier to entry, allowing users to generate full-stack applications via
+natural language prompts ("Chat-to-App").</li>
+</ul>
+<hr />
+<h2 id="03-system-of-intelligence-architecture">03. System of
+Intelligence (Architecture)</h2>
+<p><strong>Strategic Imperative:</strong> We are not building chatbots;
+we are building specialized OS kernels. You must architect the flow of
+data through the Intelligence Unit, Memory, and I/O.</p>
+<h3 id="the-schematic">The Schematic</h3>
+<ol type="1">
+<li><p><strong>Process (The Orchestrator):</strong></p>
+<ul>
+<li>The Agent is the <strong>infinite loop</strong> wrapping the System
+of Intelligence.</li>
+<li>Implements the cognitive architecture:
+<code>Think -&gt; Act -&gt; Observe</code>.</li>
+<li>Responsible for state management, error recovery, and deciding
+<em>when</em> to hand control to the Kernel or Tools.</li>
+</ul></li>
+<li><p><strong>Kernel (System of Intelligence):</strong></p>
+<ul>
+<li><strong>General Purpose (Commodity):</strong> Off-the-shelf frontier
+models.
+<ul>
+<li><strong>GPT-5.1</strong> with built-in thinking that puts
+expert-level intelligence in everyone's hands.</li>
+<li><strong>Claude 4.5</strong> - offering near-instant responses and
+extended thinking for deeper reasoning.</li>
+</ul></li>
+<li><strong>Specialized Tuning (The Asset):</strong> For High-Volume,
+High-Value workflows.
+<ul>
+<li><em>Microsoft Copilot Tuning:</em> Style &amp; knowledge adaptation
+on proprietary data.</li>
+<li><em>Thinking Machine Labs (Tinker):</em> RLHF for complex reasoning
+paths.</li>
+</ul></li>
+</ul></li>
+<li><p><strong>RAM (Context Window):</strong></p>
+<ul>
+<li>Context windows have expanded dramatically: GPT-5.1 can hold massive
+contexts.</li>
+<li>Claude 4.5 one-million-token context beta was rolled out in August
+2025.</li>
+<li>Subject to "Anterograde Amnesia" (wiped after every session).</li>
+</ul></li>
+<li><p><strong>Disk (Retrieval):</strong></p>
+<ul>
+<li><strong>Standard RAG (Vector):</strong> "Find documents with similar
+words." Good for facts.</li>
+<li><strong>Graph-RAG (Relational):</strong> GraphRAG uses a large
+language model to automate the extraction of a rich knowledge
+graph.</li>
+<li>LazyGraphRAG, introduced in June 2025, requires no prior
+summarization of source data.</li>
+</ul></li>
+<li><p><strong>I/O (Tools &amp; CUA):</strong></p>
+<ul>
+<li><strong>MCP / A2A:</strong> Universal standards (Model Context
+Protocol) for connecting to data and other agents, replacing bespoke API
+integrations.</li>
+<li><strong>Computer Use (CUA):</strong> Claude 4.5 achieves 61.4% on
+OSWorld benchmark.
+<ul>
+<li>Reality Check: Computer use allows models to navigate sites, fill
+spreadsheets, and complete tasks directly in a browser.</li>
+</ul></li>
+</ul></li>
+<li><p><strong>Gatekeeper (Security):</strong></p>
+<ul>
+<li><strong>Permissions (Auth):</strong> Identity verification ("Who are
+you?").</li>
+<li><strong>Guardrails (Safety):</strong> Output verification ("Is this
+safe?"). Scanning for PII/Toxicity <em>after</em> generation.</li>
+</ul></li>
+</ol>
+<h3 id="executive-directive-1">Executive Directive</h3>
+<p>Stop using generic models for specialized work. The moat is in the
+<strong>Fine-tuning</strong>. Use Tinker or Copilot Tuning to build a
+'Specialist Kernel' that understands your specific domain jargon and
+reasoning patterns.</p>
+<hr />
+<h2 id="04-the-supply-chain-ecosystem">04. The Supply Chain
+(Ecosystem)</h2>
+<p><strong>Strategic Imperative:</strong> Understanding the 'Fab'
+analogy is critical for strategy. Know where the commodities are and
+where the value accrues.</p>
+<h3 id="the-stack">The Stack</h3>
+<ul>
+<li><strong>The "Fab":</strong> OpenAI, Google, Anthropic, xAI.
+<ul>
+<li>Like TSMC for semiconductors, these labs manufacture Digital
+Weights.</li>
+<li>A true frontier release—training plus alignment, evals, safety, and
+global serving—runs $100M+.</li>
+<li><em>Strategy:</em> Competing on scale at this layer is non-viable
+for most.</li>
+</ul></li>
+<li><strong>The "Chip":</strong> GPT-5.1, DeepSeek V3.1, Claude 4.5,
+Gemini 3.0, Grok 4.1.
+<ul>
+<li>Foundation models are increasingly commoditized. Reported raw
+pretraining for capable models can be single-digit millions with
+aggressive optimizations, though enterprise release costs are
+higher.</li>
+<li><em>Strategy:</em> Continuously benchmark and route workloads to the
+model with the best price/performance.</li>
+</ul></li>
+<li><strong>The "Experience":</strong> Integration &amp; UX.
+<ul>
+<li>Value accrues to integrators who wrap commodity intelligence in
+superior UX, fine-tune for specialized workflows, and bind to
+proprietary data.</li>
+<li><em>Strategy:</em> Moat = Data + UX + Fine-Tuning.</li>
+</ul></li>
+</ul>
+<h3 id="key-insights-2">Key Insights</h3>
+<ul>
+<li>The 'Fab' (OpenAI/Google) wins on Scale Economics.</li>
+<li>The 'Experience' (You) wins on Fluidity, Fine-tuning, and
+Context.</li>
+<li>Models are commodities. Do not build your business value solely on a
+wrapper around a specific model.</li>
+<li>The biggest opportunity is in the 'Last Mile'—fine-tuning the
+commodity chip into a specialized asset.</li>
+</ul>
+<h3 id="the-open-source-disruptor">The Open Source Disruptor</h3>
+<ul>
+<li><strong>DeepSeek V3.1</strong> (August 2025) and V3.1-Terminus
+(September 2025) demonstrated frontier-level intelligence trained for a
+fraction of the cost.</li>
+<li>DeepSeek R1 was launched on January 20, 2025.</li>
+<li>Significance: Proved that capable intelligence can be trained for a
+fraction of the cost, forcing price compression across the
+industry.</li>
+</ul>
+<hr />
+<h2 id="05-compute-strategy">05. Compute Strategy</h2>
+<p><strong>Strategic Imperative:</strong> Not all tokens are created
+equal. Understand the cost and capability difference between 'Fast
+Intuition' (System 1) and 'Slow Reasoning' (System 2).</p>
+<h3 id="the-dichotomy">The Dichotomy</h3>
+<ul>
+<li><strong>System 1 (Intuition):</strong>
+<ul>
+<li>"Thinking Fast." Predicts next token immediately. Zero-shot
+inference.</li>
+<li>Low Cost, High Speed, Lower Reliability.</li>
+</ul></li>
+<li><strong>System 2 (Reasoning):</strong>
+<ul>
+<li>"Thinking Slow." Generates hidden "thought tokens" to plan, verify,
+and critique.</li>
+<li>High Cost, High Latency, High Reliability (Self-Correcting).</li>
+</ul></li>
+</ul>
+<h3 id="the-implementation">The Implementation</h3>
+<ul>
+<li>GPT-5.1 performs efficiently with "thinking" built-in.</li>
+<li>Claude 4.5 offers hybrid modes: near-instant responses and extended
+thinking for deeper reasoning.</li>
+</ul>
+<h3 id="executive-directive-2">Executive Directive</h3>
+<p>Don't use System 2 (Reasoning Models) for System 1 tasks (Chat). You
+are paying for 'Thinking Time'—use it only for complex logic, planning,
+and coding.</p>
+<h3 id="key-insights-3">Key Insights</h3>
+<ul>
+<li>System 1 is 'Intuition'. It is fast, cheap, but prone to silly
+mistakes.</li>
+<li>System 2 is 'Reasoning'. It is slow, expensive, but can self-correct
+and plan.</li>
+<li>The future is routing: simple queries to System 1, complex queries
+to System 2.</li>
+<li>Beware of 'Jagged Intelligence': Models can solve PhD problems but
+fail at trivial tasks.</li>
+</ul>
+<hr />
+<h2 id="06-the-autonomy-slider-organization">06. The Autonomy Slider
+(Organization)</h2>
+<p><strong>Strategic Imperative:</strong> Avoid the binary trap of
+'Manual vs Fully Autonomous'. The future is a sliding scale of autonomy
+where the human remains in the loop as the Verifier.</p>
+<h3 id="the-spectrum">The Spectrum</h3>
+<ul>
+<li><strong>Manual:</strong> Zero Assistance.</li>
+<li><strong>Copilot:</strong> Augmentation.</li>
+<li><strong>Agent:</strong> Full Autonomy.</li>
+</ul>
+<h3 id="executive-directive-3">Executive Directive</h3>
+<p>Don't replace humans; augment them (Iron Man Suit, not Iron Man
+Robot). The 'Autonomy Slider' allows you to dial up AI involvement as
+trust increases.</p>
+<h3 id="computer-use-and-the-agentic-workplace">Computer Use and the
+Agentic Workplace</h3>
+<ul>
+<li>Claude for Chrome extension puts computer use capabilities to
+work.</li>
+<li>Reality Check: Computer use poses unique risks including prompt
+injection.</li>
+<li>"Human-in-the-loop" remains mandatory for critical tasks.</li>
+</ul>
+<h3 id="key-insights-4">Key Insights</h3>
+<ul>
+<li>The best teams are "Centaurs" (Human + AI) who outperform both.</li>
+<li>Keeping the Leash: Ask agents for approaches, not just code.</li>
+<li>Organizational change is harder than technological change.</li>
+<li>We are in the era of 'Partial Autonomy'.</li>
+</ul>
+<hr />
+<h2 id="07-the-security-crisis">07. The Security Crisis</h2>
+<p><strong>Strategic Imperative:</strong> The fundamental flaw of
+Software 3.0 is the mixing of Code and Data. This creates an entirely
+new attack vector: Prompt Injection.</p>
+<h3 id="the-flaw">The Flaw</h3>
+<p>In Software 1.0, we separated Code from Data. In Software 3.0, the
+Prompt contains both. A user can disguise "Data" as "Code" to hijack the
+LLM.</p>
+<h3 id="types-of-attacks">Types of Attacks</h3>
+<ul>
+<li><strong>Direct Prompt Injection:</strong> User inputs malicious text
+to hijack model behavior.</li>
+<li><strong>Indirect Prompt Injection (Agent Hijacking):</strong>
+Instructions on webpages or in images override system instructions.</li>
+</ul>
+<h3 id="executive-directive-4">Executive Directive</h3>
+<p>Never give an LLM unchecked write access to your database or internal
+tools. Always keep a 'Human in the Loop' for sensitive actions until
+security architecture matures.</p>
+<h3 id="key-insights-5">Key Insights</h3>
+<ul>
+<li>Prompt Injection is the SQL Injection of the AI era.</li>
+<li>Adversarial attacks can be subtle (jailbreaks) or invisible
+(embedded in images).</li>
+<li>Defense Strategy: Isolation. Run untrusted code in sandboxes.</li>
+<li><strong>Claude 4.5</strong> has made considerable progress on
+defending against prompt injection attacks.</li>
+</ul>
+<hr />
+<h2 id="08-the-new-qa">08. The New QA</h2>
+<p><strong>Strategic Imperative:</strong> In Software 3.0, output is
+probabilistic. You cannot use simple assertions. You must build
+'LLM-as-a-Judge' pipelines to evaluate qualitative outputs at scale.</p>
+<h3 id="the-shift-1">The Shift</h3>
+<ul>
+<li><strong>Old Way:</strong> Exact String Matching.</li>
+<li><strong>New Way:</strong> Model-based Grading (Evals).</li>
+</ul>
+<h3 id="the-llm-as-a-judge-pattern">The "LLM-as-a-Judge" Pattern</h3>
+<ul>
+<li>Generate outputs using your production model.</li>
+<li>Feed inputs and outputs to a "Judge" model (e.g.,
+<strong>GPT-5.1</strong> or <strong>Claude 4.5</strong>).</li>
+<li>Ask the Judge to rate the response quality.</li>
+<li>Build a 'Golden Dataset' of perfect examples as benchmarks.</li>
+</ul>
+<h3 id="executive-directive-5">Executive Directive</h3>
+<p>Mind the <strong>'Demo-to-Product' Gap</strong>. A demo is
+<code>works.any()</code>; a product is <code>works.all()</code>.
+Reliability is the single hardest problem in Software 3.0.</p>
+<h3 id="key-insights-6">Key Insights</h3>
+<ul>
+<li>If you can't measure it, you can't improve it.</li>
+<li>You need a 'Golden Dataset' of good examples to test against.</li>
+<li>Use a stronger model to grade the output of smaller models.</li>
+<li>QA moves from 'checking code' to 'checking logic quality'.</li>
+</ul>
+<hr />
+<h2 id="09-the-ai-native-web-infrastructure">09. The AI-Native Web
+(Infrastructure)</h2>
+<p><strong>Strategic Imperative:</strong> To enable agents, we must
+refactor our digital estate. The web is splitting into the "Human Web"
+(HTML/CSS) and the "Agent Web" (Context/APIs).</p>
+<h3 id="the-agent-web-stack">The Agent Web Stack</h3>
+<p>The infrastructure for the autonomous age rests on three pillars:</p>
+<ol type="1">
+<li><p><strong>Discovery (llms.txt):</strong> The Map.</p>
+<ul>
+<li>Living at <code>yourdomain.com/llms.txt</code>, this file provides a
+"Markdown Map" for AI agents.</li>
+<li>Adoption: 950+ domains.</li>
+</ul></li>
+<li><p><strong>Connection (Model Context Protocol - MCP):</strong> The
+Standard.</p>
+<ul>
+<li>MCP is the "USB-C" for AI applications. It provides a universal open
+standard for connecting AI models to data sources.</li>
+</ul></li>
+<li><p><strong>Interaction (APIs &amp; A2A):</strong> The Action
+Layer.</p>
+<ul>
+<li><strong>Headless APIs:</strong> Agents need deterministic, typed API
+endpoints.</li>
+<li><strong>A2A (Agent-to-Agent):</strong> The future economy where
+agents negotiate, delegate, and pay specialized sub-agents.</li>
+</ul></li>
+</ol>
+<h3 id="artificial-intelligence-optimization-aio">Artificial
+Intelligence Optimization (AIO)</h3>
+<p>SEO is evolving into AIO. The goal is no longer just to rank on
+Google's first page but to be cited by the Model as a "source of
+truth."</p>
+<hr />
+<h2 id="appendix-the-state-of-the-models-nov-2025">Appendix: The State
+of the Models (Nov 2025)</h2>
+<h3 id="1-openai-gpt-51-the-incumbent">1. OpenAI GPT-5.1 (The
+Incumbent)</h3>
+<ul>
+<li>GPT-5.1 released November 2025.</li>
+<li>Features built-in thinking that automatically routes queries.</li>
+<li>Vibe: "The smart, personable consultant."</li>
+</ul>
+<h3 id="2-anthropic-claude-45-the-coding-specialist">2. Anthropic Claude
+4.5 (The Coding Specialist)</h3>
+<ul>
+<li>Claude 4.5 released September 29, 2025.</li>
+<li>Leading on SWE-bench Verified and OSWorld.</li>
+<li>Vibe: "The brilliant coder."</li>
+</ul>
+<h3 id="3-deepseek-the-disruptor">3. DeepSeek (The Disruptor)</h3>
+<ul>
+<li><strong>DeepSeek V3.1</strong> (August 2025).</li>
+<li>Significance: Proved that frontier-level intelligence can be trained
+for a fraction of the cost.</li>
+</ul>
+<h3 id="4-google-gemini">4. Google Gemini</h3>
+<ul>
+<li><strong>Gemini 3.0</strong> has been released as of November
+2025.</li>
+</ul>
+<h3 id="5-xai-grok">5. xAI Grok</h3>
+<ul>
+<li><strong>Grok 4.1</strong> is now available.</li>
+</ul>
+<hr />
+<h2 id="conclusion-the-master-thesis-recap">Conclusion: The Master
+Thesis Recap</h2>
+<p>We are standing at the precipice of a new era in computing. The
+mechanism is Language, the engine is Probability, and the product is
+Intelligence.</p>
+<p><strong>Don't write code; orchestrate intent.</strong></p>
+<p><strong>Don't test for exactness; evaluate for
+reliability.</strong></p>
+<p><strong>Don't build for humans only; build for the
+agents.</strong></p>
+<hr />
+<p><strong>End of Thesis.</strong></p>
+<p><em>Updated November 2025.</em></p>
+          </div>
+        </details>
+        <p class="atlas-return"><a href="/essays/justai/">← Back to The Enterprise Refactor</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="essay-footer"><a href="/#artifacts">← All artifacts</a></footer>
+</body>
+</html>
