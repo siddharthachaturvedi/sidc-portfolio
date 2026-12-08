@@ -128,9 +128,8 @@
     .meta-box {
       padding: 28px 32px;
       margin-bottom: 48px;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      border-radius: 2px;
-      color: #c8ccd4;
+      background: var(--void);
+      color: var(--void-text);
       font-size: 0.92rem;
       line-height: 1.75;
       font-style: italic;
@@ -588,6 +587,11 @@
         root.appendChild(el);
       };
 
+      const titleIndex = sections.findIndex((s) => s.type === 'title');
+      if (titleIndex !== -1) {
+        renderSection(sections[titleIndex], titleIndex);
+      }
+
       // Instructions line
       const instr = document.createElement('p');
       instr.className = 'instructions';
@@ -597,11 +601,6 @@
       const metaIndex = sections.findIndex((s) => s.type === 'meta');
       if (metaIndex !== -1) {
         renderSection(sections[metaIndex], metaIndex);
-      }
-
-      const titleIndex = sections.findIndex((s) => s.type === 'title');
-      if (titleIndex !== -1) {
-        renderSection(sections[titleIndex], titleIndex);
       }
 
       sections.forEach((s, i) => {
@@ -731,6 +730,7 @@
   <footer class="essay-footer">
     <a href="/#artifacts">&larr; All artifacts</a>
     <p>&copy; 2026 Siddhartha Chaturvedi</p>
+    <a href="/essays/justai/">Next essay: The Enterprise Refactor &rarr;</a>
   </footer>
 
 </body>

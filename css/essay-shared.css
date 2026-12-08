@@ -164,25 +164,47 @@
   margin-top: 1.2rem;
 }
 
-/* ── TL;DR summary box (dark, matching FOW's meta-box) ── */
+/* ── Summary box: sits under the header, in the site's dark surface ── */
+.fn-header:has(+ .fn-summary) {
+  margin-bottom: 2rem;
+}
 .fn-summary {
-  padding: 1.5rem 1.8rem;
-  margin-bottom: 2.5rem;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  border-radius: 2px;
-  color: #c8ccd4;
-  font-size: 0.92rem;
-  line-height: 1.75;
-  font-style: italic;
-  border-left: 3px solid var(--vermillion);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 3rem;
+  background: var(--void);
+  color: var(--void-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  border-left: 3px solid var(--vermillion-light);
 }
 .fn-summary p {
   margin: 0;
 }
 .fn-summary strong {
-  color: #e5d7bb;
-  font-style: normal;
+  color: var(--bg-washi);
   font-weight: 600;
+}
+
+/* ── Reading progress line under the site bar (essays only, no JavaScript) ── */
+@supports (animation-timeline: scroll()) {
+  body:has(main.article) .essay-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--vermillion);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation-name: essay-progress;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes essay-progress { to { transform: scaleX(1); } }
 }
 
 /* ── Section headings ── */
@@ -229,6 +251,7 @@
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
