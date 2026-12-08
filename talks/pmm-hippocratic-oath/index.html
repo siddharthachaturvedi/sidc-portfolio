@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Public+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400..700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/essay-shared.css">
-  <link rel="stylesheet" href="/css/deck.css?v=5">
-  <script src="/js/deck.js?v=5" defer></script>
+  <link rel="stylesheet" href="/css/deck.css?v=9">
+  <script src="/js/deck.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -102,7 +102,9 @@
             <h2 id="title-6" tabindex="-1">The failure modes of infinite persuasion.</h2>
             <p class="lede">These aren’t edge cases. They’re default bugs.</p>
           </div>
-          <figure class="quad" aria-label="Four failure modes, placed by trust exposure and automation level">
+          <figure class="chart" aria-label="Four failure modes, placed by trust exposure and automation level">
+            <figcaption><strong>Four failure modes</strong><span>Placed by trust exposure and level of automation</span></figcaption>
+            <div class="quad">
             <span class="quad-y">Trust exposure ↑</span>
             <span class="quad-x">Automation level →</span>
             <div class="quad-grid stagger">
@@ -111,6 +113,7 @@
               <p><strong>Persona erasure</strong>Optimization smooths away edge users.</p>
               <p><strong>Authenticity drift</strong>The style matches. The values don’t.</p>
             </div>
+          </div>
           </figure>
         </div>
       </section>
@@ -200,7 +203,9 @@
             <h2 id="title-13" tabindex="-1">I will not publish what I have not checked.</h2>
             <p class="lede">The goal is speed you can audit, not caution you perform.</p>
           </div>
-          <figure class="quad" aria-label="Four ways of working, placed by speed of creation and confidence in the output">
+          <figure class="chart" aria-label="Four ways of working, placed by speed of creation and confidence in the output">
+            <figcaption><strong>Four ways of working</strong><span>Placed by speed of creation and confidence in the output</span></figcaption>
+            <div class="quad">
             <span class="quad-y">Confidence in output ↑</span>
             <span class="quad-x">Speed of creation →</span>
             <div class="quad-grid stagger">
@@ -209,6 +214,7 @@
               <p><strong>Legacy process</strong>Slow manual writing with thin QA.</p>
               <p class="is-hot"><strong>The danger zone</strong>Raw model output pasted straight into market.</p>
             </div>
+          </div>
           </figure>
         </div>
         <p class="sources"><a href="https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation">U.S. FTC, policy statement on advertising substantiation</a></p>
@@ -313,11 +319,14 @@
             <h2 id="title-19" tabindex="-1">Escalate intelligence only when the task deserves it.</h2>
             <p class="lede">Bigger models and longer research cost money, time and energy. Spend them where they change the answer.</p>
           </div>
-          <ol class="ladder stagger">
+          <figure class="chart">
+            <figcaption><strong>Three tiers of model</strong><span>Bar height shows relative cost, time and energy per answer. Illustrative.</span></figcaption>
+            <ol class="ladder stagger">
             <li style="--h:.34"><span class="ladder-bar"></span><strong>Fast</strong>Templates, edits, transformations</li>
             <li style="--h:.62"><span class="ladder-bar"></span><strong>Reasoning</strong>Adaptation and synthesis within known context</li>
             <li style="--h:1"><span class="ladder-bar"></span><strong>Deep research</strong>Many sources, conflicting evidence, high-stakes claims</li>
-          </ol>
+            </ol>
+          </figure>
         </div>
         <p class="sources"><a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA, <cite>Energy and AI</cite>: energy demand from AI</a></p>
       </section>
