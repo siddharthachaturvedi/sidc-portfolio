@@ -16,6 +16,16 @@ const darkSlides = ['slide--cover', 'slide--divider', 'slide--evidence'];
 
 let current = 0;
 
+// Toggles: a radio group that shows one matching panel. Without JavaScript every panel shows.
+deck.querySelectorAll('[data-toggle]').forEach(toggle => {
+  const panels = [...toggle.querySelectorAll('[data-panel]')];
+  const fieldset = toggle.querySelector('fieldset');
+  const show = value => panels.forEach(panel => { panel.hidden = panel.dataset.panel !== value; });
+  fieldset.hidden = false;
+  fieldset.addEventListener('change', ({ target }) => show(target.value));
+  show(fieldset.querySelector(':checked').value);
+});
+
 // Stagger indices for the entrance motion.
 slides.forEach(slide => {
   [...slide.children].forEach((el, i) => el.style.setProperty('--i', i));
@@ -36,6 +46,7 @@ function countUp(slide) {
     const target = parseFloat(el.dataset.count);
     const decimals = parseInt(el.dataset.decimals || '0', 10);
     const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
     const final = el.textContent;
     const start = performance.now();
     const duration = 1100;
@@ -43,7 +54,7 @@ function countUp(slide) {
       if (!slide.classList.contains('is-current')) { el.textContent = final; return; }
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = t < 1 ? (target * eased).toFixed(decimals) + suffix : final;
+      el.textContent = t < 1 ? prefix + (target * eased).toFixed(decimals) + suffix : final;
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -102,7 +113,7 @@ document.addEventListener('keydown', event => {
   if (!deck.classList.contains('is-slides')) return;
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   const target = event.target;
-  if (target.closest('input, textarea, select, [contenteditable]')) return;
+  if (target.closest('input, textarea, select, [contenteditable], fieldset')) return;
   const onControl = target.closest('a, button, summary');
   const forward = ['ArrowRight', 'PageDown'].includes(event.key) || (event.key === ' ' && !onControl && !event.shiftKey);
   const back = ['ArrowLeft', 'PageUp'].includes(event.key) || (event.key === ' ' && !onControl && event.shiftKey);

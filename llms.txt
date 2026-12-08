@@ -41,7 +41,7 @@ Essays, builds and doodles. They share one section on the home page: https://sid
 
 ### Essays (field notes)
 - "The Enterprise Refactor" (https://sidc.ai/essays/justai/): a field note on context, verification, dual interfaces, and the agent web.
-- "Software 3.0" (https://sidc.ai/essays/software-3/): a visual research essay about software production, verification, and agent permissions, with the original November 2025 paper in an archive.
+- "Software 3.0" (https://sidc.ai/essays/software-3/): a visual essay in slides about software production, verification, and agent permissions. The original November 2025 paper is archived at https://sidc.ai/essays/software-3/2025/
 - "The Value Function" (https://sidc.ai/essays/value-function/): a working model + printable worksheet for AI that balances voice, evidence, and execution
 - "The App That Builds Itself for One Question" (https://sidc.ai/essays/interface-triage/): what generative UI means \u2014 the model builds a bespoke interface for the question instead of a wall of text \u2014 with an interactive demo
 - "AI Won't Simplify Work. It Might Finally Restore It." (https://sidc.ai/essays/fow/) — the real promise of the agentic era isn't speed, it's returning human attention to the complexity that matters
