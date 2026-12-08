@@ -689,6 +689,19 @@ main > section:first-of-type {
 }
 
 /* Napkin doodles: the You and Dog drawing from the piece, on the same graph paper */
+.note-visual--talk {
+  display: grid;
+  align-content: center;
+  padding: clamp(1rem, 5vw, 2rem);
+  background: var(--vermillion);
+  color: var(--bg-washi);
+}
+
+.note-visual--talk span {
+  max-width: 14ch;
+  font: 500 clamp(1.45rem, 4vw, 2.8rem)/1.04 Georgia, serif;
+}
+
 .note-visual--napkin img {
   display: block;
   width: 100%;

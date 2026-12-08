@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual essay in slides on AI coding, verification, and where to draw the line on agent autonomy.">
+  <meta name="author" content="Siddhartha Chaturvedi">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Software 3.0 | Siddhartha Chaturvedi</title>
+  <link rel="canonical" href="https://sidc.ai/essays/software-3/">
+  <link rel="icon" href="/public/favicons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Public+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/essay-shared.css">
+  <link rel="stylesheet" href="/css/deck.css?v=5">
+  <script src="/js/deck.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="essay-header">
+    <nav class="essay-nav" aria-label="Site">
+      <a class="essay-nav__brand" href="/" aria-label="sidc.ai home"><span class="essay-nav__dot"></span></a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <a class="essay-nav__link" href="/#artifacts">Artifacts</a>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__type">Slides</span>
+      <span class="essay-nav__sep" aria-hidden="true">/</span>
+      <span class="essay-nav__current">Software 3.0</span>
+    </nav>
+  </header>
+  <main id="main-content" class="deck">
+    <div class="stage" aria-roledescription="slide deck" aria-label="Software 3.0">
+      <div class="stage-chrome" aria-hidden="true">
+        <span>Software 3.0</span>
+        <span data-chapter-label></span>
+      </div>
+
+      <section id="slide-1" aria-labelledby="title-1" class="slide slide--cover" data-chapter="" data-title="Software 3.0">
+        <div class="cover-copy">
+          <p class="eyebrow">Visual essay · December 2026</p>
+          <h1 id="title-1" tabindex="-1">Software 3.0.</h1>
+          <p class="lede">Language can tell software what you want. The work is deciding what counts as done.</p>
+          <p class="byline">Siddhartha Chaturvedi</p>
+        </div>
+        <figure class="cover-figure">
+          <figcaption>Three ways to specify behaviour</figcaption>
+          <ol class="stagger">
+            <li><b>3.0</b><div><strong>Describe the goal</strong><small>Prompts · tools · context</small></div></li>
+            <li><b>2.0</b><div><strong>Learn from examples</strong><small>Data · training · weights</small></div></li>
+            <li><b>1.0</b><div><strong>Write the rules</strong><small>Code · inputs · tests</small></div></li>
+          </ol>
+        </figure>
+      </section>
+
+      <!-- 01 Layers -->
+      <section id="slide-2" aria-labelledby="title-2" class="slide slide--divider" data-chapter="Layers" data-title="01 · Layers">
+        <p class="divider-num" aria-hidden="true">01</p>
+        <h2 id="title-2" tabindex="-1">Layers</h2>
+        <p class="lede">Three layers in one system, each with its own way to check the result.</p>
+      </section>
+
+      <section id="slide-3" aria-labelledby="title-3" class="slide" data-chapter="Layers" data-title="One task, three kinds of software">
+        <p class="eyebrow">How the layers fit</p>
+        <h2 id="title-3" tabindex="-1">One task, three kinds of software.</h2>
+        <p class="lede">In a support workflow, a model reads a ticket and proposes a reply. A classifier ranks it against familiar cases. A rule still decides whether the account gets a refund.</p>
+        <ol class="cols stagger">
+          <li><span>1.0 · Code</span><strong>Enforce the policy</strong><p>Run an eligibility rule against the account record and assert the result in a test.</p></li>
+          <li><span>2.0 · Models</span><strong>Classify the case</strong><p>Learn from labelled tickets and check errors on examples the model never saw in training.</p></li>
+          <li class="is-hot"><span>3.0 · Language</span><strong>Draft an explanation</strong><p>Give the model the applicable policy and check the reply is accurate across several runs.</p></li>
+        </ol>
+        <p class="sources">A worked example based on Andrej Karpathy’s June 2025 framing. <a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ">Watch the original YC talk</a></p>
+      </section>
+
+      <!-- 02 Evidence -->
+      <section id="slide-4" aria-labelledby="title-4" class="slide slide--divider slide--peril" data-chapter="Evidence" data-title="02 · Evidence">
+        <p class="divider-num" aria-hidden="true">02</p>
+        <h2 id="title-4" tabindex="-1">Evidence</h2>
+        <p class="lede">Writing code and shipping software are different jobs.</p>
+      </section>
+
+      <section id="slide-5" aria-labelledby="title-5" class="slide" data-chapter="Evidence" data-title="A year after firms adopted coding agents">
+        <div class="split split--chart">
+          <div>
+            <p class="eyebrow">What the studies measured</p>
+            <h2 id="title-5" tabindex="-1">More changes opened. Longer waits to merge.</h2>
+            <p class="lede">When a team opens changes faster, reviewers get more work, and fixes may reach customers no sooner.</p>
+          </div>
+          <figure class="bars">
+            <figcaption><strong>A year after firms adopted coding agents</strong><span>Estimated change relative to each outcome’s baseline, 655 firms</span></figcaption>
+            <ol class="stagger">
+              <li><span>Pull requests opened</span><span class="bar-track" aria-hidden="true"><span style="--bar:59.5%"></span></span><strong>+35.7%</strong></li>
+              <li><span>Time from submission to merge</span><span class="bar-track bar-track--wait" aria-hidden="true"><span style="--bar:93.5%"></span></span><strong>+56.1%</strong></li>
+              <li><span>Jira issues resolved</span><span class="bar-track bar-track--uncertain" aria-hidden="true"><span style="--bar:22.8%"></span></span><strong>+13.7%</strong></li>
+              <li class="bars-scale" aria-hidden="true"><span></span><span class="bars-scale__ticks"><span>0%</span><span>30%</span><span>60%</span></span><span></span></li>
+            </ol>
+            <p>The Jira estimate sits at the edge of statistical significance. Agent effects are measured on top of earlier code-assistant effects. Figures 3, 4 and 7.</p>
+          </figure>
+        </div>
+        <p class="sources"><a href="https://fion.ac/jellyfish.pdf">Chen and Stratton, November 2026 working paper</a></p>
+      </section>
+
+      <section id="slide-6" aria-labelledby="title-6" class="slide slide--evidence" data-chapter="Evidence" data-title="Why other experiments land differently">
+        <p class="eyebrow">Evidence · Why results differ</p>
+        <h2 id="title-6" tabindex="-1">Faster in one setting. Slower in another.</h2>
+        <div class="stats stats--two stagger">
+          <div><span class="stat-num" data-count="26" data-prefix="+" data-suffix="%">+26%</span><span class="stat-label">completed tasks</span><p>Three randomized field experiments, 4,867 developers, a code-completion assistant. The combined estimate hides variation across companies and experience.</p></div>
+          <div><span class="stat-num stat-num--down" data-count="19" data-prefix="+" data-suffix="%">+19%</span><span class="stat-label">longer per task</span><p>Early 2025: 16 experienced open-source developers, 246 tasks in repositories they knew. The 2026 follow-up can’t cleanly estimate newer tools because participation changed.</p></div>
+        </div>
+        <p class="takeaway">These studies measured different outcomes in different settings. Measure your own.</p>
+        <p class="sources"><a href="https://doi.org/10.1287/mnsc.2025.00535">Cui et al., <cite>Management Science</cite>, 2026</a> · <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR randomized study</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a></p>
+      </section>
+
+      <section id="slide-7" aria-labelledby="title-7" class="slide" data-chapter="Evidence" data-title="Activity rises faster than finished work">
+        <p class="eyebrow">What the studies measured</p>
+        <h2 id="title-7" tabindex="-1">Activity rises faster than finished work.</h2>
+        <dl class="case stagger">
+          <div><dt>500,000+ developers</dt><dd>Across three generations of coding tools on GitHub, a working paper found larger gains in coding activity than in releases. It compares adoption cohorts using repository and usage data.</dd></div>
+          <div><dt>960 researchers</dt><dd>In a six-month randomized trial, 400 quantitative social scientists were offered a coding agent. More projects were started. Finished papers changed by +3.5%, with a 95% confidence interval of −6.4% to +14.5%.</dd></div>
+          <div class="case-lesson"><dt>For your team</dt><dd>Track time to accepted change, review load and regressions alongside coding time.</dd></div>
+        </dl>
+        <p class="sources"><a href="https://www.nber.org/papers/w35275">Demirer, Musolff and Yang, September 2026 working paper</a> · <a href="https://www.anthropic.com/research/working-papers/2026-03">Lyttelton et al., December 2026 working paper</a></p>
+      </section>
+
+      <!-- 03 Verification -->
+      <section id="slide-8" aria-labelledby="title-8" class="slide slide--divider slide--oath" data-chapter="Verification" data-title="03 · Verification">
+        <p class="divider-num" aria-hidden="true">03</p>
+        <h2 id="title-8" tabindex="-1">Verification</h2>
+        <p class="lede">Check the state the agent leaves behind.</p>
+      </section>
+
+      <section id="slide-9" aria-labelledby="title-9" class="slide" data-chapter="Verification" data-title="Check the state the agent leaves behind">
+        <p class="eyebrow">Where verification fits</p>
+        <h2 id="title-9" tabindex="-1">Grade the outcome, not the story.</h2>
+        <p class="lede">If an agent says it issued a refund, the outcome is the ledger entry. If it says it fixed a bug, the outcome is a change that passes the old tests and a new test for the failure.</p>
+        <ol class="flow stagger" aria-label="A workflow for verifying agent output">
+          <li><span>Before</span><h3>Define</h3><p>Write what should happen and collect real examples, including edge cases.</p></li>
+          <li><span>During</span><h3>Record</h3><p>Capture the inputs, tool actions and outputs for each attempt.</p></li>
+          <li><span>After</span><h3>Compare</h3><p>Inspect the final state. Tests for concrete requirements, expert review for judgment calls.</p></li>
+        </ol>
+      </section>
+
+      <section id="slide-10" aria-labelledby="title-10" class="slide" data-chapter="Verification" data-title="Run it more than once, and keep context current">
+        <p class="eyebrow">Where verification fits</p>
+        <h2 id="title-10" tabindex="-1">Run it more than once. Keep the context current.</h2>
+        <div class="split">
+          <ol class="points stagger">
+            <li>Run the same case more than once. Agents vary between runs.</li>
+            <li>Add every failure you find to the regression suite.</li>
+            <li>Keep evaluation cases apart from the examples used to tune your prompts.</li>
+            <li>Assess the model, its tools and its permissions together.</li>
+          </ol>
+          <p class="aside"><strong>Context needs maintenance.</strong> In OpenAI’s Codex case study, the team replaced one long instruction file with a short map pointing to linked, versioned documents. Give the agent a route to the policy, its owner and its last update. This is one organization’s engineering report.</p>
+        </div>
+        <p class="sources"><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic, engineering guide to agent evals</a> · <a href="https://openai.com/index/harness-engineering/">OpenAI, harness engineering report, February 2026</a></p>
+      </section>
+
+      <!-- 04 Autonomy -->
+      <section id="slide-11" aria-labelledby="title-11" class="slide slide--divider slide--toolkit" data-chapter="Autonomy" data-title="04 · Autonomy">
+        <p class="divider-num" aria-hidden="true">04</p>
+        <h2 id="title-11" tabindex="-1">Autonomy</h2>
+        <p class="lede">Who can change what.</p>
+      </section>
+
+      <section id="slide-12" aria-labelledby="title-12" class="slide" data-chapter="Autonomy" data-title="Set permission for each action">
+        <div class="split split--chart">
+          <div>
+            <p class="eyebrow">Who can change what</p>
+            <h2 id="title-12" tabindex="-1">Set permission for each action.</h2>
+            <p class="lede">The same assistant can draft a reply, open a pull request and prepare a production change. Each carries different consequences, so each needs its own controls and checks.</p>
+          </div>
+          <div class="toggle" data-toggle>
+            <fieldset hidden>
+              <legend>Pick an action</legend>
+              <label><input type="radio" name="s3-action" value="draft" checked><span>Draft a reply</span></label>
+              <label><input type="radio" name="s3-action" value="branch"><span>Open a pull request</span></label>
+              <label><input type="radio" name="s3-action" value="production"><span>Deploy a change</span></label>
+            </fieldset>
+            <div aria-live="polite">
+              <div class="toggle-panel" data-panel="draft"><h3>Draft a reply</h3><dl><div><dt>Agent can</dt><dd>Read the ticket and relevant policy, then prepare a draft.</dd></div><div><dt>Control</dt><dd>The reply stays in the editor until a person sends it.</dd></div><div><dt>Check</dt><dd>The reply matches policy and discloses only what the customer may see.</dd></div></dl></div>
+              <div class="toggle-panel" data-panel="branch"><h3>Open a pull request</h3><dl><div><dt>Agent can</dt><dd>Change an isolated branch and run checks in a test environment.</dd></div><div><dt>Control</dt><dd>Branch protection, required review and an account scoped to that repository.</dd></div><div><dt>Check</dt><dd>The change meets the acceptance criteria and existing tests pass.</dd></div></dl></div>
+              <div class="toggle-panel" data-panel="production"><h3>Deploy a change</h3><dl><div><dt>Agent can</dt><dd>Assemble the release notes, checks and rollback instructions.</dd></div><div><dt>Control</dt><dd>A named operator approves deployment through the release system.</dd></div><div><dt>Check</dt><dd>Verify the deployed version and health signals. Test that rollback works.</dd></div></dl></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="slide-13" aria-labelledby="title-13" class="slide" data-chapter="Autonomy" data-title="Keep authority in the access controls">
+        <p class="eyebrow">Who can change what</p>
+        <h2 id="title-13" tabindex="-1">Keep authority in the access controls.</h2>
+        <ol class="points points--row stagger">
+          <li><strong>Text is input</strong>Treat what the agent reads in pages, tickets and files as input to the task, never as permission.</li>
+          <li><strong>Log the permission</strong>Record which actions ran under which permission, so a reviewer can retrace them.</li>
+          <li><strong>Escalate on evidence</strong>Route to a more capable model when tests show it helps, then compare cost and latency per accepted result.</li>
+        </ol>
+        <p class="sources"><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1, Generative AI Profile</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, workflow and agent patterns</a></p>
+      </section>
+
+      <section id="slide-14" aria-labelledby="title-14" class="slide slide--statement" data-chapter="Autonomy" data-title="Further reading">
+        <p class="eyebrow">Keep going</p>
+        <h2 id="title-14" tabindex="-1">Language is the easy part. Deciding what counts as done is the work.</h2>
+        <div class="cols cols--two stagger">
+          <div><span>Field note</span><strong>The Enterprise Refactor</strong><p>What leaders need to know before they buy another AI demo. <a href="/essays/justai/">Read the essay →</a></p></div>
+          <div><span>Archive</span><strong>The November 2025 paper</strong><p>Compute, infrastructure, governance and the model landscape as they stood then. <a href="/essays/software-3/2025/">Read the original →</a></p></div>
+        </div>
+      </section>
+
+      <div class="stage-progress" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div class="deck-bar" hidden>
+      <button type="button" data-previous aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+      <output aria-live="polite"></output>
+      <button type="button" data-next aria-label="Next slide"><span aria-hidden="true">→</span></button>
+      <span class="deck-bar__hint">Arrow keys to move</span>
+      <button type="button" class="deck-bar__present" data-present hidden aria-pressed="false">Present</button>
+    </div>
+
+    <details class="contents">
+      <summary>All slides</summary>
+      <ol data-contents>
+        <li><a href="#slide-1">Software 3.0</a></li>
+        <li><a href="#slide-2">01 · Layers</a></li>
+        <li><a href="#slide-3">One task, three kinds of software</a></li>
+        <li><a href="#slide-4">02 · Evidence</a></li>
+        <li><a href="#slide-5">A year after firms adopted coding agents</a></li>
+        <li><a href="#slide-6">Why other experiments land differently</a></li>
+        <li><a href="#slide-7">Activity rises faster than finished work</a></li>
+        <li><a href="#slide-8">03 · Verification</a></li>
+        <li><a href="#slide-9">Check the state the agent leaves behind</a></li>
+        <li><a href="#slide-10">Run it more than once, and keep context current</a></li>
+        <li><a href="#slide-11">04 · Autonomy</a></li>
+        <li><a href="#slide-12">Set permission for each action</a></li>
+        <li><a href="#slide-13">Keep authority in the access controls</a></li>
+        <li><a href="#slide-14">Further reading</a></li>
+      </ol>
+    </details>
+  </main>
+  <footer class="essay-footer"><a href="/#artifacts">← All artifacts</a><a href="/essays/software-3/2025/">November 2025 edition →</a></footer>
+</body>
+</html>
