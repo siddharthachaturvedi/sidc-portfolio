@@ -39,7 +39,7 @@
       "start": 2010,
       "end": null,
       "summary": "Takes AI from pilot to production inside organizations, with evidence it works.",
-      "source": "page3.sections[0].pairs[1]"
+      "source": "page3.sections[0]"
     },
     {
       "id": "role-atlassian-rovo",
@@ -93,7 +93,7 @@
       "start": 2025,
       "end": 2025,
       "summary": "Founder, VeriScience (2025): scientific AI for women's health, built around evaluation.",
-      "source": "page3.sections[2].pairs[5]"
+      "source": "page2.sections[2].entries[0]"
     },
     {
       "id": "role-tathaastu",
@@ -155,9 +155,9 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Fine-tuned Nemotron 3 Nano 4B to enforce the Acceptable Use Policy as Rovo's first-pass filter, ahead of a 20B safeguard model.",
+      "summary": "Go-to-market lead for Atlassian's work with NVIDIA Nemotron. The AI Lab and NVIDIA fine-tuned Nemotron 3 Nano 4B as Rovo's first-pass Acceptable Use Policy filter, ahead of a 20B safeguard model.",
       "source": "page1.experience[0].bullets[0]",
-      "metric": "0.66 to 0.81, 94.0% to 98.1%, 740 ms to 350 ms",
+      "metric": "F1 0.66 to 0.81; production precision 94.0% to 98.1%; latency 740 ms to 350 ms",
       "url": "https://atlassian.com/blog/how-we-build/teaching-a-4b-model-to-think-like-a-policy-expert"
     },
     {
@@ -166,7 +166,7 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Rovo Chat orchestrator on Nemotron 3.5 Super VL (SFT, then GRPO); answer accuracy 70.0% to 79.2% on an internal 1,190-question benchmark.",
+      "summary": "Go-to-market lead for the Rovo Chat orchestrator on Nemotron 3.5 Super VL (SFT, then GRPO); answer accuracy 70.0% to 79.2% on an internal 1,190-question benchmark.",
       "source": "page1.experience[0].bullets[1]",
       "metric": "70.0% to 79.2%"
     },
@@ -361,7 +361,7 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Led functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27; coached four colleagues to Director or Principal roles.",
+      "summary": "Led functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27. Coached four colleagues who progressed to Director or Principal roles.",
       "source": "page2.sections[4].text",
       "metric": "7 to 15 people, up to 27"
     },
@@ -422,7 +422,7 @@
     },
     {
       "id": "cap-integrations",
-      "label": "Integrations and SDKs",
+      "label": "Integrations and toolkits",
       "group": "capability",
       "start": null,
       "end": null,
@@ -458,7 +458,7 @@
     },
     {
       "id": "cap-programs",
-      "label": "Programs from zero",
+      "label": "Programs",
       "group": "capability",
       "start": null,
       "end": null,
@@ -467,7 +467,7 @@
     },
     {
       "id": "cap-building",
-      "label": "Building with agents",
+      "label": "Building",
       "group": "capability",
       "start": null,
       "end": null,
@@ -489,7 +489,7 @@
       "group": "capability",
       "start": null,
       "end": null,
-      "summary": "Teams and pods of 7 to 15 people, cross-functional teams of up to 27; coached four colleagues to Director or Principal roles.",
+      "summary": "Functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27. Coached four colleagues who progressed to Director or Principal roles.",
       "source": "page3.sections[1].table[10]"
     },
     {
@@ -499,7 +499,7 @@
       "start": null,
       "end": null,
       "summary": "Atlassian AI Lab with NVIDIA fine-tuned Nemotron 3 Nano 4B as Rovo's first-pass policy filter.",
-      "source": "page1.strip[0].caption"
+      "source": "page1.experience[0].bullets[0]"
     },
     {
       "id": "org-google",
@@ -525,7 +525,7 @@
       "group": "org",
       "start": null,
       "end": null,
-      "summary": "Federal agency among NIH, ARPA-H, CDC and FDA whose 300+ GenAI use cases ran through evaluation gates at Microsoft.",
+      "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
       "source": "page1.experience[1].bullets[0]"
     },
     {
@@ -534,7 +534,7 @@
       "group": "org",
       "start": null,
       "end": null,
-      "summary": "Federal agency among NIH, ARPA-H, CDC and FDA whose 300+ GenAI use cases ran through evaluation gates at Microsoft.",
+      "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
       "source": "page1.experience[1].bullets[0]"
     },
     {
@@ -543,7 +543,7 @@
       "group": "org",
       "start": null,
       "end": null,
-      "summary": "Federal agency among NIH, ARPA-H, CDC and FDA whose 300+ GenAI use cases ran through evaluation gates at Microsoft.",
+      "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
       "source": "page1.experience[1].bullets[0]"
     },
     {
@@ -552,7 +552,7 @@
       "group": "org",
       "start": null,
       "end": null,
-      "summary": "Federal agency among NIH, ARPA-H, CDC and FDA whose 300+ GenAI use cases ran through evaluation gates at Microsoft.",
+      "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
       "source": "page1.experience[1].bullets[0]"
     },
     {
@@ -572,15 +572,6 @@
       "end": null,
       "summary": "AHSN AI Initiative national report advised with NHS England, NHS Digital and the Department of Health and Social Care.",
       "source": "page2.sections[3].entries[1].text"
-    },
-    {
-      "id": "org-gsk",
-      "label": "GSK",
-      "group": "org",
-      "start": null,
-      "end": null,
-      "summary": "Named among partners in the resume evidence table.",
-      "source": "page3.sections[1].table[9]"
     },
     {
       "id": "org-nsf",
@@ -794,76 +785,76 @@
       "label": "delivered"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-federal-genai-gates",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-responsible-ai-governance",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-premonition",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "work-premonition",
       "target": "work-fast-company-award",
-      "kind": "delivered",
-      "label": "delivered"
+      "kind": "recognized",
+      "label": "recognized by"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-ai-for-health",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-smartnoise",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-biomedical-search",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-paraphrase-project",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-director",
+      "source": "sid",
       "target": "work-people-leadership",
       "kind": "delivered",
       "label": "delivered"
     },
     {
-      "source": "role-ms-strat-partnerships",
+      "source": "sid",
       "target": "work-avatar",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-strat-partnerships",
+      "source": "sid",
       "target": "work-ai4betterhearts",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
-      "source": "role-ms-strat-partnerships",
+      "source": "sid",
       "target": "work-genomics-programs",
       "kind": "delivered",
-      "label": "delivered"
+      "label": "Microsoft work"
     },
     {
       "source": "role-wipro",
@@ -926,12 +917,6 @@
       "label": "demonstrates"
     },
     {
-      "source": "work-premonition",
-      "target": "cap-production",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
       "source": "work-nemotron-policy-filter",
       "target": "cap-evals",
       "kind": "demonstrates",
@@ -980,12 +965,6 @@
       "label": "demonstrates"
     },
     {
-      "source": "work-veriscience-harness",
-      "target": "cap-guardrails",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
       "source": "work-rovo-mcp",
       "target": "cap-agents",
       "kind": "demonstrates",
@@ -1016,25 +995,7 @@
       "label": "demonstrates"
     },
     {
-      "source": "work-wipro-erp",
-      "target": "cap-integrations",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
       "source": "work-premonition",
-      "target": "cap-field",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
-      "source": "work-fast-company-award",
-      "target": "cap-field",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
-      "source": "work-tathaastu-software",
       "target": "cap-field",
       "kind": "demonstrates",
       "label": "demonstrates"
@@ -1047,12 +1008,6 @@
     },
     {
       "source": "work-biomedical-search",
-      "target": "cap-gtm",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
-      "source": "work-broadband-reports",
       "target": "cap-gtm",
       "kind": "demonstrates",
       "label": "demonstrates"
@@ -1094,12 +1049,6 @@
       "label": "demonstrates"
     },
     {
-      "source": "work-nsf-consortium",
-      "target": "cap-partnerships",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
       "source": "work-ahsn-report",
       "target": "cap-partnerships",
       "kind": "demonstrates",
@@ -1119,12 +1068,6 @@
     },
     {
       "source": "work-genomics-programs",
-      "target": "cap-programs",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
-      "source": "work-nsf-consortium",
       "target": "cap-programs",
       "kind": "demonstrates",
       "label": "demonstrates"
@@ -1173,12 +1116,6 @@
     },
     {
       "source": "work-nemotron-policy-filter",
-      "target": "org-nvidia",
-      "kind": "with",
-      "label": "with"
-    },
-    {
-      "source": "work-rovo-orchestrator",
       "target": "org-nvidia",
       "kind": "with",
       "label": "with"
@@ -1258,26 +1195,26 @@
     {
       "source": "essay-value-function",
       "target": "cap-evals",
-      "kind": "wrote",
-      "label": "wrote"
+      "kind": "discusses",
+      "label": "discusses"
     },
     {
       "source": "essay-interface-triage",
       "target": "cap-agents",
-      "kind": "wrote",
-      "label": "wrote"
+      "kind": "discusses",
+      "label": "discusses"
     },
     {
       "source": "essay-fow",
       "target": "cap-agents",
-      "kind": "wrote",
-      "label": "wrote"
+      "kind": "discusses",
+      "label": "discusses"
     },
     {
       "source": "essay-enterprise-refactor",
       "target": "cap-evals",
-      "kind": "wrote",
-      "label": "wrote"
+      "kind": "discusses",
+      "label": "discusses"
     },
     {
       "source": "sid",
