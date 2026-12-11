@@ -14,7 +14,6 @@
     role: '#e5d7bb', work: '#8bb99b', capability: '#e2b067', org: '#88b0c4',
     teaching: '#de9580', writing: '#b8abd8', education: '#a9bcb1',
   };
-  const RING = { capability: 0.25, work: 0.52, role: 0.75, org: 0.97, teaching: 0.97, writing: 0.97, education: 0.97 };
   const LANES = ['role', 'work', 'teaching', 'writing', 'org', 'education'];
   const LANE_NAMES = { role: 'Roles', work: 'Work', teaching: 'Teaching', writing: 'Writing', org: 'Partners', education: 'Education' };
   const Y0 = 2010, Y1 = 2026;
@@ -32,7 +31,8 @@
   fetch('/resume/graph.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(init)
-    .catch(() => {
+    .catch((err) => {
+      if (window.console && location.hostname === 'localhost') console.error(err);
       document.getElementById('card-summary').textContent = 'The graph data did not load. The index and the resume itself are unaffected.';
     });
 
@@ -68,8 +68,8 @@
   function start() {                                // seed only once the canvas has a real size
     resize();
     if (!seeded) {
-      seed(); seeded = true; alpha = 1;
-      if (reduce) { for (let i = 0; i < 420; i++) tick(); alpha = 0; }
+      seed(); seeded = true;
+      if (reduce) tick();
     }
     kick();
   }
@@ -80,10 +80,10 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = box.width; H = box.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    const cardSide = W > 860 ? 330 : 0;
+    const cardSide = W > 1100 ? 330 : 0;
     cx = (W - cardSide) / 2 + (cardSide ? 6 : 0);
     cy = H / 2;
-    R = Math.max(120, Math.min(cx - 70, H / 2 - 34));
+    R = Math.max(110, Math.min(cx - 150, H / 2 - 30));
     setTargets();
   }
 
@@ -91,107 +91,110 @@
   function mean(list) { return list.reduce((a, b) => a + b, 0) / (list.length || 1); }
   function angleOf(n) { return Math.atan2(n.y - cy, n.x - cx); }
 
+  // Constellation rings: where (roles, education), what (work, teaching, writing), with (partners),
+  // and on the outside what it proves (capabilities), so their labels have open space.
+  const RINGS = { role: 0.3, education: 0.3, work: 0.6, teaching: 0.6, writing: 0.6, org: 0.76, capability: 0.9 };
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const circMean = (as) => Math.atan2(as.reduce((s, a) => s + Math.sin(a), 0), as.reduce((s, a) => s + Math.cos(a), 0));
+  const TL = () => ({ left: 108, right: W > 1100 ? 520 : 190, top: 46, bottom: 30 });
+
   function seed() {
-    // Roles go round like a clock; everything else starts at the average angle of what it touches.
-    const roles = nodes.filter((n) => n.group === 'role' && !n.hub).sort((a, b) => a.year - b.year);
-    roles.forEach((n, i) => {
-      n.ang = clockAngle(n.year) + (i % 2 ? 0.05 : -0.05);
-    });
-    const order = ['work', 'capability', 'org', 'teaching', 'writing', 'education'];
-    order.forEach((g) => nodes.filter((n) => n.group === g).forEach((n) => {
-      const placed = n.nb.map((m) => m.n).filter((m) => m.ang != null);
-      if (placed.length) {
-        const sx = mean(placed.map((m) => Math.cos(m.ang))), sy = mean(placed.map((m) => Math.sin(m.ang)));
-        n.ang = Math.atan2(sy, sx) + (Math.random() - 0.5) * 0.3;
-      } else n.ang = clockAngle(n.year) + (Math.random() - 0.5) * 0.6;
-    }));
+    // Roles and education go round in order, evenly, starting at the top: the inner ring reads like a clock.
+    const inner = nodes.filter((n) => !n.hub && (n.group === 'role' || n.group === 'education'))
+      .sort((p, q) => (p.start ?? p.year) - (q.start ?? q.year));
+    inner.forEach((n, i) => { n.clock = -Math.PI / 2 + (i / inner.length) * Math.PI * 2; });
     nodes.forEach((n) => {
       if (n.hub) { n.x = cx; n.y = cy; return; }
-      const r = (reduce ? 1 : 0.08) * R * (RING[n.group] || 0.9);
+      if (n.clock == null) n.clock = clockAngle(n.year);
+      n.ang = n.clock;
+      const r = reduce ? R * (RINGS[n.group] || 0.8) : 4;
       n.x = cx + Math.cos(n.ang) * r; n.y = cy + Math.sin(n.ang) * r;
     });
     setTargets();
   }
 
-  function setTargets() {
-    if (!nodes.length) return;
-    if (layout === 'orbit') {
-      nodes.forEach((n) => {
-        n.ringR = R * (RING[n.group] || 0.9);
-        if (n.group === 'role' && n.ang != null) { n.tx = cx + Math.cos(n.ang) * n.ringR; n.ty = cy + Math.sin(n.ang) * n.ringR; }
-        else n.tx = n.ty = null;
-      });
-      return;
-    }
-    const left = 96, right = W > 860 ? 520 : 170, top = 44, bottom = 34;
-    const usable = W - left - right;
-    const laneH = (H - top - bottom) / LANES.length;
-    const caps = nodes.filter((n) => n.group === 'capability');
+  function orbitAngles() {
+    const rings = new Map();
     nodes.forEach((n) => {
       if (n.hub) return;
-      if (n.group === 'capability') {
-        const i = caps.indexOf(n);
-        n.tx = W - right + 70; n.ty = top + ((i + 0.5) / caps.length) * (H - top - bottom);
-        n.lane = null;
-        return;
-      }
-      const lane = Math.max(0, LANES.indexOf(n.group));
-      n.tx = left + ((Math.min(Math.max(n.year, Y0), Y1 + 0.5) - Y0) / (Y1 + 0.5 - Y0)) * usable;
-      n.ty = top + (lane + 0.5) * laneH;
-      n.lane = [top + lane * laneH + 10, top + (lane + 1) * laneH - 10];
+      const k = RINGS[n.group] || 0.8;
+      if (!rings.has(k)) rings.set(k, []);
+      rings.get(k).push(n);
     });
-  }
-
-  // ───────── simulation ─────────
-  function tick() {
-    const a = Math.max(alpha, 0.02);
-    const orbit = layout === 'orbit';
-    for (const l of links) {                       // springs
-      if (l.s.hub || l.t.hub) continue;
-      const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y;
-      const d = Math.sqrt(dx * dx + dy * dy) || 1;
-      const f = ((d - (orbit ? 58 : 90)) / d) * (orbit ? 0.028 : 0.006) * a;
-      l.s.vx += dx * f; l.s.vy += dy * f; l.t.vx -= dx * f; l.t.vy -= dy * f;
-    }
-    for (let i = 0; i < nodes.length; i++) {        // charge and collision
-      const p = nodes[i];
-      if (p.hub) continue;
-      for (let j = i + 1; j < nodes.length; j++) {
-        const q = nodes[j];
-        if (q.hub) continue;
-        let dx = q.x - p.x, dy = q.y - p.y;
-        let d2 = dx * dx + dy * dy;
-        if (d2 < 0.01) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 0.5; }
-        if (d2 > 90000) continue;
-        const d = Math.sqrt(d2);
-        const f = (orbit ? 70 : 40) * a / d2;
-        p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
-        const min = p.r + q.r + (orbit ? 7 : 9);
-        if (d < min) {
-          const push = ((min - d) / d) * 0.5;
-          p.x -= dx * push; p.y -= dy * push; q.x += dx * push; q.y += dy * push;
+    for (let it = 0; it < 600; it++) {
+      for (const n of nodes) {
+        if (n.hub) continue;
+        const nb = n.nb.filter((m) => !m.n.hub).map((m) => m.n.ang);
+        if (n.group === 'role' || n.group === 'education') {
+          n.ang += wrap(n.clock - n.ang) * 0.25;           // roles keep their place on the clock
+          if (nb.length) n.ang += wrap(circMean(nb) - n.ang) * 0.015;
+        } else if (nb.length) n.ang += wrap(circMean(nb) - n.ang) * 0.06;
+      }
+      for (const [, list] of rings) for (let pass = 0; pass < 3; pass++) {   // spread each ring evenly, keeping its order
+        const gap = (Math.PI * 2 / list.length) * 0.97;
+        list.forEach((n) => { n.ang = wrap(n.ang); });
+        list.sort((p, q) => p.ang - q.ang);
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i], q = list[(i + 1) % list.length];
+          const d = i === list.length - 1 ? q.ang + Math.PI * 2 - p.ang : q.ang - p.ang;
+          if (d < gap) { const push = (gap - d) / 2; p.ang -= push; q.ang += push; }
         }
       }
     }
-    for (const n of nodes) {                        // pull to ring, clock position or timeline slot
-      if (n.hub) { n.x = cx; n.y = cy; n.vx = n.vy = 0; continue; }
-      if (n === drag) continue;
-      if (n.tx != null) {
-        const k = orbit ? 0.05 : 0.09;
-        n.vx += (n.tx - n.x) * k * a * (orbit ? 1 : 1.4);
-        n.vy += (n.ty - n.y) * k * a * (orbit ? 1 : 0.35);
-      }
-      if (orbit) {
-        const dx = n.x - cx, dy = n.y - cy;
-        const r = Math.sqrt(dx * dx + dy * dy) || 1;
-        const pull = (n.ringR - r) * 0.12 * a;
-        n.vx += (dx / r) * pull; n.vy += (dy / r) * pull;
-      }
-      n.vx *= 0.56; n.vy *= 0.56;
-      n.x += n.vx; n.y += n.vy;
-      if (!orbit && n.lane) n.y = Math.min(Math.max(n.y, n.lane[0]), n.lane[1]);
+  }
+
+  function timelineSlots() {
+    const { left, right, top, bottom } = TL();
+    const usable = W - left - right;
+    const laneH = (H - top - bottom) / LANES.length;
+    ctx.font = '400 12px "Source Serif 4", Georgia, serif';
+    LANES.forEach((g, lane) => {
+      const list = nodes.filter((n) => n.group === g && !n.hub).sort((p, q) => p.year - q.year);
+      list.forEach((n) => { n.tx = left + ((Math.min(Math.max(n.year, Y0), Y1 + 0.5) - Y0) / (Y1 + 0.5 - Y0)) * usable; });
+      const rowsMax = Math.max(1, Math.floor((laneH - 14) / 17));
+      const ends = [];
+      list.forEach((n) => {                                  // pack labels into rows, like a gantt chart
+        const w = ctx.measureText(n.label).width + n.r * 2 + 16;
+        let row = ends.findIndex((e) => e < n.tx - n.r);
+        if (row < 0) row = ends.length < rowsMax ? ends.length : ends.indexOf(Math.min(...ends));
+        ends[row] = n.tx + w;
+        n.row = row;
+      });
+      const rows = Math.max(1, ends.length);
+      list.forEach((n) => { n.ty = top + lane * laneH + laneH / 2 + (n.row - (rows - 1) / 2) * 17; });
+    });
+    const caps = nodes.filter((n) => n.group === 'capability');
+    caps.forEach((n, i) => { n.tx = W - right + 70; n.ty = top + ((i + 0.5) / caps.length) * (H - top - bottom); });
+  }
+
+  function setTargets() {
+    if (!nodes.length) return;
+    if (layout === 'orbit') {
+      orbitAngles();
+      nodes.forEach((n) => {
+        if (n.hub) { n.tx = cx; n.ty = cy; return; }
+        const r = R * (RINGS[n.group] || 0.8);
+        n.tx = cx + Math.cos(n.ang) * r; n.ty = cy + Math.sin(n.ang) * r;
+      });
+    } else {
+      timelineSlots();
+      const hub = byId.get('sid');
+      if (hub) { hub.tx = TL().left - 60; hub.ty = H / 2; }
     }
-    alpha += (0 - alpha) * 0.018;
+    alpha = 1;
+  }
+
+  // ───────── motion: ease every node to its slot ─────────
+  function tick() {
+    let moving = 0;
+    const k = reduce ? 1 : 0.075;
+    for (const n of nodes) {
+      if (n === drag || n.tx == null) continue;
+      const dx = n.tx - n.x, dy = n.ty - n.y;
+      n.x += dx * k; n.y += dy * k;
+      moving = Math.max(moving, Math.abs(dx) + Math.abs(dy));
+    }
+    alpha = moving > 0.3 ? 1 : 0;
   }
 
   // ───────── highlight state ─────────
@@ -254,17 +257,16 @@
     if (layout === 'orbit') {
       ctx.strokeStyle = 'rgba(229,215,187,0.07)';
       ctx.lineWidth = 1 / view.k;
-      const rings = [['capability', 'CAPABILITIES'], ['work', 'WORK'], ['role', 'ROLES, 2010 AT THE TOP'], ['org', 'PARTNERS · TEACHING · WRITING']];
+      const rings = [['role', 'ROLES · IN ORDER, CLOCKWISE'], ['work', 'WORK · TEACHING · WRITING'], ['org', 'PARTNERS'], ['capability', 'WHAT IT PROVES']];
       ctx.textAlign = 'center';
-      for (const [g, name] of rings) {
-        const r = R * RING[g];
-        ctx.setLineDash(g === 'role' ? [] : [2, 5]);
+      for (const [g] of rings) {
+        const r = R * RINGS[g];
+        ctx.setLineDash(g === 'capability' ? [] : [2, 5]);
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillText(name, cx, cy - r - 7);
       }
       ctx.setLineDash([]);
     } else {
-      const left = 96, right = W > 860 ? 520 : 170, top = 44, bottom = 34;
+      const { left, right, top, bottom } = TL();
       const usable = W - left - right, laneH = (H - top - bottom) / LANES.length;
       ctx.strokeStyle = 'rgba(229,215,187,0.06)';
       ctx.lineWidth = 1 / view.k;
@@ -376,13 +378,15 @@
     for (const n of nodes) {
       if (n.hub && !showHub) continue;
       const isLit = lit && lit.has(n.id);
-      const always = n.hub || n.group === 'capability' || (n.group === 'role' && n.deg >= 3);
-      if (lit ? isLit : always || zoomedIn) {
+      const always = n.hub || n.group === 'capability' || layout === 'time';
+      if (lit ? isLit || layout === 'time' : always || zoomedIn) {
+        ctx.globalAlpha = lit && !isLit ? 0.2 : 1;
         const save = [n.x, n.y]; [n.x, n.y] = P.get(n);
         label(n, n === focus || n === lens);
         [n.x, n.y] = save;
       }
     }
+    ctx.globalAlpha = 1;
   }
 
   function frame(now) {
@@ -496,8 +500,8 @@
     document.querySelectorAll('[data-layout]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     view.k = 1; view.x = 0; view.y = 0;
     setTargets(); computeLit();
-    if (reduce) { for (let i = 0; i < 420; i++) tick(); alpha = 0; kick(); }
-    else kick(1);
+    if (reduce) tick();
+    kick(1);
   }));
   const find = document.getElementById('graph-find');
   find.addEventListener('input', () => { query = find.value.trim(); if (query) { selected = null; lens = null; syncLenses(); } computeLit(); kick(); });
@@ -536,7 +540,7 @@
     if (down) {
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
-      if (drag && down.moved) { drag.x = x; drag.y = y; drag.vx = drag.vy = 0; kick(0.12); }
+      if (drag && down.moved) { drag.x = x; drag.y = y; kick(); }
       else if (!down.n && down.moved && !down.touch) { view.x = down.vx + dx; view.y = down.vy + dy; kick(); }
       return;
     }
@@ -550,7 +554,7 @@
   });
   canvas.addEventListener('pointerup', () => {
     if (down && !down.moved) select(down.n && down.n !== selected ? down.n : null);
-    if (drag) { kick(0.15); }
+    if (drag) { alpha = 1; kick(1); }
     drag = null; down = null;
   });
   canvas.addEventListener('pointerleave', () => {
@@ -579,6 +583,6 @@
   }
   document.addEventListener('resume:view', updateVisible);
   document.addEventListener('visibilitychange', updateVisible);
-  new ResizeObserver(() => { if (visible) { resize(); kick(0.3); } }).observe(stage);
+  new ResizeObserver(() => { if (visible && ready) { resize(); kick(1); } }).observe(stage);
   updateVisible();
 })();

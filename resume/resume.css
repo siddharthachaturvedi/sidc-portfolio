@@ -46,6 +46,7 @@ html[data-view="graph"] {
 
 html { background: var(--paper); transition: background-color var(--dur) var(--ease); }
 body {
+  overflow-x: clip;
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.55;
@@ -216,7 +217,7 @@ html:not([data-view="pdf"]) .view-pdf { display: none; }
 .lenses button { border: 1px solid var(--hair); }
 .lenses button:hover { color: var(--text); border-color: var(--soft); }
 .lenses button[aria-pressed="true"] { color: var(--paper); background: var(--lens, var(--accent)); border-color: var(--lens, var(--accent)); }
-.graph-stage { position: relative; margin-top: 16px; border: 1px solid var(--hair); background: radial-gradient(ellipse at 50% 46%, rgba(139, 185, 155, 0.07), transparent 62%); height: min(78vh, 760px); min-height: 520px; overflow: hidden; }
+.graph-stage { position: relative; width: min(calc(100vw - 48px), 1640px); margin: 16px 0 0 50%; transform: translateX(-50%); border: 1px solid var(--hair); background: radial-gradient(ellipse at 50% 46%, rgba(139, 185, 155, 0.07), transparent 62%); height: min(78vh, 760px); min-height: 520px; overflow: hidden; }
 #graph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 #graph-canvas.is-hover { cursor: pointer; }
 .graph-card {
@@ -274,11 +275,13 @@ html:not([data-view="pdf"]) .view-pdf { display: none; }
 .view-switch button[aria-pressed="true"] .dot { background: currentColor; }
 
 /* ───────── responsive ───────── */
-@media (max-width: 860px) {
-  .strip { grid-template-columns: 1fr; gap: 28px; }
+@media (max-width: 1100px) {
   .graph-card { position: static; width: auto; max-height: none; border-width: 1px 0 0; backdrop-filter: none; background: var(--card); }
   .graph-stage { height: auto; min-height: 0; overflow: visible; }
   #graph-canvas { position: relative; height: 62vh; min-height: 420px; }
+}
+@media (max-width: 860px) {
+  .strip { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 680px) {
   body { font-size: 16px; }
