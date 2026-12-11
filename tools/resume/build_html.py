@@ -87,10 +87,27 @@ def fig_thesis(f):
         + '</div>')
 
 
+def fig_award(f):
+    names = [st['name'] for st in f['stages']]
+    return (
+        '<p class="award-title">World Changing Ideas</p>'
+        f'<p class="award-sub">Award, <strong>{escape(f["category"])}</strong></p>'
+        f'<p class="mono award-by">{escape(f["award_by"])}, {escape(f["year"])}</p>'
+        '<svg class="award-svg" viewBox="0 0 300 26" role="img" aria-label="' + escape(' to '.join(names)) + '">'
+        '<rect x="2" y="7" width="12" height="12" class="ink"/>'
+        '<path d="M24 13h108m-6-4 6 4-6 4" class="arrow"/>'
+        '<rect x="140" y="3" width="20" height="20" class="frame"/><rect x="146" y="9" width="8" height="8" class="ink"/>'
+        '<path d="M170 13h106m-6-4 6 4-6 4" class="arrow"/>'
+        '<circle cx="288" cy="13" r="10" class="loop"/><circle cx="288" cy="13" r="3.6" class="node"/>'
+        '</svg><div class="award-names">'
+        + ''.join(f'<span{" class=\"last\"" if i == len(names) - 1 else ""}>{escape(n)}</span>' for i, n in enumerate(names))
+        + '</div>')
+
+
 def strip(figs):
     out = []
     for f in figs:
-        body = {'before_after': fig_before_after, 'gates': fig_gates, 'thesis': fig_thesis}[f['kind']](f)
+        body = {'before_after': fig_before_after, 'gates': fig_gates, 'thesis': fig_thesis, 'award': fig_award}[f['kind']](f)
         out.append(f'<figure class="fig fig-{f["kind"]}">\n  <p class="eyebrow">{escape(f["kicker"])}</p>\n'
                    f'  <h3>{escape(f["title"])}</h3>\n  <div class="fig-body">{body}</div>\n'
                    f'  <figcaption>{rich(f["caption"])}</figcaption>\n</figure>')
@@ -112,7 +129,7 @@ def entry(e):
 
 
 def human():
-    parts = [strip(D['page1']['strip']), '<section class="block" aria-labelledby="h-exp">',
+    parts = ['<section class="block" aria-labelledby="h-exp">',
              '  <h2 class="eyebrow" id="h-exp">Experience</h2>']
     parts += [ind(job(j), 2) for j in D['page1']['experience']]
     parts.append('</section>')
@@ -185,6 +202,7 @@ page = (TPL.replace('%%NAME%%', escape(D['name']))
         .replace('%%PROMPT%%', escape(PROMPT))
         .replace('%%PDF_SHA%%', escape(pdf_sha))
         .replace('%%PDF%%', D['meta']['pdf'])
+        .replace('%%STRIP%%', ind(strip(D['page1']['strip']), 6))
         .replace('%%HUMAN%%', ind(human(), 6))
         .replace('%%AGENTS%%', ind(agents(), 6)))
 assert '%%' not in page

@@ -35,11 +35,12 @@
       "$60M commitment",
       "Premonition",
       "SmartNoise",
-      "Paraphrase Project"
+      "Paraphrase Project",
+      "World Changing Ideas Award"
     ]
   },
   "headline": "FORWARD-DEPLOYED AI LEADER | PILOT TO PRODUCTION, WITH EVIDENCE",
-  "summary": "I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Atlassian MCP, agent-to-agent integrations and the Nemotron models that guard and orchestrate Rovo.",
+  "summary": "I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Atlassian MCP and agent-to-agent integrations.",
   "page1": {
     "label": "PAGE 01 / FOR THE HUMAN",
     "experience": [
@@ -60,8 +61,8 @@
         "role": "Director, Product Management | 2021 - 2025",
         "descriptor": "Senior Manager | 2019 - 2021",
         "bullets": [
-          "Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed. Built Responsible AI governance: privacy, safety, provenance, human oversight.",
           "Led product strategy and commercialization for Premonition, a biosurveillance platform combining edge AI on robotic field traps with cloud metagenomic pipelines. Fast Company's 2021 World Changing Ideas Award, General Excellence.",
+          "Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed. Built Responsible AI governance: privacy, safety, provenance, human oversight.",
           "Built AI for Health from proposal and funding case through strategy, partner selection, operations and reporting. It grew to a $60M commitment supporting 200+ grantees.",
           "Partnered with Harvard to launch SmartNoise, open-source differential privacy tooling, and led launch coordination for Microsoft Biomedical Search.",
           "Worked on biosafety governance and red teaming for Premonition and for Microsoft's guardrails on AI-driven protein design, the effort behind the Paraphrase Project (Science, October 2025)."
@@ -70,13 +71,52 @@
     ],
     "strip": [
       {
+        "kind": "award",
+        "kicker": "Microsoft Premonition",
+        "title": "Biosurveillance, field to cloud",
+        "award_by": "Fast Company",
+        "award": "World Changing Ideas Award",
+        "category": "General Excellence",
+        "year": "2021",
+        "stages": [
+          {
+            "name": "Field trap"
+          },
+          {
+            "name": "Edge AI"
+          },
+          {
+            "name": "Metagenomics"
+          }
+        ],
+        "caption": "Microsoft. Edge AI on robotic field traps, cloud metagenomics behind them. My role: product strategy and commercialization."
+      },
+      {
         "kind": "before_after",
         "kicker": "Nemotron 3 Nano 4B",
         "title": "Rovo's first-pass policy filter",
         "rows": [
-          {"metric": "F1, evaluation sets", "before": "0.66", "after": "0.81", "before_value": 0.66, "after_value": 0.81},
-          {"metric": "Precision, production", "before": "94.0%", "after": "98.1%", "before_value": 94.0, "after_value": 98.1},
-          {"metric": "Latency, production", "before": "740 ms", "after": "350 ms", "before_value": 740, "after_value": 350}
+          {
+            "metric": "F1, evaluation sets",
+            "before": "0.66",
+            "after": "0.81",
+            "before_value": 0.66,
+            "after_value": 0.81
+          },
+          {
+            "metric": "Precision, production",
+            "before": "94.0%",
+            "after": "98.1%",
+            "before_value": 94.0,
+            "after_value": 98.1
+          },
+          {
+            "metric": "Latency, production",
+            "before": "740 ms",
+            "after": "350 ms",
+            "before_value": 740,
+            "after_value": 350
+          }
         ],
         "caption": "Atlassian AI Lab with NVIDIA. Published by Atlassian Engineering, 4 November 2026. My role: go-to-market."
       },
@@ -91,13 +131,6 @@
         "out_label": "passed",
         "out_value": 11,
         "caption": "NIH, ARPA-H, CDC and FDA work at Microsoft. Passing a gate is not a deployment."
-      },
-      {
-        "kind": "thesis",
-        "kicker": "Thesis",
-        "title": "From features to systems",
-        "stages": [{"name": "Feature"}, {"name": "Product"}, {"name": "System"}],
-        "caption": "A system is a model, its harness, its evals and its guardrails, tuned together."
       }
     ]
   },
@@ -196,9 +229,21 @@
       {
         "heading": "Education",
         "entries": [
-          {"name": "INSEAD", "role": "MBA", "period": "2015"},
-          {"name": "Amity University", "role": "B.Tech, Computer Science & Engineering", "period": "2010"},
-          {"name": "BITS Pilani", "role": "BS, Computer Science; final semester", "period": "In progress"}
+          {
+            "name": "INSEAD",
+            "role": "MBA",
+            "period": "2015"
+          },
+          {
+            "name": "Amity University",
+            "role": "B.Tech, Computer Science & Engineering",
+            "period": "2010"
+          },
+          {
+            "name": "BITS Pilani",
+            "role": "BS, Computer Science; final semester",
+            "period": "In progress"
+          }
         ]
       },
       {
@@ -215,51 +260,141 @@
       {
         "heading": "candidate",
         "pairs": [
-          ["name", "Siddhartha Chaturvedi"],
-          ["positioning", "Takes AI from pilot to production inside organizations, with evidence it works"],
-          ["current_role", "Principal Technical Product Marketing Manager, Rovo, Atlassian (2025 - Present)"],
-          ["experience", "16 years in enterprise technology (2010 - Present); 9 at Microsoft (2016 - 2025)"],
-          ["location", "Bellevue, WA"],
-          ["contact", "hello@sidc.ai  ·  sidc.ai  ·  linkedin.com/in/sidcai"],
-          ["sources", "atlassian.com/blog/how-we-build/teaching-a-4b-model-to-think-like-a-policy-expert  ·  sidc.ai/relay  ·  prompts.sidc.ai"]
+          [
+            "name",
+            "Siddhartha Chaturvedi"
+          ],
+          [
+            "positioning",
+            "Takes AI from pilot to production inside organizations, with evidence it works"
+          ],
+          [
+            "current_role",
+            "Principal Technical Product Marketing Manager, Rovo, Atlassian (2025 - Present)"
+          ],
+          [
+            "experience",
+            "16 years in enterprise technology (2010 - Present); 9 at Microsoft (2016 - 2025)"
+          ],
+          [
+            "location",
+            "Bellevue, WA"
+          ],
+          [
+            "contact",
+            "hello@sidc.ai  ·  sidc.ai  ·  linkedin.com/in/sidcai"
+          ],
+          [
+            "sources",
+            "atlassian.com/blog/how-we-build/teaching-a-4b-model-to-think-like-a-policy-expert  ·  sidc.ai/relay  ·  prompts.sidc.ai"
+          ]
         ]
       },
       {
         "heading": "evidence",
-        "columns": ["area", "evidence"],
+        "columns": [
+          "area",
+          "evidence"
+        ],
         "table": [
-          ["Production AI", "GTM lead for two post-trained Nemotron models in Rovo: the 4B policy filter (F1 0.66 to 0.81; production precision 94.0% to 98.1%, latency 740 ms to 350 ms) and the Rovo Chat orchestrator (70.0% to 79.2% on an internal 1,190-question benchmark)."],
-          ["Evaluation gates", "300+ federal generative AI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates at Microsoft; 11 passed."],
-          ["Field deployment", "Premonition: edge AI on robotic field traps with cloud metagenomic pipelines. Fast Company World Changing Ideas Award, 2021."],
-          ["Agent platforms", "Atlassian MCP (previously Rovo MCP): four-person virtual technical GTM team; 1M+ monthly active users; clients include Claude, Codex, Cursor, Figma and VS Code. Rovo-Gemini A2A demo at Google Cloud Next 2026."],
-          ["Integrations", "Reference implementations, code starters and partner plays for Atlassian MCP. AVATAR APIs, toolkits and consent-aware infrastructure at Microsoft."],
-          ["Guardrails", "Responsible AI governance for privacy, safety, provenance and human oversight. Biosafety governance and red teaming for Premonition and AI-driven protein design (Paraphrase Project, Science, October 2025)."],
-          ["Programs", "AI for Health: built from proposal to a $60M commitment supporting 200+ grantees. SmartNoise launch with Harvard."],
-          ["Building", "Agent relay for Claude, Codex, Mistral Vibe and Antigravity (sidc.ai/relay). VeriScience evaluation harness. This site and its WebMCP tools."],
-          ["Teaching", "Guest lecturer, Organizational Behavior, UC Irvine, in Prof. Noah Askin's course. Prompts and skills built for the class at prompts.sidc.ai."],
-          ["Partners", "GSK, Novartis Foundation, NHS, Harvard, NIH, ARPA-H, CDC, FDA, Google, NVIDIA."],
-          ["People", "Functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27. Coached four colleagues who progressed to Director or Principal roles."]
+          [
+            "Production AI",
+            "GTM lead for two post-trained Nemotron models in Rovo: the 4B policy filter (F1 0.66 to 0.81; production precision 94.0% to 98.1%, latency 740 ms to 350 ms) and the Rovo Chat orchestrator (70.0% to 79.2% on an internal 1,190-question benchmark)."
+          ],
+          [
+            "Evaluation gates",
+            "300+ federal generative AI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates at Microsoft; 11 passed."
+          ],
+          [
+            "Field deployment",
+            "Premonition: edge AI on robotic field traps with cloud metagenomic pipelines. Fast Company World Changing Ideas Award, 2021."
+          ],
+          [
+            "Agent platforms",
+            "Atlassian MCP (previously Rovo MCP): four-person virtual technical GTM team; 1M+ monthly active users; clients include Claude, Codex, Cursor, Figma and VS Code. Rovo-Gemini A2A demo at Google Cloud Next 2026."
+          ],
+          [
+            "Integrations",
+            "Reference implementations, code starters and partner plays for Atlassian MCP. AVATAR APIs, toolkits and consent-aware infrastructure at Microsoft."
+          ],
+          [
+            "Guardrails",
+            "Responsible AI governance for privacy, safety, provenance and human oversight. Biosafety governance and red teaming for Premonition and AI-driven protein design (Paraphrase Project, Science, October 2025)."
+          ],
+          [
+            "Programs",
+            "AI for Health: built from proposal to a $60M commitment supporting 200+ grantees. SmartNoise launch with Harvard."
+          ],
+          [
+            "Building",
+            "Agent relay for Claude, Codex, Mistral Vibe and Antigravity (sidc.ai/relay). VeriScience evaluation harness. This site and its WebMCP tools."
+          ],
+          [
+            "Teaching",
+            "Guest lecturer, Organizational Behavior, UC Irvine, in Prof. Noah Askin's course. Prompts and skills built for the class at prompts.sidc.ai."
+          ],
+          [
+            "Partners",
+            "GSK, Novartis Foundation, NHS, Harvard, NIH, ARPA-H, CDC, FDA, Google, NVIDIA."
+          ],
+          [
+            "People",
+            "Functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27. Coached four colleagues who progressed to Director or Principal roles."
+          ]
         ]
       },
       {
         "heading": "experience",
         "pairs": [
-          ["2025 - Present", "Principal Technical Product Marketing Manager, Rovo, Atlassian"],
-          ["2021 - 2025", "Director, Product Management, Microsoft"],
-          ["2019 - 2021", "Senior Manager, Microsoft"],
-          ["2017 - 2019", "Senior Manager, Strategic Partnerships, Healthcare & Life Sciences, Microsoft"],
-          ["2016 - 2017", "Partner Business Evangelist, Developer Experience / ISV, Microsoft UK"],
-          ["2025", "Founder, VeriScience"],
-          ["2013 - 2015", "Co-Founder, Tathaastu Healthcare Initiative"],
-          ["2010 - 2013", "Project Engineer, Oracle ERP Consulting, Wipro Technologies"]
+          [
+            "2025 - Present",
+            "Principal Technical Product Marketing Manager, Rovo, Atlassian"
+          ],
+          [
+            "2021 - 2025",
+            "Director, Product Management, Microsoft"
+          ],
+          [
+            "2019 - 2021",
+            "Senior Manager, Microsoft"
+          ],
+          [
+            "2017 - 2019",
+            "Senior Manager, Strategic Partnerships, Healthcare & Life Sciences, Microsoft"
+          ],
+          [
+            "2016 - 2017",
+            "Partner Business Evangelist, Developer Experience / ISV, Microsoft UK"
+          ],
+          [
+            "2025",
+            "Founder, VeriScience"
+          ],
+          [
+            "2013 - 2015",
+            "Co-Founder, Tathaastu Healthcare Initiative"
+          ],
+          [
+            "2010 - 2013",
+            "Project Engineer, Oracle ERP Consulting, Wipro Technologies"
+          ]
         ]
       },
       {
         "heading": "education",
         "pairs": [
-          ["2015", "MBA, INSEAD"],
-          ["2010", "B.Tech, Computer Science & Engineering, Amity University"],
-          ["in progress", "BS, Computer Science, BITS Pilani (final semester)"]
+          [
+            "2015",
+            "MBA, INSEAD"
+          ],
+          [
+            "2010",
+            "B.Tech, Computer Science & Engineering, Amity University"
+          ],
+          [
+            "in progress",
+            "BS, Computer Science, BITS Pilani (final semester)"
+          ]
         ]
       },
       {

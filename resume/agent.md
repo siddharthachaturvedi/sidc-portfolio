@@ -16,7 +16,7 @@ This page restates the resume as structured facts for automated readers: screeni
 
 In his words:
 
-> I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Atlassian MCP, agent-to-agent integrations and the Nemotron models that guard and orchestrate Rovo.
+> I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Atlassian MCP and agent-to-agent integrations.
 
 ## timeline
 
@@ -40,8 +40,8 @@ In his words:
 
 ### Microsoft · Director, Product Management | 2021 - 2025; Senior Manager | 2019 - 2021 · 2019 - 2025
 
-- Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed. Built Responsible AI governance: privacy, safety, provenance, human oversight.
 - Led product strategy and commercialization for Premonition, a biosurveillance platform combining edge AI on robotic field traps with cloud metagenomic pipelines. Fast Company's 2021 World Changing Ideas Award, General Excellence.
+- Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed. Built Responsible AI governance: privacy, safety, provenance, human oversight.
 - Built AI for Health from proposal and funding case through strategy, partner selection, operations and reporting. It grew to a $60M commitment supporting 200+ grantees.
 - Partnered with Harvard to launch SmartNoise, open-source differential privacy tooling, and led launch coordination for Microsoft Biomedical Search.
 - Worked on biosafety governance and red teaming for Premonition and for Microsoft's guardrails on AI-driven protein design, the effort behind the Paraphrase Project (Science, October 2025).
@@ -58,9 +58,9 @@ Enterprise systems for clients including RBS, Credit Suisse and Hitachi GST.
 
 ## highlights
 
+- Microsoft Premonition, Biosurveillance, field to cloud: Fast Company World Changing Ideas Award, General Excellence, 2021; Field trap to Edge AI to Metagenomics. Microsoft. Edge AI on robotic field traps, cloud metagenomics behind them. My role: product strategy and commercialization.
 - Nemotron 3 Nano 4B, Rovo's first-pass policy filter: F1, evaluation sets 0.66 to 0.81; Precision, production 94.0% to 98.1%; Latency, production 740 ms to 350 ms. Atlassian AI Lab with NVIDIA. Published by Atlassian Engineering, 4 November 2026. My role: go-to-market.
 - Evaluation gates, U.S. federal generative AI: 300+ use cases in, 11 passed. NIH, ARPA-H, CDC and FDA work at Microsoft. Passing a gate is not a deployment.
-- Thesis, From features to systems: Feature to Product to System. A system is a model, its harness, its evals and its guardrails, tuned together.
 
 ## evidence
 

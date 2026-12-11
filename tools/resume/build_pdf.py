@@ -163,6 +163,39 @@ def fig_thesis(s, x, top, w, fig):
         s.text(cx - nw / 2, top - 55, st['name'], 'SerifSB', 8.4, GREEN_TEXT if last else INK)
 
 
+def fig_award(s, x, top, w, fig):
+    """Premonition: the award, then the system in three steps (trap, edge AI, metagenomics)."""
+    title = 'World Changing Ideas'
+    size = min(15.5, 15.5 * w / sw(title, 'Display', 15.5))
+    s.text(x, top - 13, title, 'Display', size, INK)
+    nx = s.text(x, top - 25.5, 'Award, ', 'Serif', 8.4, INK)
+    s.text(nx, top - 25.5, fig['category'], 'SerifSB', 8.4, GREEN_TEXT)
+    s.label(x, top - 35.5, fig['award_by'] + ', ' + fig['year'], size=6.2)
+    c, cy = s.c, top - 46.5
+    xs = [x + 4, x + w / 2, x + w - 4]
+    c.setStrokeColor(MUTED)
+    c.setLineWidth(0.5)
+    for a, b in ((xs[0] + 8, xs[1] - 9), (xs[1] + 9, xs[2] - 9)):
+        c.line(a, cy, b, cy)
+        c.line(b - 3, cy + 2, b, cy)
+        c.line(b - 3, cy - 2, b, cy)
+    c.setFillColor(INK)                                            # field trap: a square
+    c.rect(xs[0] - 3.2, cy - 3.2, 6.4, 6.4, fill=1, stroke=0)
+    c.setStrokeColor(INK)                                          # edge AI: a chip, a frame with a core
+    c.setLineWidth(0.7)
+    c.rect(xs[1] - 5, cy - 5, 10, 10, fill=0, stroke=1)
+    c.rect(xs[1] - 2, cy - 2, 4, 4, fill=1, stroke=0)
+    c.setStrokeColor(GREEN)                                        # metagenomics: the loop, in the accent
+    c.setLineWidth(1.1)
+    c.circle(xs[2], cy, 5.5, fill=0, stroke=1)
+    c.setFillColor(GREEN)
+    c.circle(xs[2], cy, 2, fill=1, stroke=0)
+    names = [st['name'] for st in fig['stages']]
+    s.text(xs[0] - 3.2, top - 61, names[0], 'Serif', 7.6, INK)
+    s.text(xs[1] - sw(names[1], 'Serif', 7.6) / 2, top - 61, names[1], 'Serif', 7.6, INK)
+    s.text(xs[2] + 5.5, top - 61, names[2], 'SerifSB', 7.6, GREEN_TEXT, right=True)
+
+
 def strip(s, figs):
     gap = 21
     w = (R - L - gap * (len(figs) - 1)) / len(figs)
@@ -173,7 +206,7 @@ def strip(s, figs):
         x = L + i * (w + gap)
         s.label(x, top - 17, fig['kicker'], color=GREEN_TEXT, size=6.4)
         s.text(x, top - 29, fig['title'], 'SerifSB', 9, INK)
-        {'before_after': fig_before_after, 'gates': fig_gates, 'thesis': fig_thesis}[fig['kind']](s, x, top - 37, w, fig)
+        {'before_after': fig_before_after, 'gates': fig_gates, 'thesis': fig_thesis, 'award': fig_award}[fig['kind']](s, x, top - 37, w, fig)
         h = s.para(x, top - 106, w, rich(fig['caption']), 'Serif', 7.5, 9.5, MUTED)
         bottoms.append(top - 106 - h)
     s.y = min(bottoms) - 11

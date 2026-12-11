@@ -105,6 +105,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 24px; }
 .contact { margin-top: 18px; font-family: var(--mono); font-size: 0.8125rem; color: var(--soft); }
 
 /* ───────── ask ───────── */
+.hero + .view-human .strip { border-top: 0; }
 .ask { display: grid; grid-template-columns: var(--col) 1fr; gap: 0 32px; padding: 32px 0; border-bottom: 1px solid var(--hair); }
 .ask-head h2 { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
 .ask-head p { margin-top: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
@@ -159,6 +160,18 @@ html:not([data-view="pdf"]) .view-pdf { display: none; }
 .thesis-svg .node { fill: var(--accent); }
 .thesis-names { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; font-weight: 600; font-size: 0.9375rem; margin-top: 8px; }
 .thesis-names .last { color: var(--accent); }
+.award-title { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
+.award-sub { margin-top: 6px; font-size: 0.9375rem; }
+.award-sub strong { color: var(--accent); }
+.award-by { color: var(--muted); margin-top: 2px; }
+.award-svg { width: 100%; height: auto; display: block; margin-top: 14px; }
+.award-svg .ink { fill: var(--text); }
+.award-svg .frame { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.award-svg .arrow { fill: none; stroke: var(--muted); stroke-width: 1; }
+.award-svg .loop { fill: none; stroke: var(--accent); stroke-width: 2; }
+.award-svg .node { fill: var(--accent); }
+.award-names { display: flex; justify-content: space-between; font-size: 0.875rem; margin-top: 6px; }
+.award-names .last { color: var(--accent); font-weight: 600; }
 
 /* ───────── human: rows ───────── */
 .block { padding: 28px 0 10px; border-bottom: 1px solid var(--hair); }

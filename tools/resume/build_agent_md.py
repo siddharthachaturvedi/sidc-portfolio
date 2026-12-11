@@ -58,6 +58,8 @@ def build(data):
         facts = [row['metric'] + ' ' + row['before'] + ' to ' + row['after'] for row in strip.get('rows', [])]
         if 'in_text' in strip:
             facts.append(strip['in_text'] + ' ' + strip['in_label'] + ', ' + strip['out_text'] + ' ' + strip['out_label'])
+        if strip.get('award'):
+            facts.append(strip['award_by'] + ' ' + strip['award'] + ', ' + strip['category'] + ', ' + strip['year'])
         if strip.get('stages'):
             facts.append(' to '.join(s['name'] for s in strip['stages']))
         lines.append('- ' + strip['kicker'] + ', ' + strip['title'] + ': ' + '; '.join(facts) + '. ' + strip['caption'])
