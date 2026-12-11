@@ -172,11 +172,11 @@
     },
     {
       "id": "work-rovo-mcp",
-      "label": "Rovo MCP",
+      "label": "Atlassian MCP",
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Go-to-market for Rovo MCP, connecting Atlassian to AI clients including Claude, Codex, Cursor, Figma and VS Code; 1M+ monthly active users.",
+      "summary": "Go-to-market for Atlassian MCP (previously Rovo MCP), connecting Atlassian to AI clients including Claude, Codex, Cursor, Figma and VS Code; 1M+ monthly active users.",
       "source": "page1.experience[0].bullets[2]",
       "metric": "1M+ monthly active users"
     },
@@ -417,7 +417,7 @@
       "group": "capability",
       "start": null,
       "end": null,
-      "summary": "Rovo MCP serves 1M+ monthly active users; Rovo-Gemini A2A demo at Google Cloud Next 2026.",
+      "summary": "Atlassian MCP serves 1M+ monthly active users; Rovo-Gemini A2A demo at Google Cloud Next 2026.",
       "source": "page3.sections[1].table[3]"
     },
     {
@@ -426,7 +426,7 @@
       "group": "capability",
       "start": null,
       "end": null,
-      "summary": "Reference implementations, code starters and partner plays for Rovo MCP; AVATAR APIs and toolkits.",
+      "summary": "Reference implementations, code starters and partner plays for Atlassian MCP; AVATAR APIs and toolkits.",
       "source": "page3.sections[1].table[4]"
     },
     {
@@ -785,24 +785,6 @@
       "label": "delivered"
     },
     {
-      "source": "sid",
-      "target": "work-federal-genai-gates",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-responsible-ai-governance",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-premonition",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
       "source": "work-premonition",
       "target": "work-fast-company-award",
       "kind": "recognized",
@@ -810,51 +792,9 @@
     },
     {
       "source": "sid",
-      "target": "work-ai-for-health",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-smartnoise",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-biomedical-search",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-paraphrase-project",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
       "target": "work-people-leadership",
       "kind": "delivered",
       "label": "delivered"
-    },
-    {
-      "source": "sid",
-      "target": "work-avatar",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-ai4betterhearts",
-      "kind": "delivered",
-      "label": "Microsoft work"
-    },
-    {
-      "source": "sid",
-      "target": "work-genomics-programs",
-      "kind": "delivered",
-      "label": "Microsoft work"
     },
     {
       "source": "role-wipro",
@@ -1233,6 +1173,126 @@
       "target": "edu-bits",
       "kind": "studied",
       "label": "studied"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-federal-genai-gates",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-federal-genai-gates",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-responsible-ai-governance",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-responsible-ai-governance",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-premonition",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-premonition",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-ai-for-health",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-ai-for-health",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-smartnoise",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-smartnoise",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-biomedical-search",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-biomedical-search",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-paraphrase-project",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-senior-manager",
+      "target": "work-paraphrase-project",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-avatar",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-avatar",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-ai4betterhearts",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-ai4betterhearts",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-genomics-programs",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-genomics-programs",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
     }
   ]
 }

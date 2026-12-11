@@ -292,6 +292,7 @@ html:not([data-view="pdf"]) .view-pdf { display: none; }
   .bar-links { gap: 12px; }
   .view-switch button { padding: 9px 9px; gap: 7px; letter-spacing: 0.05em; }
   .find input { width: 9rem; }
+  #graph-canvas { height: min(62vh, calc(100vw + 20px)); min-height: 340px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

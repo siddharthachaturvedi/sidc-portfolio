@@ -16,7 +16,7 @@ This page restates the resume as structured facts for automated readers: screeni
 
 In his words:
 
-> I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Rovo MCP, agent-to-agent integrations and the Nemotron models that guard and orchestrate Rovo.
+> I take AI from pilot to production inside organizations, and prove it works. I sit with the people who will use a system, find the problem worth solving, ship it with its evals and guardrails, and carry what I learn back into the product. I learned that discipline over a decade in healthcare at Microsoft, where nothing deployed without passing a gate. At Atlassian I apply it to agents: go-to-market for Atlassian MCP, agent-to-agent integrations and the Nemotron models that guard and orchestrate Rovo.
 
 ## timeline
 
@@ -35,7 +35,7 @@ In his words:
 
 - Go-to-market lead for Atlassian's work with NVIDIA Nemotron. The AI Lab and NVIDIA fine-tuned Nemotron 3 Nano 4B to enforce the Acceptable Use Policy as Rovo's first-pass filter, ahead of a 20B safeguard model. Published: F1 from 0.66 to 0.81 on evaluation sets with 3,000 adversarial examples; in production, precision 94.0% to 98.1% and latency 740 ms to 350 ms.
 - Second model, same role: the Rovo Chat orchestrator on Nemotron 3.5 Super VL (SFT, then GRPO). Published: answer accuracy 70.0% to 79.2% on an internal 1,190-question benchmark.
-- Lead a four-person virtual technical GTM team for Rovo MCP, which connects Atlassian to AI clients including Claude, Codex, Cursor, Figma and VS Code, and serves 1M+ monthly active users. Turn tool-call telemetry into roadmap, packaging and investment recommendations.
+- Lead a four-person virtual technical GTM team for Atlassian MCP (previously Rovo MCP), which connects Atlassian to AI clients such as Claude, Codex, Cursor and VS Code and serves 1M+ monthly active users. Turn tool-call telemetry into roadmap and investment calls.
 - Took Rovo-Gemini A2A from concept to a working demo at Google Cloud Next 2026, and turned one-off integrations into partner plays with reference implementations and code starters.
 
 ### Microsoft · Director, Product Management | 2021 - 2025; Senior Manager | 2019 - 2021 · 2019 - 2025
@@ -69,8 +69,8 @@ Enterprise systems for clients including RBS, Credit Suisse and Hitachi GST.
 | Production AI | GTM lead for two post-trained Nemotron models in Rovo: the 4B policy filter (F1 0.66 to 0.81; production precision 94.0% to 98.1%, latency 740 ms to 350 ms) and the Rovo Chat orchestrator (70.0% to 79.2% on an internal 1,190-question benchmark). |
 | Evaluation gates | 300+ federal generative AI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates at Microsoft; 11 passed. |
 | Field deployment | Premonition: edge AI on robotic field traps with cloud metagenomic pipelines. Fast Company World Changing Ideas Award, 2021. |
-| Agent platforms | Rovo MCP: four-person virtual technical GTM team; 1M+ monthly active users; clients include Claude, Codex, Cursor, Figma and VS Code. Rovo-Gemini A2A demo at Google Cloud Next 2026. |
-| Integrations | Reference implementations, code starters and partner plays for Rovo MCP. AVATAR APIs, toolkits and consent-aware infrastructure at Microsoft. |
+| Agent platforms | Atlassian MCP (previously Rovo MCP): four-person virtual technical GTM team; 1M+ monthly active users; clients include Claude, Codex, Cursor, Figma and VS Code. Rovo-Gemini A2A demo at Google Cloud Next 2026. |
+| Integrations | Reference implementations, code starters and partner plays for Atlassian MCP. AVATAR APIs, toolkits and consent-aware infrastructure at Microsoft. |
 | Guardrails | Responsible AI governance for privacy, safety, provenance and human oversight. Biosafety governance and red teaming for Premonition and AI-driven protein design (Paraphrase Project, Science, October 2025). |
 | Programs | AI for Health: built from proposal to a $60M commitment supporting 200+ grantees. SmartNoise launch with Harvard. |
 | Building | Agent relay for Claude, Codex, Mistral Vibe and Antigravity (sidc.ai/relay). VeriScience evaluation harness. This site and its WebMCP tools. |

@@ -55,7 +55,8 @@
     for (let pass = 0; pass < 3; pass++) {             // undated nodes take the mean year of their dated neighbours
       nodes.forEach((n) => {
         if (n.start != null || n.hub) return;
-        const ys = n.nb.map((m) => m.n.year).filter((y) => y != null);
+        if (n.group === 'teaching' || n.group === 'writing') { n.year = Y1; return; }   // current work
+        const ys = n.nb.filter((m) => !m.n.hub && m.n.group !== 'capability').map((m) => m.n.year).filter((y) => y != null);
         if (ys.length) n.year = ys.reduce((a, b) => a + b, 0) / ys.length;
       });
     }
@@ -83,7 +84,7 @@
     const cardSide = W > 1100 ? 330 : 0;
     cx = (W - cardSide) / 2 + (cardSide ? 6 : 0);
     cy = H / 2;
-    R = Math.max(110, Math.min(cx - 150, H / 2 - 30));
+    R = W < 600 ? Math.min(cx - 22, H / 2 - 22) : Math.max(110, Math.min(cx - 150, H / 2 - 30));
     setTargets();
   }
 
@@ -96,7 +97,10 @@
   const RINGS = { role: 0.3, education: 0.3, work: 0.6, teaching: 0.6, writing: 0.6, org: 0.76, capability: 0.9 };
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const circMean = (as) => Math.atan2(as.reduce((s, a) => s + Math.sin(a), 0), as.reduce((s, a) => s + Math.cos(a), 0));
-  const TL = () => ({ left: 108, right: W > 1100 ? 520 : 190, top: 46, bottom: 30 });
+  const cardW = () => (W > 1100 ? 346 : 0);
+  const capX = () => W - cardW() - 180;
+  const TL = () => ({ left: 108, right: cardW() + 370, top: 46, bottom: 26 });
+  let laneBands = [];
 
   function seed() {
     // Roles and education go round in order, evenly, starting at the top: the inner ring reads like a clock.
@@ -146,25 +150,33 @@
   function timelineSlots() {
     const { left, right, top, bottom } = TL();
     const usable = W - left - right;
-    const laneH = (H - top - bottom) / LANES.length;
+    const ROW = 16;
     ctx.font = '400 12px "Source Serif 4", Georgia, serif';
-    LANES.forEach((g, lane) => {
+    const packed = LANES.map((g) => {                     // pack labels into rows, like a gantt chart
       const list = nodes.filter((n) => n.group === g && !n.hub).sort((p, q) => p.year - q.year);
-      list.forEach((n) => { n.tx = left + ((Math.min(Math.max(n.year, Y0), Y1 + 0.5) - Y0) / (Y1 + 0.5 - Y0)) * usable; });
-      const rowsMax = Math.max(1, Math.floor((laneH - 14) / 17));
       const ends = [];
-      list.forEach((n) => {                                  // pack labels into rows, like a gantt chart
-        const w = ctx.measureText(n.label).width + n.r * 2 + 16;
+      list.forEach((n) => {
+        n.tx = left + ((Math.min(Math.max(n.year, Y0), Y1 + 0.5) - Y0) / (Y1 + 0.5 - Y0)) * usable;
+        const w = ctx.measureText(n.label).width + n.r * 2 + 18;
         let row = ends.findIndex((e) => e < n.tx - n.r);
-        if (row < 0) row = ends.length < rowsMax ? ends.length : ends.indexOf(Math.min(...ends));
+        if (row < 0) row = ends.length;
         ends[row] = n.tx + w;
         n.row = row;
       });
-      const rows = Math.max(1, ends.length);
-      list.forEach((n) => { n.ty = top + lane * laneH + laneH / 2 + (n.row - (rows - 1) / 2) * 17; });
+      return { list, rows: Math.max(1, ends.length) };
+    });
+    const need = packed.reduce((sum, p) => sum + p.rows + 1.4, 0);   // lanes get height by rows needed
+    const scale = Math.min(1, (H - top - bottom) / (need * ROW));
+    let y = top;
+    laneBands = packed.map((p, i) => {
+      const h = (p.rows + 1.4) * ROW * scale;
+      p.list.forEach((n) => { n.ty = y + h / 2 + (n.row - (p.rows - 1) / 2) * ROW * scale; });
+      const band = [LANES[i], y, h];
+      y += h;
+      return band;
     });
     const caps = nodes.filter((n) => n.group === 'capability');
-    caps.forEach((n, i) => { n.tx = W - right + 70; n.ty = top + ((i + 0.5) / caps.length) * (H - top - bottom); });
+    caps.forEach((n, i) => { n.tx = capX(); n.ty = top + ((i + 0.5) / caps.length) * (H - top - bottom); });
   }
 
   function setTargets() {
@@ -267,7 +279,7 @@
       ctx.setLineDash([]);
     } else {
       const { left, right, top, bottom } = TL();
-      const usable = W - left - right, laneH = (H - top - bottom) / LANES.length;
+      const usable = W - left - right;
       ctx.strokeStyle = 'rgba(229,215,187,0.06)';
       ctx.lineWidth = 1 / view.k;
       ctx.textAlign = 'center';
@@ -277,12 +289,11 @@
         if (y % 2 === 0) ctx.fillText(String(y), x, top - 16);
       }
       ctx.textAlign = 'left';
-      LANES.forEach((g, i) => {
-        const y = top + i * laneH;
-        ctx.fillText(LANE_NAMES[g].toUpperCase(), 14, y + laneH / 2 + 3);
-        if (i) { ctx.beginPath(); ctx.moveTo(14, y); ctx.lineTo(W - right + 10, y); ctx.stroke(); }
+      laneBands.forEach(([g, y, h], i) => {
+        ctx.fillText(LANE_NAMES[g].toUpperCase(), 14, y + h / 2 + 3);
+        if (i) { ctx.beginPath(); ctx.moveTo(14, y); ctx.lineTo(capX() - 30, y); ctx.stroke(); }
       });
-      ctx.fillText('WHAT IT PROVES', W - right + 62, top - 16);
+      ctx.fillText('WHAT IT PROVES', capX() - 8, top - 16);
     }
     ctx.restore();
   }
@@ -297,6 +308,10 @@
       align = Math.cos(a) >= 0 ? 'left' : 'right';
     } else if (n.hub) { x = n.x; y = n.y + n.r + 16; align = 'center'; }
     else { x = n.x + n.r + 6; y = n.y; align = 'left'; }
+    const w = ctx.measureText(n.label).width;               // keep labels inside the canvas
+    const sx = x * view.k + view.x;
+    if (align === 'right' && sx - w * view.k < 6) { align = 'left'; x = n.x + n.r + 6; }
+    else if (align === 'left' && sx + w * view.k > W - 6) { align = 'right'; x = n.x - n.r - 6; }
     ctx.textAlign = align; ctx.textBaseline = 'middle';
     ctx.lineWidth = 4; ctx.strokeStyle = VOID; ctx.lineJoin = 'round';
     ctx.strokeText(n.label, x, y);
@@ -378,7 +393,7 @@
     for (const n of nodes) {
       if (n.hub && !showHub) continue;
       const isLit = lit && lit.has(n.id);
-      const always = n.hub || n.group === 'capability' || layout === 'time';
+      const always = n.hub || (W >= 600 && (n.group === 'capability' || layout === 'time'));
       if (lit ? isLit || layout === 'time' : always || zoomedIn) {
         ctx.globalAlpha = lit && !isLit ? 0.2 : 1;
         const save = [n.x, n.y]; [n.x, n.y] = P.get(n);
