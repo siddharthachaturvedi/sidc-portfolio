@@ -25,8 +25,8 @@ from reportlab.platypus import Paragraph
 
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 D = json.loads(SRC.read_text())
-HUMAN = os.environ.get('RESUME_VARIANT') == 'human'   # two pages for people: degrees as the eyebrow, no agent page
-if HUMAN:
+HUMAN = os.environ.get('RESUME_VARIANT') == 'human' or D['meta'].get('variant') == 'human'   # two pages, no agent page
+if HUMAN and D['meta'].get('variant') != 'human':     # derived from the public source on the fly
     D['headline'] = 'BS (CS) || INSEAD MBA'
     D['page2']['sections'] = [x for x in D['page2']['sections'] if x['heading'] != 'Education']
     D['page1']['label'], D['page2']['label'] = 'Page 01 of 02', 'Page 02 of 02'
@@ -202,6 +202,29 @@ def fig_award(s, x, top, w, fig):
     s.text(xs[2] + 5.5, top - 61, names[2], 'SerifSB', 7.6, GREEN_TEXT, right=True)
 
 
+def outcomes(s, rows):
+    """Selected outcomes, one row each: problem, what I owned, result. Margin column holds the metric."""
+    s.hair(s.y)
+    s.y -= 13
+    s.label(L, s.y, 'Selected outcomes', color=GREEN_TEXT, size=6.4)
+    s.y -= 1
+    for o in rows:
+        y = s.y - 12
+        s.label(L, y, o['kicker'], size=6.0)
+        left = y
+        if o.get('metric'):
+            s.text(L - 0.5, y - 19, o['metric'], 'Display', 19, GREEN_TEXT)
+            s.label(L, y - 29, o['metric_label'], size=5.6)
+            left = y - 29
+        s.text(XM, y, o['title'], 'SerifSB', 9.5, INK)
+        yy = y - 4.4
+        for k, v in (('Problem', o['problem']), ('I owned', o['owned']), ('Result', o['result'])):
+            h = s.para(XM, yy, WM, '<font name="SerifSB" color="#24543d">' + k + '.</font> ' + rich(v, BOLD), 'Serif', 8.7, 11.4, INK)
+            yy -= h + 1.2
+        s.y = min(yy, left - 4) - 5
+    s.hair(s.y)
+
+
 def strip(s, figs):
     gap = 21
     w = (R - L - gap * (len(figs) - 1)) / len(figs)
@@ -263,7 +286,7 @@ def page1(c):
     s.label(L + 11, s.y - 6, D['headline'], color=INK, size=7.2)
     s.y -= 17
     s.y -= s.para(L, s.y, R - L, rich(D['summary']), 'Lede', 10.9, 15.1, INK) + 13
-    strip(s, p['strip'])
+    outcomes(s, p['outcomes']) if p.get('outcomes') else strip(s, p['strip'])
     s.y -= 13
     s.label(L, s.y, 'Experience', color=GREEN_TEXT, size=6.4)
     s.y -= 3
@@ -407,8 +430,10 @@ assert HUMAN or pages[2].strip().startswith(D['page3']['title'])
 assert not any(ch in text for ch in FORBIDDEN)
 for word in M.get('must', []):
     assert squash(word) in squash(text), 'Missing ' + word
-order = [D['name'], D['contact']['email'], D['headline'].split()[0], 'I take AI', D['page1']['strip'][0]['title'], 'EXPERIENCE',
-         'Principal Technical Product Marketing Manager', 'Go-to-market lead', 'Director, Product Management', 'Ran 300+']
+first = (D['page1'].get('outcomes') or D['page1'].get('strip'))[0]['title']
+exp = D['page1']['experience']
+order = [D['name'], D['contact']['email'], D['headline'].split()[0], ' '.join(D['summary'].split()[:4]), first, 'EXPERIENCE',
+         exp[0]['role'], exp[0]['bullets'][0][:24], exp[1]['role'].split(' | ')[0], exp[1]['bullets'][1][:24]]
 pos = [squash(pages[0]).find(squash(v)) for v in order]
 assert all(a >= 0 for a in pos) and pos == sorted(pos), list(zip(order, pos))
 links = sum(len(pg.get('/Annots') or []) for pg in reader.pages)
