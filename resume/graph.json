@@ -93,7 +93,7 @@
       "start": 2025,
       "end": 2025,
       "summary": "Founder, VeriScience (2025): scientific AI for women's health, built around evaluation.",
-      "source": "page2.sections[2].entries[0]"
+      "source": "page2.sections[2].entries[0].text"
     },
     {
       "id": "role-tathaastu",
@@ -120,7 +120,7 @@
       "start": 2022,
       "end": null,
       "summary": "Advisor to portfolio founders on product, partnerships and go-to-market (2022 - Present).",
-      "source": "page2.sections[3].entries[2]"
+      "source": "page2.sections[3].entries[2].role"
     },
     {
       "id": "role-ahsn",
@@ -129,7 +129,7 @@
       "start": 2018,
       "end": 2018,
       "summary": "Core Advisory Group, AHSN Network (2018), advising the AHSN AI Initiative's national report.",
-      "source": "page2.sections[3].entries[1]"
+      "source": "page2.sections[3].entries[1].role"
     },
     {
       "id": "role-nsf-biome",
@@ -138,7 +138,7 @@
       "start": 2020,
       "end": 2021,
       "summary": "Co-lead with Ethan Jackson of the NSF Computing the Biome funding effort (2020 - 2021).",
-      "source": "page2.sections[3].entries[0]"
+      "source": "page2.sections[3].entries[0].name"
     },
     {
       "id": "role-broadband-commission",
@@ -147,7 +147,7 @@
       "start": 2020,
       "end": 2022,
       "summary": "Microsoft contributor to Broadband Commission reports on AI in health and virtual care (2020, 2022).",
-      "source": "page2.sections[3].entries[3]"
+      "source": "page2.sections[3].entries[3].role"
     },
     {
       "id": "work-nemotron-policy-filter",
@@ -155,7 +155,7 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Go-to-market lead for Atlassian's work with NVIDIA Nemotron. The AI Lab and NVIDIA fine-tuned Nemotron 3 Nano 4B as Rovo's first-pass Acceptable Use Policy filter, ahead of a 20B safeguard model.",
+      "summary": "Go-to-market lead for Atlassian's work with NVIDIA Nemotron. The AI Lab and NVIDIA fine-tuned Nemotron 3 Nano 4B as Rovo's first-pass Acceptable Use Policy filter, ahead of a 20B safeguard model. Sid took it to market; the post is one of Atlassian's best-performing technical blogs.",
       "source": "page1.experience[0].bullets[0]",
       "metric": "F1 0.66 to 0.81; production precision 94.0% to 98.1%; latency 740 ms to 350 ms",
       "url": "https://atlassian.com/blog/how-we-build/teaching-a-4b-model-to-think-like-a-policy-expert"
@@ -167,7 +167,7 @@
       "start": null,
       "end": null,
       "summary": "Go-to-market lead for the Rovo Chat orchestrator on Nemotron 3.5 Super VL (SFT, then GRPO); answer accuracy 70.0% to 79.2% on an internal 1,190-question benchmark.",
-      "source": "page1.experience[0].bullets[1]",
+      "source": "page1.experience[0].bullets[0]",
       "metric": "70.0% to 79.2%"
     },
     {
@@ -176,9 +176,9 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Go-to-market for Atlassian MCP (previously Rovo MCP), connecting Atlassian to AI clients including Claude, Codex, Cursor, Figma and VS Code; 1M+ monthly active users.",
-      "source": "page1.experience[0].bullets[2]",
-      "metric": "1M+ monthly active users"
+      "summary": "Go-to-market for Atlassian MCP (previously Rovo MCP), connecting Atlassian to AI clients including Claude, Codex, Cursor, Figma and VS Code. Monthly active users grew from under 10K to over 2M, November 2025 to October 2026.",
+      "source": "page1.outcomes[0].result",
+      "metric": "under 10K to over 2M MAU"
     },
     {
       "id": "work-rovo-a2a",
@@ -187,7 +187,7 @@
       "start": null,
       "end": null,
       "summary": "Took Rovo-Gemini A2A from concept to a working demo at Google Cloud Next 2026.",
-      "source": "page1.experience[0].bullets[3]"
+      "source": "page1.experience[0].bullets[1]"
     },
     {
       "id": "work-partner-reference-impls",
@@ -196,7 +196,7 @@
       "start": null,
       "end": null,
       "summary": "Turned one-off integrations into partner plays with reference implementations and code starters.",
-      "source": "page1.experience[0].bullets[3]"
+      "source": "page1.experience[0].bullets[1]"
     },
     {
       "id": "work-federal-genai-gates",
@@ -204,8 +204,8 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed.",
-      "source": "page1.experience[1].bullets[0]",
+      "summary": "Ran 300+ federal GenAI use cases (NIH, ARPA-H, CDC, FDA) through evaluation gates; 11 passed. The findings told agencies where to use AI and where not to.",
+      "source": "page3.sections[1].table[1]",
       "metric": "300+ in, 11 passed"
     },
     {
@@ -215,7 +215,7 @@
       "start": null,
       "end": null,
       "summary": "Built Responsible AI governance at Microsoft: privacy, safety, provenance, human oversight.",
-      "source": "page1.experience[1].bullets[0]"
+      "source": "page1.outcomes[1].owned"
     },
     {
       "id": "work-premonition",
@@ -223,8 +223,9 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Product strategy and commercialization for Premonition: edge AI on robotic field traps with cloud metagenomic pipelines.",
-      "source": "page1.experience[1].bullets[1]"
+      "summary": "Product strategy and commercialization for Premonition: edge AI on robotic field traps with cloud metagenomics, deployed at 7 sites on 3 continents, including Harris County, Texas and Nepal.",
+      "source": "page1.experience[1].bullets[0]",
+      "metric": "7 sites, 3 continents"
     },
     {
       "id": "work-fast-company-award",
@@ -233,7 +234,7 @@
       "start": null,
       "end": null,
       "summary": "Fast Company's 2021 World Changing Ideas Award, General Excellence, for Premonition.",
-      "source": "page1.experience[1].bullets[1]"
+      "source": "page1.experience[1].bullets[0]"
     },
     {
       "id": "work-ai-for-health",
@@ -255,22 +256,13 @@
       "source": "page1.experience[1].bullets[3]"
     },
     {
-      "id": "work-biomedical-search",
-      "label": "Biomedical Search",
-      "group": "work",
-      "start": null,
-      "end": null,
-      "summary": "Led launch coordination for Microsoft Biomedical Search.",
-      "source": "page1.experience[1].bullets[3]"
-    },
-    {
       "id": "work-paraphrase-project",
       "label": "Paraphrase Project",
       "group": "work",
       "start": null,
       "end": null,
       "summary": "Guardrails on AI-driven protein design, the effort behind the Paraphrase Project (Science, October 2025).",
-      "source": "page1.experience[1].bullets[4]"
+      "source": "page1.experience[1].bullets[3]"
     },
     {
       "id": "work-avatar",
@@ -279,7 +271,7 @@
       "start": null,
       "end": null,
       "summary": "Designed AVATAR, an Azure ML platform and algorithm marketplace with APIs, toolkits and consent-aware infrastructure.",
-      "source": "page2.sections[0].blocks[0].bullets[0]"
+      "source": "page2.sections[0].blocks[0].bullets[1]"
     },
     {
       "id": "work-ai4betterhearts",
@@ -288,7 +280,7 @@
       "start": null,
       "end": null,
       "summary": "Negotiated data and IP terms, co-investment and launch commitments for the founding AI4BetterHearts partnership with the Novartis Foundation.",
-      "source": "page2.sections[0].blocks[0].bullets[1]"
+      "source": "page2.sections[0].blocks[0].bullets[2]"
     },
     {
       "id": "work-genomics-programs",
@@ -297,7 +289,7 @@
       "start": null,
       "end": null,
       "summary": "Led genomics developer programs and hackathons reaching 5,000+ developers.",
-      "source": "page2.sections[0].blocks[0].bullets[2]",
+      "source": "page2.sections[0].blocks[0].bullets[3]",
       "metric": "5,000+ developers"
     },
     {
@@ -307,7 +299,7 @@
       "start": null,
       "end": null,
       "summary": "Enterprise systems for clients including RBS, Credit Suisse and Hitachi GST.",
-      "source": "page2.sections[0].entries[0]"
+      "source": "page2.sections[0].entries[0].text"
     },
     {
       "id": "work-veriscience-harness",
@@ -315,8 +307,8 @@
       "group": "work",
       "start": null,
       "end": null,
-      "summary": "Evaluation harness: frozen answers from four methods, blinded physician review, paired-review adjudication, checksummed evidence.",
-      "source": "page2.sections[2].entries[0]"
+      "summary": "Evaluation harness: frozen answers from four methods, blinded physician review, adjudication, checksums. A UK Innovation Lab took over the software.",
+      "source": "page1.outcomes[2].owned"
     },
     {
       "id": "work-tathaastu-software",
@@ -325,7 +317,7 @@
       "start": null,
       "end": null,
       "summary": "Rural healthcare software and disease-pattern analytics for low-connectivity settings in India.",
-      "source": "page2.sections[2].entries[1]"
+      "source": "page2.sections[2].entries[1].text"
     },
     {
       "id": "work-nsf-consortium",
@@ -334,7 +326,7 @@
       "start": null,
       "end": null,
       "summary": "Co-led the NSF funding effort for the Premonition-enabled consortium: $1M in 2020 and a $5M follow-on in 2021.",
-      "source": "page2.sections[3].entries[0]",
+      "source": "page2.sections[3].entries[0].text",
       "metric": "$1M in 2020, $5M follow-on in 2021"
     },
     {
@@ -344,7 +336,7 @@
       "start": null,
       "end": null,
       "summary": "Advised the AHSN AI Initiative's national report with NHS England, NHS Digital and the Department of Health and Social Care.",
-      "source": "page2.sections[3].entries[1]"
+      "source": "page2.sections[3].entries[1].text"
     },
     {
       "id": "work-broadband-reports",
@@ -353,7 +345,7 @@
       "start": null,
       "end": null,
       "summary": "Microsoft contributor to Broadband Commission reports on AI in health and virtual care.",
-      "source": "page2.sections[3].entries[3]"
+      "source": "page2.sections[3].entries[3].role"
     },
     {
       "id": "work-people-leadership",
@@ -372,7 +364,7 @@
       "start": null,
       "end": null,
       "summary": "Advisor to Loyal VC portfolio founders on product, partnerships and go-to-market.",
-      "source": "page2.sections[3].entries[2]"
+      "source": "page2.sections[3].entries[2].role"
     },
     {
       "id": "work-agent-relay",
@@ -381,7 +373,7 @@
       "start": null,
       "end": null,
       "summary": "Lets Claude, Codex, Mistral Vibe and Antigravity share repositories: a mailbox, file leases, a commit guard and sandboxed dispatch.",
-      "source": "page2.sections[1].entries[1]",
+      "source": "page2.sections[1].entries[1].text",
       "url": "https://sidc.ai/relay"
     },
     {
@@ -417,7 +409,7 @@
       "group": "capability",
       "start": null,
       "end": null,
-      "summary": "Atlassian MCP serves 1M+ monthly active users; Rovo-Gemini A2A demo at Google Cloud Next 2026.",
+      "summary": "Atlassian MCP grew from under 10K to over 2M monthly active users; Rovo-Gemini A2A demo at Google Cloud Next 2026.",
       "source": "page3.sections[1].table[3]"
     },
     {
@@ -435,7 +427,7 @@
       "group": "capability",
       "start": null,
       "end": null,
-      "summary": "Premonition: edge AI on robotic field traps with cloud metagenomic pipelines.",
+      "summary": "Premonition: deployed at 7 sites on 3 continents, including Harris County, Texas and Nepal.",
       "source": "page3.sections[1].table[2]"
     },
     {
@@ -454,7 +446,7 @@
       "start": null,
       "end": null,
       "summary": "Partners include GSK, Novartis Foundation, NHS, Harvard, NIH, ARPA-H, CDC, FDA, Google, NVIDIA.",
-      "source": "page3.sections[1].table[9]"
+      "source": "page3.sections[1].table[11]"
     },
     {
       "id": "cap-programs",
@@ -463,7 +455,7 @@
       "start": null,
       "end": null,
       "summary": "AI for Health: built from proposal to a $60M commitment supporting 200+ grantees.",
-      "source": "page3.sections[1].table[6]"
+      "source": "page3.sections[1].table[8]"
     },
     {
       "id": "cap-building",
@@ -472,7 +464,7 @@
       "start": null,
       "end": null,
       "summary": "Agent relay for Claude, Codex, Mistral Vibe and Antigravity; VeriScience evaluation harness.",
-      "source": "page3.sections[1].table[7]"
+      "source": "page3.sections[1].table[9]"
     },
     {
       "id": "cap-teaching",
@@ -481,7 +473,7 @@
       "start": null,
       "end": null,
       "summary": "Guest lecturer, Organizational Behavior, UC Irvine, in Prof. Noah Askin's course; prompts and skills at prompts.sidc.ai.",
-      "source": "page3.sections[1].table[8]"
+      "source": "page3.sections[1].table[10]"
     },
     {
       "id": "cap-leadership",
@@ -490,7 +482,7 @@
       "start": null,
       "end": null,
       "summary": "Functional teams and pods of 7 to 15 people, and cross-functional teams of up to 27. Coached four colleagues who progressed to Director or Principal roles.",
-      "source": "page3.sections[1].table[10]"
+      "source": "page3.sections[1].table[12]"
     },
     {
       "id": "org-nvidia",
@@ -508,7 +500,7 @@
       "start": null,
       "end": null,
       "summary": "Rovo-Gemini A2A integration taken from concept to a working demo at Google Cloud Next 2026.",
-      "source": "page1.experience[0].bullets[3]"
+      "source": "page1.experience[0].bullets[1]"
     },
     {
       "id": "org-harvard",
@@ -526,7 +518,7 @@
       "start": null,
       "end": null,
       "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
-      "source": "page1.experience[1].bullets[0]"
+      "source": "page3.sections[1].table[1]"
     },
     {
       "id": "org-arpa-h",
@@ -535,7 +527,7 @@
       "start": null,
       "end": null,
       "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
-      "source": "page1.experience[1].bullets[0]"
+      "source": "page3.sections[1].table[1]"
     },
     {
       "id": "org-cdc",
@@ -544,7 +536,7 @@
       "start": null,
       "end": null,
       "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
-      "source": "page1.experience[1].bullets[0]"
+      "source": "page3.sections[1].table[1]"
     },
     {
       "id": "org-fda",
@@ -553,7 +545,7 @@
       "start": null,
       "end": null,
       "summary": "NIH, ARPA-H, CDC and FDA were named in the 300+ federal GenAI use cases run through evaluation gates; 11 passed.",
-      "source": "page1.experience[1].bullets[0]"
+      "source": "page3.sections[1].table[1]"
     },
     {
       "id": "org-novartis-foundation",
@@ -562,7 +554,7 @@
       "start": null,
       "end": null,
       "summary": "Founding partner of Microsoft's AI4BetterHearts with negotiated data and IP terms, co-investment and launch commitments.",
-      "source": "page2.sections[0].blocks[0].bullets[1]"
+      "source": "page2.sections[0].blocks[0].bullets[2]"
     },
     {
       "id": "org-nhs",
@@ -589,7 +581,7 @@
       "start": null,
       "end": null,
       "summary": "Guest lecturer, Organizational Behavior, in Prof. Noah Askin's course at UC Irvine.",
-      "source": "page2.sections[1].entries[0]"
+      "source": "page2.sections[1].entries[0].role"
     },
     {
       "id": "teach-prompts",
@@ -679,6 +671,54 @@
       "end": null,
       "summary": "BS, Computer Science, BITS Pilani, final semester, in progress.",
       "source": "page3.sections[3].pairs[2]"
+    },
+    {
+      "id": "work-ai-eo-input",
+      "label": "AI Executive Order input",
+      "group": "work",
+      "start": null,
+      "end": null,
+      "summary": "Submitted through Microsoft's Office of the Chief Scientific Officer, the federal gate findings were part of the input to the US AI Executive Order.",
+      "source": "page1.outcomes[1].result"
+    },
+    {
+      "id": "work-exec-briefings",
+      "label": "Executive briefings",
+      "group": "work",
+      "start": 2021,
+      "end": 2025,
+      "metric": "100+, rated 4.92/5",
+      "summary": "100+ executive briefings for Microsoft Strategic 500 accounts (2021 to 2025), rated 4.92/5, the highest-rated briefer in Life Sciences.",
+      "source": "page1.experience[1].bullets[1]"
+    },
+    {
+      "id": "work-macc",
+      "label": "Azure commitments (MACC)",
+      "group": "work",
+      "start": null,
+      "end": null,
+      "metric": "~$90M",
+      "summary": "~$90M in US Microsoft Azure Consumption Commitments (MACC).",
+      "source": "page1.experience[1].bullets[1]"
+    },
+    {
+      "id": "work-uk-revenue",
+      "label": "UK revenue",
+      "group": "work",
+      "start": null,
+      "end": null,
+      "metric": "$500M, $100M+ NHS",
+      "summary": "$500M cumulative Microsoft revenue over five years in the UK, including $100M+ with the NHS.",
+      "source": "page2.sections[0].blocks[0].bullets[0]"
+    },
+    {
+      "id": "cap-executive",
+      "label": "Executive engagement",
+      "group": "capability",
+      "start": null,
+      "end": null,
+      "summary": "100+ executive briefings rated 4.92/5; federal agency findings that fed the US AI Executive Order; national NHS AI advisory.",
+      "source": "page3.sections[1].table[6]"
     }
   ],
   "edges": [
@@ -942,12 +982,6 @@
     },
     {
       "source": "work-rovo-mcp",
-      "target": "cap-gtm",
-      "kind": "demonstrates",
-      "label": "demonstrates"
-    },
-    {
-      "source": "work-biomedical-search",
       "target": "cap-gtm",
       "kind": "demonstrates",
       "label": "demonstrates"
@@ -1236,63 +1270,153 @@
     },
     {
       "source": "role-ms-director",
-      "target": "work-biomedical-search",
+      "target": "work-paraphrase-project",
       "kind": "delivered",
       "label": "during 2019 - 2025"
     },
     {
       "source": "role-ms-senior-manager",
-      "target": "work-biomedical-search",
+      "target": "work-paraphrase-project",
+      "kind": "delivered",
+      "label": "during 2019 - 2025"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-avatar",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-avatar",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-ai4betterhearts",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-ai4betterhearts",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-strat-partnerships",
+      "target": "work-genomics-programs",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "role-ms-uk-evangelist",
+      "target": "work-genomics-programs",
+      "kind": "delivered",
+      "label": "during 2016 - 2019"
+    },
+    {
+      "source": "work-federal-genai-gates",
+      "target": "work-ai-eo-input",
+      "kind": "with",
+      "label": "informed"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-ai-eo-input",
       "kind": "delivered",
       "label": "during 2019 - 2025"
     },
     {
       "source": "role-ms-director",
-      "target": "work-paraphrase-project",
+      "target": "work-exec-briefings",
+      "kind": "delivered",
+      "label": "delivered"
+    },
+    {
+      "source": "role-ms-director",
+      "target": "work-macc",
       "kind": "delivered",
       "label": "during 2019 - 2025"
     },
     {
       "source": "role-ms-senior-manager",
-      "target": "work-paraphrase-project",
+      "target": "work-macc",
       "kind": "delivered",
       "label": "during 2019 - 2025"
     },
     {
       "source": "role-ms-strat-partnerships",
-      "target": "work-avatar",
+      "target": "work-uk-revenue",
       "kind": "delivered",
       "label": "during 2016 - 2019"
     },
     {
       "source": "role-ms-uk-evangelist",
-      "target": "work-avatar",
+      "target": "work-uk-revenue",
       "kind": "delivered",
       "label": "during 2016 - 2019"
     },
     {
-      "source": "role-ms-strat-partnerships",
-      "target": "work-ai4betterhearts",
-      "kind": "delivered",
-      "label": "during 2016 - 2019"
+      "source": "work-uk-revenue",
+      "target": "org-nhs",
+      "kind": "with",
+      "label": "with"
     },
     {
-      "source": "role-ms-uk-evangelist",
-      "target": "work-ai4betterhearts",
-      "kind": "delivered",
-      "label": "during 2016 - 2019"
+      "source": "work-exec-briefings",
+      "target": "cap-executive",
+      "kind": "demonstrates",
+      "label": "demonstrates"
     },
     {
-      "source": "role-ms-strat-partnerships",
-      "target": "work-genomics-programs",
-      "kind": "delivered",
-      "label": "during 2016 - 2019"
+      "source": "work-ai-eo-input",
+      "target": "cap-executive",
+      "kind": "demonstrates",
+      "label": "demonstrates"
     },
     {
-      "source": "role-ms-uk-evangelist",
-      "target": "work-genomics-programs",
-      "kind": "delivered",
-      "label": "during 2016 - 2019"
+      "source": "work-federal-genai-gates",
+      "target": "cap-executive",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-ahsn-report",
+      "target": "cap-executive",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-ai-eo-input",
+      "target": "cap-guardrails",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-macc",
+      "target": "cap-gtm",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-uk-revenue",
+      "target": "cap-gtm",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-uk-revenue",
+      "target": "cap-partnerships",
+      "kind": "demonstrates",
+      "label": "demonstrates"
+    },
+    {
+      "source": "work-exec-briefings",
+      "target": "cap-gtm",
+      "kind": "demonstrates",
+      "label": "demonstrates"
     }
   ]
 }

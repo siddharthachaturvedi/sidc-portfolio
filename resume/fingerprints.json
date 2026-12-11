@@ -1,12 +1,12 @@
 {
   "files": {
     "Siddhartha_Chaturvedi_Resume.pdf": {
-      "bytes": 89176,
-      "sha256": "70d599ddb45f89c45e91e5a6fa8aab260072151a92815528d3742ed10edd90fd"
+      "bytes": 66939,
+      "sha256": "a93d422970a4ec2f8d34d9633630954721ec410fd42c4d47a4bedf9bb3925802"
     },
     "agent.md": {
-      "bytes": 9833,
-      "sha256": "7efc32ee6586d985f1c81dbb3946166384a47ad373cf40012d4aff5d116fb29e"
+      "bytes": 10629,
+      "sha256": "7232046991e921cb0bbab68e4e9f0277aef4a928fddef9c9d812cf06ff0d5906"
     }
   },
   "generated": "2026-12-11"

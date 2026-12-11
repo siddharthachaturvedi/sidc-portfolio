@@ -54,6 +54,8 @@ def build(data):
             for it in section.get('blocks', []) + section.get('entries', []):
                 item(it)
     heading('highlights')
+    for o in data['page1'].get('outcomes', []):
+        lines.append('- ' + o['kicker'] + ', ' + o['title'] + ': Problem: ' + o['problem'] + ' Owned: ' + o['owned'] + ' Result: ' + o['result'])
     for strip in data['page1'].get('strip', []):
         facts = [row['metric'] + ' ' + row['before'] + ' to ' + row['after'] for row in strip.get('rows', [])]
         if 'in_text' in strip:
@@ -80,6 +82,9 @@ def build(data):
             item(it)
         if section.get('text'):
             lines.extend([section['text'], ''])
+    if 'education' in sections and not any(sec['heading'] == 'Education' for sec in data['page2']['sections']):
+        heading('education')
+        pair_rows(sections['education']['pairs'])
     heading('keywords')
     lines.extend([sections['keywords']['text'], ''])
     heading('files')

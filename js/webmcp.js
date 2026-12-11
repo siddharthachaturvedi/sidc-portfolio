@@ -25,7 +25,7 @@
     },
     focus: "AI systems for organizations and health AI validation: designing everything around the outcome, including what drives value, how teams build trust, and where technology plays its part.",
     currentRoles: [
-      { entity: "Atlassian", role: "Technical go-to-market lead, Atlassian MCP (previously Rovo MCP)", since: 2025, details: "Atlassian MCP has served 1M+ monthly active users. Led the Rovo and Google Gemini agent-to-agent integration shown at Google Cloud Next 2026." },
+      { entity: "Atlassian", role: "Technical go-to-market lead, Atlassian MCP (previously Rovo MCP)", since: 2025, details: "Atlassian MCP grew from under 10K to over 2M monthly active users between November 2025 and October 2026. Led the Rovo and Google Gemini agent-to-agent integration shown at Google Cloud Next 2026." },
       { entity: "StratCorp.AI", url: "https://stratcorp.ai/", role: "Co-founder and Partner", since: 2025, details: "Advisory runs through StratCorp.AI: working sessions with leadership teams to pick the first agent use cases worth doing, decide where people review the work, and agree how they'll know it's working." }
     ],
     proofPoints: [

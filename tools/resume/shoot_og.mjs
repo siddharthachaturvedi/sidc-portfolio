@@ -30,7 +30,7 @@ const js = `addEventListener('DOMContentLoaded', () => {
   document.documentElement.dataset.view = 'graph';
   const s = document.createElement('style'); s.textContent = ${JSON.stringify(css)}; document.head.append(s);
   const d = document.createElement('div'); d.id = 'og';
-  d.innerHTML = '<div class="k">Resume · knowledge graph</div><h1>Siddhartha Chaturvedi</h1><p>Forward-deployed AI leader. Pilot to production, with evidence.</p><div class="u">sidc.ai/resume</div>';
+  d.innerHTML = '<div class="k">Resume · knowledge graph</div><h1>Siddhartha Chaturvedi</h1><p>From the first executive conversation to production and measurable impact.</p><div class="u">sidc.ai/resume</div>';
   document.body.append(d); document.body.append(document.getElementById('graph-canvas'));
 });`;
 await send('Page.enable');

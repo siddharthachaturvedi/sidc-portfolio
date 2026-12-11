@@ -7,7 +7,7 @@ Siddhartha Chaturvedi helps organizations put AI to work, and prove that it work
 - Microsoft Premonition: robots that catch mosquitoes and test what they carry for disease before outbreaks start
 - AI for Health: $60M Microsoft program for 200+ grantees working on child mortality, infectious disease, and health equity
 - Generative AI for US federal health agencies (NIH, ARPA-H, CDC, FDA): 300+ use cases went through evaluation gates and 11 passed
-- Atlassian MCP (previously Rovo MCP): technical go-to-market for a platform that has served 1M+ monthly active users, including the Rovo and Google Gemini agent-to-agent integration shown at Google Cloud Next 2026
+- Atlassian MCP (previously Rovo MCP): technical go-to-market for a platform that grew from under 10K to over 2M monthly active users in under a year, including the Rovo and Google Gemini agent-to-agent integration shown at Google Cloud Next 2026
 
 ## Current Focus
 AI systems for organizations and health AI validation. He designs everything around the outcome: what drives value, how teams build trust, and where technology plays its part.

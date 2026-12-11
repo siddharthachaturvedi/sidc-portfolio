@@ -104,6 +104,19 @@ def fig_award(f):
         + '</div>')
 
 
+def outcomes(rows):
+    out = []
+    for o in rows:
+        metric = (f'\n    <p class="oc-metric">{escape(o["metric"])}</p><p class="oc-label">{escape(o["metric_label"])}</p>'
+                  if o.get('metric') else '')
+        parts = ''.join(f'\n    <p><strong>{k}.</strong> {rich(o[key])}</p>'
+                        for k, key in (('Problem', 'problem'), ('I owned', 'owned'), ('Result', 'result')))
+        out.append(f'<article class="row outcome">\n  <div class="when">\n    <p class="oc-kicker">{escape(o["kicker"])}</p>{metric}\n  </div>\n'
+                   f'  <div class="what">\n    <h3>{escape(o["title"])}</h3>{parts}\n  </div>\n</article>')
+    return ('<section class="block outcomes" aria-labelledby="h-out">\n  <h2 class="eyebrow" id="h-out">Selected outcomes</h2>\n'
+            + ind('\n'.join(out), 2) + '\n</section>')
+
+
 def strip(figs):
     out = []
     for f in figs:
@@ -202,7 +215,7 @@ page = (TPL.replace('%%NAME%%', escape(D['name']))
         .replace('%%PROMPT%%', escape(PROMPT))
         .replace('%%PDF_SHA%%', escape(pdf_sha))
         .replace('%%PDF%%', D['meta']['pdf'])
-        .replace('%%STRIP%%', ind(strip(D['page1']['strip']), 6))
+        .replace('%%STRIP%%', ind(outcomes(D['page1']['outcomes']) if D['page1'].get('outcomes') else strip(D['page1']['strip']), 6))
         .replace('%%HUMAN%%', ind(human(), 6))
         .replace('%%AGENTS%%', ind(agents(), 6)))
 assert '%%' not in page
