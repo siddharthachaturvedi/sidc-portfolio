@@ -23,44 +23,45 @@ def build(data):
              data['page3']['preamble'], '']
     sections = {s['heading']: s for s in data['page3']['sections']}
 
-    def heading(title):
-        lines.extend(['## ' + title, ''])
+    def heading(title, level=2):
+        lines.extend(['#' * level + ' ' + title, ''])
 
     def pair_rows(rows):
         lines.extend('- ' + key + ': ' + value for key, value in rows)
         lines.append('')
 
-    def entry(item):
-        fields = [item[k] for k in ('company', 'name', 'role', 'descriptor', 'period') if item.get(k)]
-        if fields:
-            lines.append('- ' + ' | '.join(fields))
-        if item.get('text'):
-            lines.append('- ' + item['text'])
-        lines.extend('- ' + text for text in item.get('bullets', []))
-        lines.append('')
+    def item(it):
+        name = it.get('company') or it.get('name')
+        role = it['role'] + ('; ' + it['descriptor'] if it.get('descriptor') else '')
+        heading(' · '.join([name, role, it['period']]), 3)
+        if it.get('text'):
+            lines.extend([it['text'], ''])
+        if it.get('bullets'):
+            lines.extend('- ' + text for text in it['bullets'])
+            lines.append('')
 
     heading('candidate')
     pair_rows(sections['candidate']['pairs'])
     heading('summary')
     lines.extend(['In his words:', '', '> ' + data['summary'], ''])
+    heading('timeline')
+    pair_rows(sections['experience']['pairs'])
     heading('experience')
-    for item in data['page1']['experience']:
-        entry(item)
+    for it in data['page1']['experience']:
+        item(it)
     for section in data['page2']['sections']:
         if section['heading'] == 'Experience, continued':
-            for item in section.get('blocks', []) + section.get('entries', []):
-                entry(item)
-    pair_rows(sections['experience']['pairs'])
-    # The page-one strips also contain factual context, beyond the experience bullets.
+            for it in section.get('blocks', []) + section.get('entries', []):
+                item(it)
+    heading('highlights')
     for strip in data['page1'].get('strip', []):
-        lines.append('- ' + strip['kicker'] + ': ' + strip['title'])
-        for row in strip.get('rows', []):
-            lines.append('- ' + row['metric'] + ': ' + row['before'] + ' to ' + row['after'])
+        facts = [row['metric'] + ' ' + row['before'] + ' to ' + row['after'] for row in strip.get('rows', [])]
         if 'in_text' in strip:
-            lines.append('- ' + strip['in_text'] + ' ' + strip['in_label'] + '; ' + strip['out_text'] + ' ' + strip['out_label'])
+            facts.append(strip['in_text'] + ' ' + strip['in_label'] + ', ' + strip['out_text'] + ' ' + strip['out_label'])
         if strip.get('stages'):
-            lines.append('- ' + ' to '.join(s['name'] for s in strip['stages']))
-        lines.extend(['- ' + strip['caption'], ''])
+            facts.append(' to '.join(s['name'] for s in strip['stages']))
+        lines.append('- ' + strip['kicker'] + ', ' + strip['title'] + ': ' + '; '.join(facts) + '. ' + strip['caption'])
+    lines.append('')
     heading('evidence')
     table = sections['evidence']
     lines.extend(['| ' + ' | '.join(table['columns']) + ' |', '| --- | --- |'])
@@ -70,14 +71,15 @@ def build(data):
         if section['heading'] == 'Experience, continued':
             continue
         heading(section['heading'].lower())
-        for item in section.get('blocks', []) + section.get('entries', []):
-            entry(item)
-        if section.get('text'):
-            lines.extend(['- ' + section['text'], ''])
         if section['heading'] == 'Education':
             pair_rows(sections['education']['pairs'])
+            continue
+        for it in section.get('blocks', []) + section.get('entries', []):
+            item(it)
+        if section.get('text'):
+            lines.extend([section['text'], ''])
     heading('keywords')
-    lines.extend(['- ' + sections['keywords']['text'], '- ' + data['meta']['keywords'], ''])
+    lines.extend([sections['keywords']['text'], ''])
     heading('files')
     lines.extend('- ' + url for url in ('https://sidc.ai/resume/', 'https://sidc.ai/resume/agent.md',
                                        'https://sidc.ai/resume/Siddhartha_Chaturvedi_Resume.pdf'))

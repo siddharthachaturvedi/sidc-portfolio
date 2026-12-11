@@ -1,0 +1,9 @@
+# Unlisted resume: readable by anyone with the link and by AI tools a visitor points at it,
+# but not indexed. Not blocked in robots.txt, because AI browsing tools obey robots.txt
+# and the resume prompt depends on them fetching /resume/agent.md.
+/resume
+  X-Robots-Tag: noindex, nofollow, noarchive
+/resume/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/resume/agent.md
+  Content-Type: text/markdown; charset=utf-8

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-view="human">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Siddhartha Chaturvedi | Resume</title>
+  <meta name="author" content="Siddhartha Chaturvedi">
+  <meta name="description" content="Siddhartha Chaturvedi takes AI from pilot to production inside organizations, with evidence it works. Resume in three forms: for people, for agents, and as a PDF.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="canonical" href="https://sidc.ai/resume/">
+  <link rel="alternate" type="text/markdown" href="/resume/agent.md" title="Resume for automated readers">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Siddhartha Chaturvedi | Resume">
+  <meta property="og:description" content="Pilot to production, with evidence. Ask your own AI whether Sid fits your role.">
+  <meta property="og:url" content="https://sidc.ai/resume/">
+  <meta property="og:image" content="https://sidc.ai/public/images/sidc.jpeg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/favicons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/public/favicons/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/resume/resume.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="bar-home" href="/">sidc.ai</a><span class="bar-sep">/</span><span class="bar-here">resume</span>
+    <nav class="bar-links" aria-label="Resume formats">
+      <a href="/resume/agent.md">agent.md</a>
+      <a href="/resume/%%PDF%%" download>PDF</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <h1 id="name">%%NAME%%</h1>
+      <p class="kicker"><span class="sq" aria-hidden="true"></span>%%HEADLINE%%</p>
+      <p class="lede">%%SUMMARY%%</p>
+      <p class="contact">%%CONTACT%%</p>
+    </section>
+
+    <section class="ask" aria-labelledby="ask-title">
+      <div class="ask-head">
+        <h2 id="ask-title">Ask your own AI</h2>
+        <p>Paste this into any chat. It will ask which role you mean, then read only the agent version of this resume and the posting.</p>
+      </div>
+      <div class="prompt-box">
+        <p class="prompt" id="prompt">%%PROMPT%%</p>
+        <div class="prompt-actions">
+          <button type="button" class="btn btn-solid" id="copy-prompt">Copy prompt</button>
+          <button type="button" class="btn" id="copy-full">Copy with resume text</button>
+          <span class="open-in">Open in
+            <a data-chat="https://chatgpt.com/?q=" href="https://chatgpt.com/">ChatGPT</a>
+            <a data-chat="https://claude.ai/new?q=" href="https://claude.ai/new">Claude</a>
+            <a data-chat="https://gemini.google.com/app?q=" href="https://gemini.google.com/app">Gemini</a>
+            <a data-chat="https://chat.mistral.ai/chat?q=" href="https://chat.mistral.ai/chat">Mistral</a>
+          </span>
+        </div>
+        <p class="prompt-note" id="prompt-note">“Copy with resume text” adds the agent version after the prompt, for chats that cannot open links. <a href="#clean" data-goto="agents">What your AI reads, and how we check it</a>.</p>
+      </div>
+    </section>
+
+    <div class="view view-human" data-for="human">
+%%HUMAN%%
+    </div>
+
+    <div class="view view-agents" data-for="agents">
+%%AGENTS%%
+    </div>
+
+    <div class="view view-graph" data-for="graph">
+      <section class="graph" aria-labelledby="graph-title">
+        <div class="graph-head">
+          <div>
+            <p class="eyebrow">Knowledge graph</p>
+            <h2 id="graph-title">How the work connects</h2>
+            <p class="graph-sub">Every node is a fact from this resume. Pick a capability to trace the work that proves it, or switch to the timeline.</p>
+          </div>
+          <div class="graph-tools">
+            <div class="seg" role="group" aria-label="Layout">
+              <button type="button" data-layout="orbit" aria-pressed="true">Constellation</button>
+              <button type="button" data-layout="time" aria-pressed="false">Timeline</button>
+            </div>
+            <label class="find"><span>Find</span><input type="search" id="graph-find" placeholder="health, MCP, 2019" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="lenses" id="graph-lenses" role="group" aria-label="Capability lenses"></div>
+        <div class="graph-stage">
+          <canvas id="graph-canvas" aria-label="Knowledge graph of Siddhartha Chaturvedi's work. The same nodes are listed in the index below." role="img"></canvas>
+          <aside class="graph-card" id="graph-card" aria-live="polite">
+            <p class="eyebrow" id="card-group">Start here</p>
+            <h3 id="card-title">Siddhartha Chaturvedi</h3>
+            <p class="card-years" id="card-years"></p>
+            <p class="card-metric" id="card-metric"></p>
+            <p id="card-summary">Hover or tap a node to see the fact behind it and what it connects to.</p>
+            <ul class="card-links" id="card-links"></ul>
+            <p class="card-source" id="card-source"></p>
+          </aside>
+        </div>
+        <div class="legend" id="graph-legend"></div>
+        <details class="graph-index">
+          <summary>Index of every node</summary>
+          <div id="graph-index"></div>
+        </details>
+      </section>
+    </div>
+
+    <div class="view view-pdf" data-for="pdf">
+      <section class="pdf" aria-labelledby="pdf-title">
+        <div class="pdf-head">
+          <h2 id="pdf-title">PDF</h2>
+          <p>Three pages: two for people, one for agents. <a class="btn btn-solid" href="/resume/%%PDF%%" download>Download PDF</a></p>
+          <p class="hash">SHA-256 <code>%%PDF_SHA%%</code></p>
+        </div>
+        <object class="pdf-frame" data="/resume/%%PDF%%#view=FitH" type="application/pdf" aria-label="Resume PDF">
+          <p>Your browser cannot show the PDF here. <a href="/resume/%%PDF%%" download>Download it</a>.</p>
+        </object>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Unlisted page. Not indexed by search engines. Built from one source file into the web, agent and PDF versions. <a href="/">sidc.ai</a></p>
+  </footer>
+
+  <div class="view-switch" role="group" aria-label="Read this resume as">
+    <button type="button" data-view="human" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Human</button>
+    <button type="button" data-view="agents" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Agents</button>
+    <button type="button" data-view="graph" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Graph</button>
+    <button type="button" data-view="pdf" aria-pressed="false"><span class="dot" aria-hidden="true"></span>PDF</button>
+  </div>
+
+  <script src="/resume/resume.js" defer></script>
+  <script src="/resume/graph.js" defer></script>
+</body>
+</html>

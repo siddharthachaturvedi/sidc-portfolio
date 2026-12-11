@@ -23,3 +23,8 @@
 # Stratified Advisory design package & /stratified skill. Unlisted: noindex, not in the sitemap.
 /stratified            /stratified/                                           301
 /stratified/download   /stratified/downloads/stratified-design-package.tar.gz 302
+
+# Unlisted resume. noindex via _headers; not in the sitemap or llms.txt.
+/resume   /resume/   301
+/cv       /resume/   301
+/cv/      /resume/   301
