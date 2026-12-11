@@ -25,6 +25,12 @@ from reportlab.platypus import Paragraph
 
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 D = json.loads(SRC.read_text())
+HUMAN = os.environ.get('RESUME_VARIANT') == 'human'   # two pages for people: degrees as the eyebrow, no agent page
+if HUMAN:
+    D['headline'] = 'BS (CS) || INSEAD MBA'
+    D['page2']['sections'] = [x for x in D['page2']['sections'] if x['heading'] != 'Education']
+    D['page1']['label'], D['page2']['label'] = 'Page 01 of 02', 'Page 02 of 02'
+    D['meta']['must'] = [w for w in D['meta']['must'] if w != 'AGENTS.md']
 FONTS = Path(os.environ.get('RESUME_FONTS') or next(
     p for p in SRC.resolve().parents if (p / 'linkedin/pilot-2026-09/relay/fonts').exists()
 ) / 'linkedin/pilot-2026-09/relay/fonts')
@@ -380,8 +386,9 @@ y1 = page1(c)
 c.showPage()
 y2 = page2(c)
 c.showPage()
-y3 = page3(c)
-c.showPage()
+y3 = None if HUMAN else page3(c)
+if not HUMAN:
+    c.showPage()
 c.save()
 doc = pymupdf.open(str(OUT))
 PREVIEW = Path(os.environ.get('RESUME_PREVIEW', '/tmp'))
@@ -389,21 +396,22 @@ for i, pg in enumerate(doc, 1):
     pg.get_pixmap(dpi=150).save(str(PREVIEW / f'resume-page-{i:02}.png'))
 
 reader = PdfReader(str(OUT))
-assert len(reader.pages) == 3
+NP = 2 if HUMAN else 3
+assert len(reader.pages) == NP
 pages = [pg.extract_text() for pg in reader.pages]
 text = '\n'.join(pages)
 squash = lambda v: re.sub(r'\s+', ' ', v).lower()
 assert pages[0].strip().startswith(D['name']), pages[0][:60]
 assert pages[1].strip().startswith(D['name'])
-assert pages[2].strip().startswith(D['page3']['title'])
+assert HUMAN or pages[2].strip().startswith(D['page3']['title'])
 assert not any(ch in text for ch in FORBIDDEN)
 for word in M.get('must', []):
     assert squash(word) in squash(text), 'Missing ' + word
-order = [D['name'], D['contact']['email'], 'FORWARD-DEPLOYED', 'I take AI', D['page1']['strip'][0]['title'], 'EXPERIENCE',
+order = [D['name'], D['contact']['email'], D['headline'].split()[0], 'I take AI', D['page1']['strip'][0]['title'], 'EXPERIENCE',
          'Principal Technical Product Marketing Manager', 'Go-to-market lead', 'Director, Product Management', 'Ran 300+']
 pos = [squash(pages[0]).find(squash(v)) for v in order]
 assert all(a >= 0 for a in pos) and pos == sorted(pos), list(zip(order, pos))
 links = sum(len(pg.get('/Annots') or []) for pg in reader.pages)
 assert links >= 3
 (PREVIEW / 'resume-extracted.txt').write_text(text)
-print(f'{OUT.name}: 3 pages; bodies end {y1:.0f}, {y2:.0f} and {y3:.0f} pt above the bottom edge (footer rule at 36); {len(text.split())} words; {links} links')
+print(f'{OUT.name}: {NP} pages; bodies end {y1:.0f}, {y2:.0f}' + ('' if HUMAN else f' and {y3:.0f}') + f' pt above the bottom edge (footer rule at 36); {len(text.split())} words; {links} links')
